@@ -37,7 +37,7 @@
       <div class="hero__content">
         <p class="hero__greeting">Computer Engineering student</p>
         <h1 class="hero__name" id="hero-title">Shubham Bhavar</h1>
-        <p class="hero__title">Full Stack Java Developer &middot; AI-Augmented Developer</p>
+        <p class="hero__title"><span class="hero__role">Full Stack Java Developer</span> &middot; <span class="hero__role">AI-Augmented Developer</span></p>
         <p class="hero__location">Sangamner, Maharashtra, India</p>
         <p class="hero__intro">
           I build web applications using Java, Spring Boot, MySQL and modern
@@ -226,13 +226,36 @@
 
         <!-- Project: GiftGenius -->
         <article class="project-card project-card--featured">
-          <h3 class="project-card__title">GiftGenius</h3>
-          <p class="project-card__description">
-            A full-stack gift discovery website that helps users find suitable
-            gifts based on occasions, recipients, budgets and categories.
-          </p>
+          <div class="project-card__intro">
+            <h3 class="project-card__title">GiftGenius</h3>
+            <p class="project-card__description">
+              A full-stack gift discovery website that helps users find suitable
+              gifts based on occasions, recipients, budgets and categories.
+            </p>
 
-          <h4 class="project-card__subtitle">Screenshots</h4>
+            <h4 class="project-card__subtitle">Technologies</h4>
+            <ul class="project-card__tech-list">
+              <li class="project-card__tech">Java</li>
+              <li class="project-card__tech">Spring Boot</li>
+              <li class="project-card__tech">Spring Security</li>
+              <li class="project-card__tech">Spring Data JPA</li>
+              <li class="project-card__tech">MySQL</li>
+              <li class="project-card__tech">React</li>
+              <li class="project-card__tech">Vite</li>
+              <li class="project-card__tech">JavaScript</li>
+            </ul>
+
+            <ul class="project-card__links">
+              <li class="project-card__links-item">
+                <a class="project-card__link project-card__link--live" href="https://giftgenius-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the GiftGenius live website<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+              <li class="project-card__links-item">
+                <a class="project-card__link project-card__link--code" href="https://github.com/Shubham-Bhavar/GiftGenius-AI-Powered-Gift-Website-for-All-" target="_blank" rel="noopener noreferrer">View the GiftGenius source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <h4 class="project-card__subtitle project-card__subtitle--gallery">Screenshots</h4>
           <div class="project-gallery">
             <figure class="project-gallery__item project-gallery__item--featured">
               <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-home-light.webp" width="1440" height="900" loading="lazy" alt="GiftGenius home page in light mode, with the headline &ldquo;Find the Perfect Gift for Every Occasion&rdquo;, buttons to explore gifts or start the gift finder, and a collage of gift photos.">
@@ -274,27 +297,6 @@
               <figcaption class="project-gallery__caption">Responsive layout on mobile</figcaption>
             </figure>
           </div>
-
-          <h4 class="project-card__subtitle">Technologies</h4>
-          <ul class="project-card__tech-list">
-            <li class="project-card__tech">Java</li>
-            <li class="project-card__tech">Spring Boot</li>
-            <li class="project-card__tech">Spring Security</li>
-            <li class="project-card__tech">Spring Data JPA</li>
-            <li class="project-card__tech">MySQL</li>
-            <li class="project-card__tech">React</li>
-            <li class="project-card__tech">Vite</li>
-            <li class="project-card__tech">JavaScript</li>
-          </ul>
-
-          <ul class="project-card__links">
-            <li class="project-card__links-item">
-              <a class="project-card__link project-card__link--live" href="https://giftgenius-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the GiftGenius live website<span class="visually-hidden"> (opens in a new tab)</span></a>
-            </li>
-            <li class="project-card__links-item">
-              <a class="project-card__link project-card__link--code" href="https://github.com/Shubham-Bhavar/GiftGenius-AI-Powered-Gift-Website-for-All-" target="_blank" rel="noopener noreferrer">View the GiftGenius source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-            </li>
-          </ul>
         </article>
 
         <!-- Project: GENI AI -->
@@ -364,7 +366,11 @@
           <article class="achievement-card">
             <h4 class="achievement-card__title">TechVerse &mdash; Build The Next Big UI</h4>
             <p class="achievement-card__organiser">TechVerse Solutions, hosted on Unstop</p>
-            <p class="achievement-card__result">Rank 4 of 1,500+ &middot; Shortlisted Finalist</p>
+            <p class="achievement-card__result">
+              <span class="achievement-card__rank">Rank 4</span>
+              <span class="achievement-card__field">of 1,500+</span>
+              <span class="achievement-card__standing">Shortlisted Finalist</span>
+            </p>
             <p class="achievement-card__description">
               Recognised for GiftGenius, my gift discovery and recommendation website.
             </p>
@@ -374,7 +380,11 @@
           <article class="achievement-card">
             <h4 class="achievement-card__title">HackerRank Orchestrate &mdash; October 2026</h4>
             <p class="achievement-card__organiser">HackerRank</p>
-            <p class="achievement-card__result">Rank 112 of 4,094 &middot; Top 3%</p>
+            <p class="achievement-card__result">
+              <span class="achievement-card__rank">Rank 112</span>
+              <span class="achievement-card__field">of 4,094</span>
+              <span class="achievement-card__standing">Top 3%</span>
+            </p>
             <p class="achievement-card__description">
               Built an audit agent that checked deletion requests against 94 evidence
               files, including database copies, logs and exported records.
@@ -385,7 +395,11 @@
           <article class="achievement-card">
             <h4 class="achievement-card__title">HackerRank Orchestrate &mdash; September 2026</h4>
             <p class="achievement-card__organiser">HackerRank</p>
-            <p class="achievement-card__result">Rank 272 of 3,062 &middot; Top 9%</p>
+            <p class="achievement-card__result">
+              <span class="achievement-card__rank">Rank 272</span>
+              <span class="achievement-card__field">of 3,062</span>
+              <span class="achievement-card__standing">Top 9%</span>
+            </p>
             <p class="achievement-card__description">
               Built &ldquo;Buy or Wait?&rdquo;, a financial decision agent that
               evaluates purchase affordability using a 90-day cash-flow forecast,
@@ -609,6 +623,7 @@
   <!-- ==================== 10. FOOTER ==================== -->
   <footer class="site-footer">
     <p class="site-footer__text">&copy; 2026 Shubham Bhavar &middot; Full Stack Java Developer</p>
+    <a class="site-footer__top" href="#home">Back to top</a>
   </footer>
 </body>
 </html>
