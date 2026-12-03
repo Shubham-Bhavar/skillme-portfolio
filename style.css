@@ -1,16 +1,29 @@
 /* =========================================================
    Shubham Bhavar — Portfolio
-   style.css · pure CSS3, no JavaScript, no frameworks
+   style.css · pure CSS3, no JavaScript, no frameworks,
+   no web fonts (system faces only)
 
-   Direction: "an engineer's workbench at night".
-   Ink-dark surfaces, hairline structure, monospace detail
-   (line numbers, ranks, labels) and one electric-teal accent.
-   Lighting is used in two places only — behind the hero photo
-   and behind Contact — so the page opens and closes in the
-   same light.
+   Direction
+     Product    A portfolio for a Computer Engineering diploma
+                student who builds Java and Spring Boot web
+                applications, written for recruiters and mentors.
+     Character  earnest, exact, a little warm.
+     World      the drawing sheets of a polytechnic course:
+                off-white paper, black ink and graphite, DIN
+                lettering, a green cutting mat on the desk.
+     Moments    1. the portrait mounted like a drawing sheet,
+                   with a title block of real facts under it;
+                2. the GiftGenius screenshots, the only place
+                   with full colour.
+     Signature  the title block: facts set in ruled cells with
+                small DIN labels (hero, education, certificates,
+                contact). Nowhere else.
+
+   Unslopped with the method of Damir Sokolovsky (@heydamir),
+   CC BY 4.0.
 
    Contents
-     01 Tokens               10 Education (timeline)
+     01 Tokens               10 Education
      02 Reset & base         11 Projects
      03 Accessibility        12 Achievements
      04 Layout & sections    13 Technical skills
@@ -27,91 +40,87 @@
    ========================================================= */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Colour — surfaces */
-  --color-bg: #0B0D12;
-  --color-bg-secondary: #10141D;
-  --color-surface: #151B26;
-  --color-surface-hover: #1B2432;
+  /* Paper — one warm-grey ramp for every surface */
+  --color-bg: #F3F2EE;              /* drawing paper */
+  --color-surface: #FAFAF7;         /* a sheet laid on the desk */
+  --color-surface-hover: #ECEBE5;
 
-  /* Colour — text (contrast on --color-surface: 15.7 / 6.7 / 5.4 : 1) */
-  --color-text: #F4F4F5;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #8A909C;
+  /* Ink — three text roles (contrast on --color-bg) */
+  --color-text: #1B1D1C;            /* black ink       16 : 1 */
+  --color-text-secondary: #4F524F;  /* graphite        7.1 : 1 */
+  --color-text-muted: #666964;      /* light pencil    5.0 : 1 */
 
-  /* Colour — accent */
-  --color-accent: #42E8C5;
-  --color-accent-hover: #65F0D3;
-  --color-accent-soft: rgb(66 232 197 / 0.1);
-  --color-on-accent: #0B0D12;
+  /* Accent — cutting-mat green, used rarely:
+     focus, the hover of the primary button, rank figures,
+     the "current" status and the email underline */
+  --color-accent: #1D6B4C;          /* 5.7 : 1 on paper */
+  --color-accent-hover: #155239;
+  --color-on-accent: #FFFFFF;
 
-  /* Colour — lines */
-  --color-border: #252C38;
-  --color-border-strong: #343D4D;
-  --color-border-accent: rgb(66 232 197 / 0.4);
+  /* Lines — hairlines for structure, ink rules for title blocks */
+  --color-border: rgb(27 29 28 / 0.12);
+  --color-rule: rgb(27 29 28 / 0.24);
+  --color-rule-strong: rgb(27 29 28 / 0.72);
 
-  /* Type */
+  /* Type: the system sans for reading, DIN lettering
+     (Bahnschrift on Windows) for display, labels and figures */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-display: Bahnschrift, "DIN Alternate", "DIN Next", "Barlow", system-ui, sans-serif;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
 
-  --line-height-tight: 1.1;
-  --line-height-snug: 1.35;
-  --line-height-body: 1.7;
+  --line-height-tight: 1.05;
+  --line-height-snug: 1.3;
+  --line-height-body: 1.65;
 
-  --letter-spacing-display: -0.03em;
-  --letter-spacing-tight: -0.02em;
-
-  /* Fluid type scale (clamp: phone → desktop) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
   --text-2xl: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
-  --text-3xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
-  --text-4xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
-  --text-5xl: clamp(2.75rem, 1.8rem + 4.6vw, 5.25rem);
+  --text-3xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-display: clamp(3rem, 1.9rem + 4.6vw, 5.5rem);
 
   /* Space (4px grid) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
-  --section-space: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --space-1: 0.25rem;   /*  4 */
+  --space-2: 0.5rem;    /*  8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 3rem;      /* 48 */
+  --space-8: 4rem;      /* 64 */
+  --space-9: 6rem;      /* 96 */
+  --section-space: clamp(4rem, 2.5rem + 6vw, 8rem);
 
   /* Layout */
   --container-width: 1200px;
   --container-padding: clamp(1rem, 4vw, 2rem);
   --page-gutter: max(var(--container-padding), (100% - var(--container-width)) / 2);
-  --header-height: 4.5rem;
+  --header-height: 4rem;
 
-  /* Radius: restrained, nested by size */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-full: 999px;
+  /* Radius: drawing-world pieces stay near square,
+     interface pieces are softer */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
-  /* Depth: neutral shadows, one soft teal light */
-  --shadow-sm: 0 4px 12px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 14px 34px rgb(0 0 0 / 0.42);
-  --shadow-lg: 0 28px 64px rgb(0 0 0 / 0.55);
-  --shadow-accent: 0 30px 80px -30px rgb(66 232 197 / 0.28);
+  /* Depth: neutral and small, as on a light page */
+  --shadow-sheet:
+    0 1px 2px rgb(27 29 28 / 0.06),
+    0 16px 40px -16px rgb(27 29 28 / 0.22);
 
   /* Motion: one curve, three speeds */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 160ms var(--ease-out);
-  --transition-normal: 300ms var(--ease-out);
-  --transition-slow: 500ms var(--ease-out);
+  --transition-normal: 240ms var(--ease-out);
+  --transition-slow: 480ms var(--ease-out);
 }
 
 
@@ -130,7 +139,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  scroll-padding-top: var(--space-4);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -158,8 +167,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
   text-wrap: balance;
 }
 
@@ -215,7 +224,7 @@ address {
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 /* Keep a gap at the screen edge when Tab scrolls a link into
@@ -242,10 +251,10 @@ a:focus-visible {
   z-index: 1000;
   padding: var(--space-3) var(--space-4);
 
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: var(--font-weight-semibold);
-  border-radius: var(--radius-sm);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
 
   transform: translateY(calc(-100% - var(--space-6)));
   transition: transform var(--transition-fast);
@@ -278,59 +287,31 @@ a:focus-visible {
   padding-inline: var(--page-gutter);
 }
 
-.site-main {
-  counter-reset: section;
-}
-
 .site-main > section:not(.hero) {
   padding-block: var(--section-space);
   border-block-start: 1px solid var(--color-border);
 }
 
-/* Bands that alternate the background, for rhythm. */
-.experience,
-.projects,
-.skills {
-  background-color: var(--color-bg-secondary);
-}
-
-/* ---------- Section heading ----------
-   An editor-style line number ("01") and a short rule sit above
-   every h2. It is the page's one recurring signature. */
 .section-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
   max-inline-size: 22ch;
   margin-block-end: var(--space-7);
 
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  letter-spacing: var(--letter-spacing-tight);
-}
-
-.section-title::before {
-  counter-increment: section;
-  content: counter(section, decimal-leading-zero);
-  content: counter(section, decimal-leading-zero) / "";
-  padding-inline-end: calc(var(--space-7) + var(--space-3));
-
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
   font-weight: var(--font-weight-regular);
-  line-height: 1;
-  letter-spacing: 0;
-
-  background: linear-gradient(var(--color-border-strong), var(--color-border-strong)) right center / var(--space-7) 1px no-repeat;
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
 }
 
-/* ---------- Sub-headings inside sections ---------- */
+/* Small headings inside a section ("Hackathon rankings",
+   "How I build software", ...). */
 .about__subtitle,
 .achievements__subtitle,
 .skills__block-title {
-  margin-block-end: var(--space-5);
-  font-size: var(--text-xl);
+  margin-block-end: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-snug);
 }
 
@@ -339,46 +320,35 @@ a:focus-visible {
    05. HEADER & NAVIGATION
    ========================================================= */
 
-/* Phones: logo on its own row, links wrap below it (never a
-   sideways-scrolling strip, so every link stays reachable).
-   Tablet and up: one sticky, blurred row. */
+/* Phones and tablets: the wordmark, then the links wrapping
+   underneath (no scrolling strip, so Tab always shows the
+   focused link). Desktop: one sticky row. */
 .site-header {
-  position: relative;
-  z-index: 100;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-5);
-  min-height: var(--header-height);
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
   padding-block: var(--space-3);
 
-  background-color: rgb(11 13 18 / 0.82);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  border-block-end: 1px solid var(--color-border);
 }
 
 .site-logo {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  padding-block: var(--space-2);
 
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.04em;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
 
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-
-  transition:
-    border-color var(--transition-fast),
-    color var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .site-logo:hover {
   color: var(--color-accent);
-  border-color: var(--color-border-accent);
 }
 
 .site-nav {
@@ -388,105 +358,52 @@ a:focus-visible {
 .site-nav__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
-  margin-inline: calc(var(--space-3) * -1);
+  gap: 0 var(--space-4);
 }
 
 .site-nav__link {
-  --nav-link-padding: var(--space-3);
-
-  position: relative;
-  display: block;
-  padding: var(--space-2) var(--nav-link-padding);
+  display: inline-block;
+  padding-block: var(--space-1);
 
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
 
-  border-radius: var(--radius-sm);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+
   transition:
     color var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-/* Teal underline that grows from the centre. */
-.site-nav__link::after {
-  content: "";
-  position: absolute;
-  inset-inline: var(--nav-link-padding);
-  inset-block-end: 0.3rem;
-  block-size: 2px;
-
-  background-color: var(--color-accent);
-  border-radius: var(--radius-full);
-
-  transform: scaleX(0);
-  transition: transform var(--transition-normal);
+    text-decoration-color var(--transition-fast);
 }
 
 .site-nav__link:hover,
 .site-nav__link:focus-visible {
   color: var(--color-text);
-  background-color: rgb(21 27 38 / 0.8);
+  text-decoration-color: var(--color-accent);
 }
 
-.site-nav__link:hover::after,
-.site-nav__link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-.site-nav__link:focus-visible {
-  outline-offset: 1px;
-}
-
-.site-nav__link:active {
-  color: var(--color-accent);
-}
-
-@media (width < 48rem) {
+@media (min-width: 64rem) {
   html {
-    scroll-padding-top: var(--space-4);
+    scroll-padding-top: calc(var(--header-height) + var(--space-4));
   }
-}
 
-@media (min-width: 48rem) {
   .site-header {
     position: sticky;
     top: 0;
+    z-index: 100;
     flex-wrap: nowrap;
-    padding-block: 0;
-
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
+    min-block-size: var(--header-height);
+    padding-block: var(--space-2);
   }
 
   .site-nav {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
+    flex-basis: auto;
   }
 
   .site-nav__list {
-    flex-wrap: nowrap;
-    gap: 0;
-    margin-inline: 0;
-  }
-
-  .site-nav__link {
-    --nav-link-padding: var(--space-2);
-    font-size: 0.8125rem;
-  }
-}
-
-@media (min-width: 72rem) {
-  .site-nav__list {
-    gap: var(--space-1);
-  }
-
-  .site-nav__link {
-    --nav-link-padding: var(--space-3);
-    font-size: var(--text-sm);
+    gap: 0 var(--space-5);
   }
 }
 
@@ -495,80 +412,31 @@ a:focus-visible {
    06. HERO
    ========================================================= */
 
-/* Asymmetric split: text left, 3D photo card right. Behind it,
-   a faint blueprint grid fades out from the photo, and one soft
-   teal light sits behind the card. */
+/* Split: text on the left, the mounted portrait on the right,
+   centred against each other. Stacked on phones, with the
+   portrait after the actions. */
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  gap: var(--space-8);
   align-items: center;
+  gap: var(--space-7);
   padding-block: var(--space-8) var(--section-space);
 }
 
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.hero::before {
-  background-image:
-    linear-gradient(var(--color-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 3.5rem 3.5rem;
-  opacity: 0.4;
-
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 75% 45%, #000 10%, transparent 70%);
-  mask-image: radial-gradient(ellipse 60% 60% at 75% 45%, #000 10%, transparent 70%);
-}
-
-.hero::after {
-  background: radial-gradient(circle at 75% 48%, rgb(66 232 197 / 0.1), transparent 38%);
-}
-
-.hero__content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* Mono eyebrow with a terminal caret. */
 .hero__greeting {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-block-end: var(--space-5);
-
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-}
-
-.hero__greeting::before {
-  content: "";
-  inline-size: var(--space-6);
-  block-size: 1px;
-  background-color: currentColor;
-}
-
-.hero__greeting::after {
-  content: "";
-  inline-size: 0.5rem;
-  block-size: 1.05em;
-  margin-inline-start: calc(var(--space-2) * -1);
-  background-color: currentColor;
-  opacity: 0.85;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  line-height: var(--line-height-snug);
 }
 
 .hero__name {
-  font-size: var(--text-5xl);
-  line-height: 1.02;
-  letter-spacing: var(--letter-spacing-display);
+  margin-block-start: var(--space-3);
+
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .hero__title {
@@ -578,30 +446,10 @@ a:focus-visible {
   line-height: var(--line-height-snug);
 }
 
-/* Each role stays whole, so a narrow screen breaks the line at the
-   dot and never inside "AI-Augmented". */
+/* Each role stays whole, so a narrow screen breaks the line at
+   the dot and never inside "AI-Augmented". */
 .hero__role {
   white-space: nowrap;
-}
-
-.hero__location {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-block-start: var(--space-3);
-
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-}
-
-.hero__location::before {
-  content: "";
-  flex-shrink: 0;
-  inline-size: 0.45rem;
-  block-size: 0.45rem;
-  background-color: var(--color-accent);
-  border-radius: var(--radius-full);
 }
 
 .hero__intro {
@@ -614,199 +462,51 @@ a:focus-visible {
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--space-3);
   margin-block-start: var(--space-6);
 }
 
-/* ---------- Buttons (shared by hero and projects) ---------- */
-.hero__link--primary,
-.hero__link--secondary,
-.project-card__link {
-  display: inline-block;
-  padding: var(--space-3) var(--space-5);
-
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-snug);
-
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-
-  transition:
-    transform var(--transition-fast),
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-/* Primary: solid teal with an arrow. */
-.hero__link--primary,
-.project-card__link--live {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.hero__link--primary::after {
-  content: "\202F→";
-  content: "\202F→" / "";
-  display: inline-block;
-  transition: transform var(--transition-fast);
-}
-
-.hero__link--primary:hover,
-.project-card__link--live:hover {
-  background-color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  box-shadow: var(--shadow-accent);
-  transform: translateY(-2px);
-}
-
-.hero__link--primary:hover::after {
-  transform: translateX(3px);
-}
-
-/* Secondary: outlined. */
-.hero__link--secondary,
-.project-card__link--code {
-  background-color: rgb(21 27 38 / 0.6);
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
-}
-
-.hero__link--secondary:hover,
-.project-card__link--code:hover {
-  background-color: var(--color-surface-hover);
-  border-color: var(--color-border-accent);
-  transform: translateY(-2px);
-}
-
-.hero__link--primary:active,
-.hero__link--secondary:active,
-.project-card__link:active {
-  box-shadow: none;
-  transform: scale(0.98);
-}
-
-/* Social links: quiet underlined text. */
-.hero__link--social {
-  padding-block: var(--space-2);
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-
-  text-decoration: underline;
-  text-decoration-color: var(--color-border-strong);
-  text-underline-offset: 0.35em;
-
-  transition:
-    color var(--transition-fast),
-    text-decoration-color var(--transition-fast);
-}
-
-.hero__link--social:hover {
-  color: var(--color-text);
-  text-decoration-color: var(--color-accent);
-}
-
-/* ---------- Profile photo: layered 3D card ----------
-   The figure is a 3D stage. Three layers share one grid cell:
-     ::before  plate pushed back in depth, with a teal edge
-     img       the photo, tilted towards the text
-     ::after   soft shadow on the "floor"
-   Hovering straightens and lifts the card. */
+/* ---------- Moment 1: the portrait as a drawing sheet ----------
+   A paper sheet with an ink border, the photo inside it, and
+   the title block of real facts underneath. Square corners, as
+   on a drawing; one soft neutral shadow lifts it off the desk. */
 .hero__media {
-  --photo-width: min(100% - var(--space-7), 19rem);
-  --tilt: rotateY(-14deg) rotateX(5deg);
+  justify-self: center;
+  inline-size: min(100%, 22rem);
+  padding: var(--space-3);
 
-  display: grid;
-  place-items: center;
-  padding-block-end: var(--space-6);
-  perspective: 1100px;
-}
-
-.hero__media::before,
-.hero__photo,
-.hero__media::after {
-  grid-area: 1 / 1;
-}
-
-.hero__media::before {
-  content: "";
-  inline-size: var(--photo-width);
-  aspect-ratio: 616 / 823;
-
-  background: linear-gradient(150deg, var(--color-accent-soft), transparent 60%), var(--color-surface);
-  border: 1px solid var(--color-border-accent);
-  border-radius: var(--radius-lg);
-
-  transform: var(--tilt) translate3d(1.25rem, 1.25rem, -60px);
-  transition: transform var(--transition-slow);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sheet);
 }
 
 .hero__photo {
-  position: relative;
-  z-index: 1;
-  inline-size: var(--photo-width);
-  aspect-ratio: 616 / 823;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-
-  border: 1px solid rgb(244 244 245 / 0.12);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg), var(--shadow-accent);
-
-  transform: var(--tilt);
-  transition: transform var(--transition-slow);
-}
-
-.hero__media::after {
-  content: "";
-  align-self: end;
-  inline-size: calc(var(--photo-width) * 0.75);
-  block-size: 1.5rem;
-  translate: 0 var(--space-5);
-
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
-  transition: transform var(--transition-slow), opacity var(--transition-slow);
-}
-
-@media (hover: hover) {
-  .hero__media:hover .hero__photo {
-    transform: rotateY(-5deg) rotateX(2deg) translateY(-0.5rem);
-  }
-
-  .hero__media:hover::before {
-    transform: rotateY(-5deg) rotateX(2deg) translate3d(1.75rem, 1.5rem, -90px);
-  }
-
-  .hero__media:hover::after {
-    opacity: 0.6;
-    transform: scaleX(0.85);
-  }
+  object-position: 50% 15%;
+  border: 1px solid var(--color-rule);
 }
 
 @media (min-width: 48rem) {
   .hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: var(--space-7);
-  }
-
-  .hero__media {
-    --photo-width: min(100% - var(--space-6), 18rem);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    column-gap: var(--space-6);
   }
 }
 
 @media (min-width: 64rem) {
   .hero {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-8);
+    column-gap: var(--space-9);
     min-block-size: calc(100svh - var(--header-height));
-    padding-block: var(--space-7);
+    padding-block: var(--space-8);
   }
 
   .hero__media {
-    --photo-width: min(100% - var(--space-7), 22rem);
+    justify-self: end;
+    inline-size: min(100%, 25rem);
   }
 }
 
@@ -815,28 +515,133 @@ a:focus-visible {
    07. SHARED COMPONENTS
    ========================================================= */
 
-/* Small mono field labels. */
-.project-card__subtitle,
+/* ---------- The title block (signature) ----------
+   Ruled cells with a small DIN label over each value, like the
+   corner block of an engineering drawing. The 1px gap shows the
+   ink-rule background through, so every cell shares its lines. */
+.title-block {
+  margin-block-start: var(--space-3);
+}
+
+.title-block__list,
+.education-card__details,
+.certificate-card__details {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+
+  background-color: var(--color-rule);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-sm);
+}
+
+.title-block__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.title-block__field--wide {
+  grid-column: 1 / -1;
+}
+
+.title-block__field,
+.education-card__detail,
+.certificate-card__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+}
+
+.title-block__label,
 .education-card__label,
 .certificate-card__label,
 .contact-list__label {
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-snug);
-  letter-spacing: 0.02em;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 }
 
-/* Underlined text links inside cards: never colour alone. */
+.title-block__value,
+.education-card__value,
+.certificate-card__value {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-snug);
+}
+
+/* ---------- Buttons ----------
+   Primary: an ink fill that turns green on hover.
+   Secondary: an ink outline on paper. */
+.hero__link--primary,
+.hero__link--secondary,
+.project-card--featured .project-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  padding: var(--space-2) var(--space-5);
+
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  text-align: center;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hero__link--primary,
+.project-card--featured .project-card__link--live {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.hero__link--primary:hover,
+.project-card--featured .project-card__link--live:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.hero__link--secondary,
+.project-card--featured .project-card__link--code {
+  border-color: var(--color-rule-strong);
+  color: var(--color-text);
+}
+
+.hero__link--secondary:hover,
+.project-card--featured .project-card__link--code:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.hero__link--primary:active,
+.hero__link--secondary:active,
+.project-card--featured .project-card__link:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Text links ----------
+   Ink text with a quiet underline that turns green on hover. */
 .achievement-card__link,
 .profile-card__link,
 .contact-list__link,
-.site-footer__top {
-  text-decoration: underline;
+.site-footer__top,
+.project-card:not(.project-card--featured) .project-card__link {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-rule);
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--color-border-strong);
-  text-underline-offset: 0.3em;
+  text-underline-offset: 0.25em;
 
   transition:
     color var(--transition-fast),
@@ -846,281 +651,196 @@ a:focus-visible {
 .achievement-card__link:hover,
 .profile-card__link:hover,
 .contact-list__link:hover,
-.site-footer__top:hover {
+.site-footer__top:hover,
+.project-card:not(.project-card--featured) .project-card__link:hover {
   color: var(--color-accent);
   text-decoration-color: currentColor;
 }
 
-/* External-link arrow. A narrow no-break space joins it to the
-   last word, so it never wraps onto a line alone. */
-.project-card__link::after,
-.achievement-card__link::after,
-.profile-card__link::after,
-.contact-list__item--linkedin .contact-list__link::after,
-.contact-list__item--github .contact-list__link::after {
+/* An arrow marks every link that opens another site. It is
+   decoration only: the hidden "(opens in a new tab)" text
+   already tells screen readers. A narrow no-break space keeps
+   the arrow on the line with its last word. */
+.site-main a[target="_blank"]::after {
   content: "\202F↗";
   content: "\202F↗" / "";
   font-size: 0.85em;
 }
 
-/* Mono tags (project technologies). */
-.project-card__tech {
-  padding: 0.125rem var(--space-3);
-
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.9;
-
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-}
-
 
 /* =========================================================
-   08. ABOUT — editorial layout
+   08. ABOUT
    ========================================================= */
 
-/* The first paragraph is set as a large lead. On desktop it
-   takes the left column and the other two paragraphs sit to
-   its right, like an article opening. */
+/* Desktop: a large lead paragraph on the left, the two
+   supporting paragraphs on the right; interests and principles
+   below, each with its label in a narrow left column. */
 .about__text {
   display: grid;
   gap: var(--space-4);
 }
 
 .about__paragraph {
-  max-inline-size: 62ch;
+  max-inline-size: 40rem;
   color: var(--color-text-secondary);
 }
 
 .about__paragraph:first-child {
+  max-inline-size: 36ch;
   color: var(--color-text);
   font-size: var(--text-2xl);
   line-height: 1.45;
-  letter-spacing: -0.01em;
 }
 
-/* Interests: a single flowing line separated by slashes, not
-   another set of tags. */
-.about__interests {
+.about__interests,
+.about__approach {
+  display: grid;
+  gap: var(--space-2) var(--space-6);
   margin-block-start: var(--space-8);
-  padding-block: var(--space-5);
-  border-block: 1px solid var(--color-border);
-}
-
-.about__interests .about__subtitle {
-  margin-block-end: var(--space-3);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-regular);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-border);
 }
 
 .interest-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
-  color: var(--color-text);
+  row-gap: var(--space-1);
   font-size: var(--text-lg);
-  line-height: var(--line-height-snug);
 }
 
-.interest-list__item {
-  display: inline-flex;
-  gap: var(--space-3);
-}
-
-.interest-list__item + .interest-list__item::before {
-  content: "/";
-  content: "/" / "";
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-}
-
-/* Principles: four columns, each with an outlined numeral. */
-.about__approach {
-  margin-block-start: var(--space-8);
+.interest-list__item:not(:last-child)::after {
+  content: ",\00a0";
+  content: ",\00a0" / "";
+  color: var(--color-text-muted);
 }
 
 .principle-list {
-  counter-reset: principle;
   display: grid;
-  gap: var(--space-6) var(--space-5);
-}
-
-.principle {
-  counter-increment: principle;
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--color-border);
-}
-
-.principle::before {
-  content: counter(principle, decimal-leading-zero);
-  content: counter(principle, decimal-leading-zero) / "";
-  display: block;
-  margin-block-end: var(--space-3);
-
-  color: transparent;
-  font-family: var(--font-mono);
-  font-size: var(--text-4xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1;
-  -webkit-text-stroke: 1px var(--color-border-accent);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6);
 }
 
 .principle__title {
-  margin-block-end: var(--space-2);
+  font-family: var(--font-display);
   font-size: var(--text-lg);
-  line-height: var(--line-height-snug);
+  font-weight: var(--font-weight-medium);
 }
 
 .principle__text {
+  margin-block-start: var(--space-2);
   color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-}
-
-@media (min-width: 48rem) {
-  .principle-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 64rem) {
   .about__text {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--space-8);
+  }
+
+  .about__text {
+    grid-template-rows: auto 1fr;
     align-items: start;
   }
 
   .about__paragraph:first-child {
-    grid-row: 1 / span 2;
+    grid-row: span 2;
+  }
+
+  .about__interests,
+  .about__approach {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    align-items: baseline;
+  }
+
+  .about__interests .about__subtitle,
+  .about__approach .about__subtitle {
+    margin-block-end: 0;
   }
 
   .principle-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
   }
 }
 
 
 /* =========================================================
-   09. EXPERIENCE — project log
+   09. EXPERIENCE
    ========================================================= */
 
-.experience > .section-title {
-  margin-block-end: var(--space-5);
-}
-
+/* The honest note comes first, set like a margin note in ink. */
 .experience__note {
-  max-inline-size: 42rem;
-  padding: var(--space-3) var(--space-4);
+  max-inline-size: 40rem;
+  margin-block-end: var(--space-7);
+  padding-inline-start: var(--space-4);
 
   color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-
-  background-color: var(--color-surface);
-  border-inline-start: 2px solid var(--color-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-inline-start: 2px solid var(--color-rule-strong);
 }
 
 .experience-card {
   display: grid;
-  gap: var(--space-3);
-  margin-block-start: var(--space-7);
+  gap: var(--space-5) var(--space-7);
 }
 
 .experience-card__title {
-  font-size: var(--text-2xl);
-  line-height: var(--line-height-snug);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
 }
 
 .experience-card__type {
-  justify-self: start;
-  padding: var(--space-1) var(--space-3);
-
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: var(--line-height-snug);
-
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-}
-
-/* Entries read like a numbered log: a mono index in a gutter,
-   hairlines between rows. No dates or job titles are implied. */
-.experience-card__list {
-  counter-reset: entry;
-  margin-block-start: var(--space-4);
-  border-block-start: 1px solid var(--color-border);
+  margin-block-start: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .experience-card__item {
-  counter-increment: entry;
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: var(--space-3);
   padding-block: var(--space-4);
-
-  color: var(--color-text-secondary);
-  border-block-end: 1px solid var(--color-border);
+  border-block-start: 1px solid var(--color-border);
 }
 
-.experience-card__item::before {
-  content: counter(entry, decimal-leading-zero);
-  content: counter(entry, decimal-leading-zero) / "";
-  padding-block-start: 0.2em;
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+.experience-card__item:last-child {
+  border-block-end: 1px solid var(--color-border);
 }
 
 @media (min-width: 64rem) {
   .experience-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--space-8);
-    align-items: start;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: auto auto 1fr;
+    row-gap: var(--space-1);
+  }
+
+  .experience-card__title,
+  .experience-card__type {
+    grid-column: 1;
   }
 
   .experience-card__list {
     grid-column: 2;
-    grid-row: 1 / span 2;
-    margin-block-start: 0;
+    grid-row: 1 / span 3;
+  }
+
+  .experience-card__item:first-child {
+    padding-block-start: 0;
+    border-block-start: 0;
   }
 }
 
 
 /* =========================================================
-   10. EDUCATION — timeline
+   10. EDUCATION
    ========================================================= */
 
-/* A vertical rail with one node per qualification. The current
-   course has a filled teal node and its "Currently pursuing"
-   text; the completed one has a hollow node. */
+/* Two records, each a card with its facts in a title block. */
 .education__list {
-  position: relative;
   display: grid;
-  gap: var(--space-6);
-  padding-inline-start: var(--space-6);
-}
-
-.education__list::before {
-  content: "";
-  position: absolute;
-  inset-block: var(--space-2);
-  inset-inline-start: 5px;
-  inline-size: 1px;
-  background: linear-gradient(var(--color-border-accent), var(--color-border));
+  gap: var(--space-5);
 }
 
 .education-card {
-  position: relative;
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
+  display: grid;
+  align-items: start;
+  gap: var(--space-3) var(--space-6);
   padding: var(--space-5);
 
   background-color: var(--color-surface);
@@ -1128,98 +848,64 @@ a:focus-visible {
   border-radius: var(--radius-lg);
 }
 
-.education-card::before {
-  content: "";
-  position: absolute;
-  inset-block-start: calc(var(--space-5) + 0.35em);
-  inset-inline-start: calc(var(--space-6) * -1);
-  inline-size: 11px;
-  block-size: 11px;
-
-  background-color: var(--color-bg);
-  border: 2px solid var(--color-text-muted);
-  border-radius: var(--radius-full);
-}
-
-.education-card--current {
-  border-color: var(--color-border-accent);
-}
-
-.education-card--current::before {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px var(--color-accent-soft);
-}
-
 .education-card__title {
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  line-height: var(--line-height-snug);
 }
 
+/* "Currently pursuing", marked with a small green dot. */
 .education-card__status {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
 
   color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: var(--line-height-snug);
-
-  background-color: var(--color-accent-soft);
-  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
 }
 
-/* Details as a spec sheet: cells separated by 1px lines. */
+.education-card__status::before {
+  content: "";
+  inline-size: var(--space-2);
+  aspect-ratio: 1;
+  background-color: currentColor;
+  border-radius: 50%;
+}
+
 .education-card__details {
-  align-self: stretch;
-  display: grid;
-  gap: 1px;
   margin-block-start: var(--space-2);
-
-  background-color: var(--color-border);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.education-card__detail {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background-color: var(--color-surface);
 }
 
 .education-card__value {
-  color: var(--color-text);
-  font-variant-numeric: tabular-nums;
+  font-size: var(--text-base);
 }
 
-@container (min-width: 34rem) {
+@media (min-width: 48rem) {
   .education-card__details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* An odd last cell spans the row, so no empty cell shows. */
   .education-card__detail:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 48rem) {
-  .education__list {
-    gap: var(--space-7);
-    padding-inline-start: var(--space-7);
-  }
-
+@media (min-width: 64rem) {
   .education-card {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: auto auto 1fr;
     padding: var(--space-6);
   }
 
-  .education-card::before {
-    inset-block-start: calc(var(--space-6) + 0.35em);
-    inset-inline-start: calc(var(--space-7) * -1);
+  .education-card__title,
+  .education-card__status {
+    grid-column: 1;
+  }
+
+  .education-card__details {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-block-start: 0;
   }
 }
 
@@ -1231,47 +917,26 @@ a:focus-visible {
 /* A wrapping flex row of cards: GiftGenius takes a full row,
    the two others share the next one from tablet up. */
 .projects__list {
-  counter-reset: project;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-5);
 }
 
 .project-card {
-  counter-increment: project;
-  position: relative;
   flex: 1 1 100%;
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
   padding: var(--space-5);
 
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-
-  transition:
-    transform var(--transition-normal),
-    border-color var(--transition-normal),
-    box-shadow var(--transition-normal);
-}
-
-/* Project number, top right, in the line-number style. */
-.project-card::before {
-  content: counter(project, decimal-leading-zero);
-  content: counter(project, decimal-leading-zero) / "";
-  position: absolute;
-  inset-block-start: var(--space-5);
-  inset-inline-end: var(--space-5);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  border-radius: var(--radius-xl);
 }
 
 .project-card__title {
-  padding-inline-end: var(--space-7);
-  font-size: var(--text-xl);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
   line-height: var(--line-height-snug);
 }
 
@@ -1282,64 +947,56 @@ a:focus-visible {
 }
 
 .project-card__subtitle {
-  margin-block: var(--space-5) var(--space-3);
+  margin-block-start: var(--space-5);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.01em;
 }
 
+/* Technologies as one plain line, separated by slashes. */
 .project-card__tech-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-block-end: var(--space-6);
+  margin-block-start: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.project-card__tech:not(:last-child)::after {
+  content: "/";
+  content: "/" / "";
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
 }
 
 .project-card__links {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   margin-block-start: auto;
-}
-
-.project-card__link {
+  padding-block-start: var(--space-6);
   font-size: var(--text-sm);
 }
 
 .project-card__note {
-  align-self: flex-start;
-  padding: var(--space-2) var(--space-3);
-
+  margin-block-start: auto;
+  padding-block-start: var(--space-6);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: var(--line-height-snug);
-
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-sm);
-}
-
-/* Secondary cards lift slightly on hover (mouse only). */
-@media (hover: hover) {
-  .project-card:not(.project-card--featured):hover {
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-4px);
-  }
+  font-size: var(--text-sm);
 }
 
 /* ---------- Featured project: GiftGenius ---------- */
-.project-card--featured {
-  background:
-    radial-gradient(ellipse 70% 50% at 100% 0%, var(--color-accent-soft), transparent 70%),
-    var(--color-surface);
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-md);
-}
-
 .project-card--featured .project-card__title {
   font-size: var(--text-3xl);
-  letter-spacing: var(--letter-spacing-tight);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
 }
 
 .project-card--featured .project-card__description {
+  color: var(--color-text);
   font-size: var(--text-lg);
 }
 
@@ -1350,17 +1007,22 @@ a:focus-visible {
 }
 
 .project-card__intro .project-card__links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-block-start: 0;
 }
 
 .project-card__subtitle--gallery {
   margin-block-start: var(--space-7);
+  margin-block-end: var(--space-3);
 }
 
-/* ---------- Screenshot gallery ----------
-   Phones: one column; the phone screenshot stays phone-sized.
-   Tablet: a 12-column grid, home + phone screenshot on row 1.
-   Desktop: the gallery joins the card's own grid (see below). */
+/* ---------- Moment 2: the screenshot gallery ----------
+   The only full colour on the page. Phones: one column, the
+   phone screenshot stays phone-sized. Tablet: a 12-column grid,
+   home + phone screenshot on row 1. Desktop: the gallery joins
+   the card's own grid (see below). */
 .project-gallery {
   display: grid;
   gap: var(--space-5) var(--space-4);
@@ -1377,7 +1039,7 @@ a:focus-visible {
   inline-size: 100%;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 }
 
 .project-gallery__caption {
@@ -1386,8 +1048,8 @@ a:focus-visible {
   line-height: var(--line-height-snug);
 }
 
-/* The main screenshot sits in a browser-window frame: a title
-   bar with three dots, drawn with gradients. */
+/* The home screenshot sits in a plain browser window: a title
+   bar with three grey dots, drawn with gradients. */
 .project-gallery__item--featured {
   gap: 0;
 }
@@ -1397,10 +1059,10 @@ a:focus-visible {
   block-size: 1.75rem;
 
   background:
-    radial-gradient(circle, var(--color-border-strong) 0 4px, transparent 4.5px) 0.75rem 50% / 0.75rem 0.75rem no-repeat,
-    radial-gradient(circle, var(--color-border-strong) 0 4px, transparent 4.5px) 1.75rem 50% / 0.75rem 0.75rem no-repeat,
-    radial-gradient(circle, var(--color-border-strong) 0 4px, transparent 4.5px) 2.75rem 50% / 0.75rem 0.75rem no-repeat,
-    var(--color-bg-secondary);
+    radial-gradient(circle, var(--color-rule) 0 4px, transparent 4.5px) 0.75rem 50% / 0.75rem 0.75rem no-repeat,
+    radial-gradient(circle, var(--color-rule) 0 4px, transparent 4.5px) 1.75rem 50% / 0.75rem 0.75rem no-repeat,
+    radial-gradient(circle, var(--color-rule) 0 4px, transparent 4.5px) 2.75rem 50% / 0.75rem 0.75rem no-repeat,
+    var(--color-surface-hover);
   border: 1px solid var(--color-border);
   border-block-end: 0;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -1408,7 +1070,7 @@ a:focus-visible {
 
 .project-gallery__item--featured .project-gallery__image {
   border-radius: 0 0 var(--radius-md) var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sheet);
 }
 
 .project-gallery__item--featured .project-gallery__caption {
@@ -1423,11 +1085,6 @@ a:focus-visible {
   .project-card {
     flex-basis: calc((100% - var(--space-5)) / 2);
     padding: var(--space-6);
-  }
-
-  .project-card::before {
-    inset-block-start: var(--space-6);
-    inset-inline-end: var(--space-6);
   }
 
   .project-card--featured {
@@ -1477,14 +1134,8 @@ a:focus-visible {
   .project-card--featured {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--space-5);
-    row-gap: var(--space-5);
+    gap: var(--space-5);
     padding: var(--space-7);
-  }
-
-  .project-card--featured::before {
-    inset-block-start: var(--space-7);
-    inset-inline-end: var(--space-7);
   }
 
   .project-card__intro {
@@ -1511,7 +1162,6 @@ a:focus-visible {
     grid-column: 6 / -1;
     grid-row: 1;
     align-self: center;
-    margin-block-start: var(--space-6);
   }
 
   .project-card--featured .project-gallery__item--mobile {
@@ -1529,33 +1179,27 @@ a:focus-visible {
   margin-block-start: var(--space-8);
 }
 
-.achievements__list {
-  display: grid;
-  gap: var(--space-5);
+/* ---------- Rankings: a results ledger ----------
+   One row per event, not three equal cards. The rank is the
+   figure that matters, so it alone is set large and green. */
+.achievements__group--rankings .achievements__list {
+  border-block-end: 1px solid var(--color-rule);
 }
 
-/* ---------- Rankings: the rank is the headline ----------
-   "Rank 112" is set large in mono, "of 4,094" quietly after it,
-   and the standing ("Top 3%") as a small outlined tag. A teal
-   top edge marks each card. No medals or trophies. */
 .achievement-card {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-5);
-
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-block-start: 2px solid var(--color-accent);
-  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--color-rule);
 }
 
 .achievement-card__title {
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   line-height: var(--line-height-snug);
 }
 
 .achievement-card__organiser {
-  margin-block-start: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
@@ -1564,60 +1208,86 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2) var(--space-3);
-  margin-block: var(--space-5);
-  padding-block: var(--space-5);
-  border-block: 1px solid var(--color-border);
+  gap: var(--space-1) var(--space-3);
+  margin-block: var(--space-2);
 }
 
 .achievement-card__rank {
-  color: var(--color-text);
-  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-regular);
   line-height: 1;
-  letter-spacing: var(--letter-spacing-tight);
   font-variant-numeric: tabular-nums;
 }
 
 .achievement-card__field {
   color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
   font-variant-numeric: tabular-nums;
 }
 
 .achievement-card__standing {
   flex-basis: 100%;
-  justify-self: start;
-  max-inline-size: max-content;
-  padding: var(--space-1) var(--space-3);
-
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: var(--line-height-snug);
-
-  border: 1px solid var(--color-border-accent);
-  border-radius: var(--radius-sm);
-}
-
-.achievement-card__description {
-  margin-block-end: var(--space-5);
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-}
-
-.achievement-card__link {
-  align-self: flex-start;
-  margin-block-start: auto;
+  color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
 }
 
-/* ---------- Certificates: evidence, one step quieter ---------- */
+.achievement-card__description {
+  max-inline-size: 40rem;
+  color: var(--color-text-secondary);
+}
+
+.achievement-card__link {
+  justify-self: start;
+  font-size: var(--text-sm);
+}
+
+/* Desktop: event | result | what was built, in three columns. */
+@media (min-width: 64rem) {
+  .achievement-card {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
+    padding-block: var(--space-6);
+  }
+
+  .achievement-card__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .achievement-card__organiser {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .achievement-card__result {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-block: 0;
+  }
+
+  .achievement-card__description {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .achievement-card__link {
+    grid-column: 3;
+    grid-row: 3;
+    align-self: end;
+    margin-block-start: var(--space-2);
+  }
+}
+
+/* ---------- Certificates: the evidence ---------- */
 .achievements__group--certificates .achievements__list {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-5);
 }
 
 .certificate-card {
@@ -1626,37 +1296,13 @@ a:focus-visible {
   gap: var(--space-4);
   padding: var(--space-4);
 
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-
-  transition: border-color var(--transition-normal), background-color var(--transition-normal);
-}
-
-.certificate-card:hover {
-  background-color: rgb(21 27 38 / 0.5);
-  border-color: var(--color-border-strong);
 }
 
 .certificate-card__title {
   font-size: var(--text-base);
-  line-height: var(--line-height-snug);
-}
-
-.certificate-card__details {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.certificate-card__detail {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: baseline;
-}
-
-.certificate-card__value {
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
   line-height: var(--line-height-snug);
 }
 
@@ -1676,212 +1322,107 @@ a:focus-visible {
   font-size: var(--text-xs);
 }
 
-@media (min-width: 64rem) {
-  .achievements__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Side by side, the three ranking cards share their row tracks
-     (title, organiser, result, description, link), so every
-     "Rank" line sits at the same height whatever the title length. */
-  @supports (grid-template-rows: subgrid) {
-    .achievement-card {
-      display: grid;
-      grid-row: span 5;
-      grid-template-rows: subgrid;
-      row-gap: 0;
-    }
-  }
-}
-
 
 /* =========================================================
-   13. TECHNICAL SKILLS — spec sheet
+   13. TECHNICAL SKILLS
    ========================================================= */
 
-/* Six groups in one panel, separated by shared 1px lines (the
-   panel's background shows through a 1px gap). */
+/* A plain specification table: the category on the left, the
+   skills as one comma-separated line on the right. No chips,
+   no percentage bars. */
 .skills__groups {
-  display: grid;
-  gap: 1px;
-
-  background-color: var(--color-border);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  border-block-end: 1px solid var(--color-border);
 }
 
 .skill-group {
-  padding: var(--space-5);
-  background-color: var(--color-bg-secondary);
-  transition: background-color var(--transition-normal);
-}
-
-.skill-group:hover {
-  background-color: var(--color-surface);
+  display: grid;
+  gap: var(--space-1) var(--space-6);
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
 }
 
 .skill-group__title {
-  margin-block-end: var(--space-4);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-snug);
 }
 
 .skill-group__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  font-size: var(--text-lg);
 }
 
-.skill-group__item {
-  padding: var(--space-1) var(--space-3);
-
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  line-height: var(--line-height-snug);
-
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+.skill-group__item:not(:last-child)::after {
+  content: ",\00a0";
+  content: ",\00a0" / "";
+  color: var(--color-text-muted);
 }
 
-/* Currently Learning: dashed panel, dashed tags and a half-filled
-   "in progress" marker — different without relying on colour. */
 .skills__block--learning {
-  margin-block-start: var(--space-7);
-  padding: var(--space-5);
-  border: 1px dashed var(--color-border-accent);
-  border-radius: var(--radius-lg);
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  margin-block-start: var(--space-8);
 }
 
 .skills__block--learning .skills__block-title {
-  margin-block-end: var(--space-2);
+  margin-block-end: 0;
 }
 
 .skills__note {
-  margin-block-end: var(--space-4);
+  max-inline-size: 36rem;
   color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-}
-
-.skill-group__list--learning .skill-group__item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  background-color: transparent;
-  border-style: dashed;
-  border-color: var(--color-border-accent);
-}
-
-.skill-group__list--learning .skill-group__item::before {
-  content: "";
-  flex-shrink: 0;
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-full);
 }
 
 @media (min-width: 48rem) {
-  .skills__groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .skill-group {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    align-items: baseline;
   }
 }
 
 @media (min-width: 64rem) {
-  .skills__groups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
+  .skills__block--current,
   .skills__block--learning {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--space-7);
-    align-items: start;
-    padding: var(--space-6);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--space-6);
   }
 
-  .skills__block--learning .skill-group__list--learning {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-  }
-
-  .skills__note {
+  .skills__block--current .skills__block-title {
     margin-block-end: 0;
+    padding-block-start: var(--space-4);
+  }
+
+  .skills__block--learning .skills__note,
+  .skills__block--learning .skill-group__list {
+    grid-column: 2;
   }
 }
 
 
 /* =========================================================
-   14. CODING PROFILES — link rows
+   14. CODING PROFILES
    ========================================================= */
 
-/* Three full-width rows rather than cards: monogram tile,
-   name and description, then the link. The whole row is the
-   click target (the link's ::before is stretched over it). */
+/* One full-width row per profile; the whole row is the link. */
 .coding-profiles__list {
-  display: grid;
-  border-block-start: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-border);
 }
 
 .profile-card {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: var(--space-4);
-  row-gap: var(--space-1);
-  padding: var(--space-5) var(--space-3);
-
-  border-block-end: 1px solid var(--color-border);
-  transition: background-color var(--transition-normal);
-}
-
-/* Monogram tile: GH / LC / HR. */
-.profile-card::before {
-  grid-row: 1 / span 3;
-  display: grid;
-  place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
-
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.04em;
-
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-
-  transition: border-color var(--transition-normal);
-}
-
-.profile-card--github::before {
-  content: "GH";
-  content: "GH" / "";
-}
-
-.profile-card--leetcode::before {
-  content: "LC";
-  content: "LC" / "";
-}
-
-.profile-card--hackerrank::before {
-  content: "HR";
-  content: "HR" / "";
+  gap: var(--space-1) var(--space-6);
+  padding: var(--space-4) var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast);
 }
 
 .profile-card__title {
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  line-height: var(--line-height-snug);
 }
 
 .profile-card__description {
@@ -1891,12 +1432,10 @@ a:focus-visible {
 
 .profile-card__link {
   justify-self: start;
-  margin-block-start: var(--space-2);
-  color: var(--color-text);
   font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
 }
 
+/* Stretch the link over the whole row. */
 .profile-card__link::before {
   content: "";
   position: absolute;
@@ -1905,68 +1444,24 @@ a:focus-visible {
 
 .profile-card:hover,
 .profile-card:focus-within {
-  background-color: var(--color-surface);
-}
-
-.profile-card:hover::before,
-.profile-card:focus-within::before {
-  border-color: var(--color-border-accent);
-}
-
-.profile-card:hover .profile-card__link {
-  color: var(--color-accent);
+  background-color: var(--color-surface-hover);
 }
 
 @media (min-width: 48rem) {
   .profile-card {
-    grid-template-columns: auto minmax(0, 14rem) minmax(0, 1fr) auto;
-    column-gap: var(--space-5);
-    padding: var(--space-5);
-  }
-
-  .profile-card::before {
-    grid-row: auto;
-  }
-
-  .profile-card__link {
-    margin-block-start: 0;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding-inline: var(--space-4);
   }
 }
 
 
 /* =========================================================
-   15. CONTACT — the closing section
+   15. CONTACT
    ========================================================= */
 
-/* It echoes the hero: the same faint grid and one soft light. */
-.contact {
-  position: relative;
-  isolation: isolate;
-  background-color: var(--color-bg-secondary);
-}
-
-.contact::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(circle at 78% 45%, rgb(66 232 197 / 0.09), transparent 40%),
-    linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 3.5rem 3.5rem,
-    linear-gradient(90deg, var(--color-border) 1px, transparent 1px) 0 0 / 3.5rem 3.5rem;
-
-  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 78% 45%, #000 15%, transparent 75%);
-  mask-image: radial-gradient(ellipse 55% 75% at 78% 45%, #000 15%, transparent 75%);
-  opacity: 0.6;
-}
-
-.contact > .section-title {
-  margin-block-end: var(--space-5);
-  font-size: var(--text-4xl);
-}
-
+/* The close: a short invitation on the left and, on the right,
+   the last title block of the page with the email set large. */
 .contact__intro {
   max-inline-size: 34rem;
   color: var(--color-text-secondary);
@@ -1974,71 +1469,90 @@ a:focus-visible {
 }
 
 .contact__details {
-  container-type: inline-size;
   margin-block-start: var(--space-7);
 }
 
 .contact-list {
-  border-block-start: 1px solid var(--color-border);
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+
+  background-color: var(--color-rule);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-sm);
 }
 
 .contact-list__item {
-  display: grid;
-  gap: var(--space-1);
-  padding-block: var(--space-4);
-  border-block-end: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
 }
 
-.contact-list__link {
-  justify-self: start;
-  color: var(--color-text);
-  font-size: var(--text-lg);
-  font-weight: var(--font-weight-medium);
+.contact-list__link,
+.contact-list__value {
+  font-size: var(--text-base);
   line-height: var(--line-height-snug);
   overflow-wrap: anywhere;
 }
 
-/* Email: the main call to action, largest and in teal. On very
-   narrow phones (320px) it shrinks with the viewport so the address
-   still fits on one line. */
-.contact-list__item--email .contact-list__link {
-  color: var(--color-accent);
-  font-size: min(var(--text-2xl), 6vw);
-  font-weight: var(--font-weight-semibold);
-  text-decoration-color: var(--color-border-accent);
-}
-
-.contact-list__item--email .contact-list__link:hover {
-  color: var(--color-accent-hover);
-}
-
 .contact-list__value {
-  color: var(--color-text-secondary);
-  font-size: var(--text-lg);
-  line-height: var(--line-height-snug);
+  color: var(--color-text);
 }
 
-@container (min-width: 30rem) {
-  .contact-list__item {
-    grid-template-columns: 6rem minmax(0, 1fr);
-    gap: var(--space-4);
-    align-items: baseline;
+.contact-list__link {
+  align-self: flex-start;
+}
+
+/* Email: the main call to action. On very narrow phones it
+   shrinks with the viewport so the address stays on one line. */
+.contact-list__item--email {
+  padding-block: var(--space-4);
+}
+
+.contact-list__item--email .contact-list__link {
+  font-family: var(--font-display);
+  font-size: min(var(--text-2xl), 5.4vw);
+  font-weight: var(--font-weight-regular);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 48rem) {
+  .contact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-list__item--email,
+  .contact-list__item:last-child:nth-child(even) {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 64rem) {
   .contact {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
     column-gap: var(--space-8);
-    align-items: start;
+  }
+
+  .contact .section-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .contact__intro {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .contact__details {
     grid-column: 2;
     grid-row: 1 / span 2;
-    align-self: center;
+    align-self: start;
     margin-block-start: 0;
   }
 }
@@ -2051,18 +1565,18 @@ a:focus-visible {
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-2) var(--space-6);
   padding-block: var(--space-6);
+
   border-block-start: 1px solid var(--color-border);
 }
 
 .site-footer__text,
 .site-footer__top {
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
 }
 
 .site-footer__top::after {
@@ -2073,16 +1587,15 @@ a:focus-visible {
 
 /* =========================================================
    17. MOTION
-   Only when the visitor allows motion. Two effects:
-   - the hero text and photo rise in once on load (staggered);
-   - section headings fade up as they scroll into view, using a
-     CSS scroll-driven animation where the browser supports it.
    ========================================================= */
 
+/* One entrance on load: the hero text and the sheet fade and
+   rise 8px, with a small stagger. Nothing loops, nothing moves
+   on scroll. Off entirely when the user prefers reduced motion. */
 @keyframes rise-in {
   from {
     opacity: 0;
-    translate: 0 0.75rem;
+    translate: 0 0.5rem;
   }
 
   to {
@@ -2091,49 +1604,29 @@ a:focus-visible {
   }
 }
 
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero__content > *,
   .hero__media {
-    animation: rise-in 700ms var(--ease-out) both;
+    animation: rise-in var(--transition-slow) both;
   }
 
   .hero__name {
-    animation-delay: 80ms;
+    animation-delay: 50ms;
   }
 
-  .hero__title,
-  .hero__location {
-    animation-delay: 160ms;
+  .hero__title {
+    animation-delay: 100ms;
   }
 
   .hero__intro {
-    animation-delay: 240ms;
+    animation-delay: 150ms;
   }
 
   .hero__actions {
-    animation-delay: 320ms;
-  }
-
-  .hero__media {
     animation-delay: 200ms;
   }
 
-  /* The caret blinks four times, then stays on. */
-  .hero__greeting::after {
-    animation: caret-blink 1s steps(1) 4;
-  }
-
-  @supports (animation-timeline: view()) {
-    .section-title {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+  .hero__media {
+    animation-delay: 250ms;
   }
 }
