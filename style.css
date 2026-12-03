@@ -1,0 +1,1961 @@
+/* =========================================================
+   Shubham Bhavar — Portfolio
+   style.css
+
+   Step 1: Design tokens, reset, base styles and
+   accessibility utilities. Section layouts come later.
+   ========================================================= */
+
+
+/* =========================================================
+   01. CSS VARIABLES (DESIGN TOKENS)
+   ========================================================= */
+
+:root {
+  /* Tell the browser this is a dark page, so scrollbars and
+     native form controls render in their dark versions. */
+  color-scheme: dark;
+
+  /* ---------- Background colours ---------- */
+  --color-bg: #0B0D12;              /* page background */
+  --color-bg-secondary: #10141D;    /* alternating section background */
+  --color-surface: #151B26;         /* cards */
+  --color-surface-hover: #1B2432;   /* cards on hover / focus */
+
+  /* ---------- Text colours ----------
+     Contrast on --color-surface: text 15.7:1, secondary 6.7:1,
+     muted 5.4:1. All pass WCAG AA (4.5:1) for normal text. */
+  --color-text: #F4F4F5;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #8A909C;
+
+  /* ---------- Accent colours ---------- */
+  --color-accent: #42E8C5;          /* electric teal */
+  --color-accent-hover: #65F0D3;
+  --color-accent-soft: rgb(66 232 197 / 0.12);   /* tinted backgrounds */
+  --color-on-accent: #0B0D12;       /* text placed on the accent colour */
+
+  /* ---------- Borders ---------- */
+  --color-border: #252C38;
+  --color-border-accent: rgb(66 232 197 / 0.35);
+
+  /* ---------- Typography ----------
+     System fonts only for now: no download, no layout shift,
+     and they look native on every device. A display font can
+     be discussed in a later step. */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.15;        /* large headings */
+  --line-height-snug: 1.35;         /* small headings, labels */
+  --line-height-body: 1.7;          /* paragraphs */
+
+  --letter-spacing-tight: -0.02em;  /* large headings */
+  --letter-spacing-wide: 0.08em;    /* small uppercase labels */
+
+  /* ---------- Font sizes ----------
+     Small sizes are fixed. Large sizes use clamp() so they
+     scale smoothly between mobile and desktop without
+     extra media queries. */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  --text-3xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --text-5xl: clamp(2.75rem, 1.8rem + 4.5vw, 5rem);   /* hero name */
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 0.25rem;   /*  4px */
+  --space-2: 0.5rem;    /*  8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 6rem;      /* 96px */
+
+  /* Vertical space between page sections: smaller on phones. */
+  --section-space: clamp(4rem, 3rem + 5vw, 7rem);
+
+  /* ---------- Layout ---------- */
+  --container-width: 1200px;
+  --container-padding: clamp(1rem, 4vw, 2rem);
+  --header-height: 4.5rem;   /* used for anchor scroll offset */
+
+  /* ---------- Border radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* ---------- Shadows ----------
+     Stronger than on a light page: soft shadows disappear
+     against a near-black background. */
+  --shadow-sm: 0 4px 12px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 12px 30px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.55);
+  --shadow-glow: 0 0 24px rgb(66 232 197 / 0.18);
+
+  /* ---------- Transitions ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-normal: 300ms var(--ease-out);
+  --transition-slow: 500ms var(--ease-out);
+}
+
+
+/* =========================================================
+   02. RESET & BASE STYLES
+   ========================================================= */
+
+/* Predictable sizing: padding and borders stay inside the
+   width, and default margins are removed. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Stop mobile browsers from enlarging text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* Keep section headings visible below a fixed header
+     when a nav link jumps to them. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+/* Smooth scrolling only for people who have not asked their
+   system to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings: tighter line height and balanced line breaks. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+/* Long words and URLs (email, LinkedIn) wrap instead of
+   pushing the page wider than a phone screen. */
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+dd,
+figcaption {
+  overflow-wrap: break-word;
+}
+
+/* Avoids a single word left alone on the last line. */
+p {
+  text-wrap: pretty;
+}
+
+/* Media never overflows its container and keeps its
+   aspect ratio when the width changes. */
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* Links take the surrounding text colour. Each section will
+   style its own links, so every link stays recognisable. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Form controls use the page font instead of the browser's
+   default. (The page has none yet; this keeps future ones
+   consistent.) */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Lists in this page are used for navigation, tags and cards,
+   so bullets are removed. Sections add their own markers. */
+ul,
+ol {
+  list-style: none;
+}
+
+/* <address> is italic by default; contact details should not be. */
+address {
+  font-style: normal;
+}
+
+/* Highlighted text uses the accent colour. */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+
+/* =========================================================
+   03. ACCESSIBILITY UTILITIES
+   ========================================================= */
+
+/* Clear focus ring for keyboard users only (not on mouse click). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Hidden on screen but still read by screen readers.
+   Used for the "(opens in a new tab)" link text. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to main content": off screen until it receives
+   keyboard focus, then it slides into view. */
+.skip-link {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 1000;
+
+  padding: var(--space-3) var(--space-4);
+
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-sm);
+
+  transform: translateY(calc(-100% - var(--space-6)));
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Respect "reduce motion": near-instant transitions and
+   animations everywhere, including those added in later steps. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   04. SHARED PAGE GUTTER (header + hero)
+   ========================================================= */
+
+/* The HTML has no wrapper elements, so the content is aligned
+   with padding instead: at least --container-padding, and on
+   wide screens enough to keep content within --container-width. */
+.site-header,
+.hero {
+  padding-inline: max(var(--container-padding), (100% - var(--container-width)) / 2);
+}
+
+
+/* =========================================================
+   05. HEADER & NAVIGATION
+   ========================================================= */
+
+/* Mobile first: the logo sits on its own row and the nine links
+   wrap onto the rows below it, so every link is always visible
+   and reachable with Tab. The header scrolls away with the page
+   on phones, so it never covers a large part of a small screen. */
+.site-header {
+  position: relative;
+  z-index: 100;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  min-height: var(--header-height);
+  padding-block: var(--space-3);
+
+  background-color: rgb(11 13 18 / 0.82);
+  border-bottom: 1px solid rgb(37 44 56 / 0.7);
+}
+
+/* ---------- Logo: "SB" monogram tile ---------- */
+.site-logo {
+  position: relative;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition: background-color var(--transition-fast);
+}
+
+/* Hover: one surface step, no glow. */
+.site-logo:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* ---------- Navigation ---------- */
+.site-nav {
+  flex-basis: 100%;   /* phones: a full row under the logo */
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+
+  /* Pull the row left by the link padding, so the first link's
+     text lines up with the logo's left edge. */
+  margin-inline: calc(var(--nav-link-padding, var(--space-3)) * -1);
+}
+
+.site-nav__link {
+  /* Horizontal padding, shared with the underline below. */
+  --nav-link-padding: var(--space-3);
+
+  position: relative;
+  display: block;
+  padding: var(--space-2) var(--nav-link-padding);
+
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+/* Underline that grows from the centre on hover/focus. It uses
+   the link's own colour: teal is kept for the few things that
+   matter (main buttons, rank numbers, email, focus ring). */
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--nav-link-padding);
+  inset-block-end: 0.3rem;
+  block-size: 2px;
+
+  background-color: currentColor;
+  border-radius: var(--radius-full);
+
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--color-text);
+  background-color: rgb(21 27 38 / 0.8);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Links sit close together: draw the focus ring just outside
+   the link instead of 4px away, so it does not touch neighbours. */
+.site-nav__link:focus-visible {
+  outline-offset: 1px;
+}
+
+.site-nav__link:active {
+  color: var(--color-text-secondary);
+}
+
+/* Phones: the header is not sticky, so anchor jumps need only
+   a small gap above the section heading. */
+@media (width < 48rem) {
+  html {
+    scroll-padding-top: var(--space-4);
+  }
+}
+
+/* Tablet and up: one sticky row, logo left, links right.
+   Links are slightly smaller here so all nine fit at 768px. */
+@media (min-width: 48rem) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    flex-wrap: nowrap;
+    padding-block: 0;
+
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .site-nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .site-nav__list {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-inline: 0;
+  }
+
+  .site-nav__link {
+    --nav-link-padding: var(--space-2);
+    font-size: 0.8125rem;   /* 13px */
+  }
+}
+
+/* Wide screens: more breathing room between links. */
+@media (min-width: 72rem) {
+  .site-nav__list {
+    gap: var(--space-1);
+  }
+
+  .site-nav__link {
+    --nav-link-padding: var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+
+/* =========================================================
+   06. HERO
+   ========================================================= */
+
+/* Mobile first: one column, text above the photo. */
+.hero {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+
+  padding-block: var(--space-8) var(--section-space);
+}
+
+/* ---------- Hero text ---------- */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* "Hello, I'm" — quiet monospace label with a short rule. */
+.hero__greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.hero__greeting::before {
+  content: "";
+  inline-size: var(--space-6);
+  block-size: 1px;
+  background-color: currentColor;
+}
+
+.hero__name {
+  font-size: var(--text-5xl);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.hero__title {
+  margin-block-start: var(--space-4);
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+/* Location with a small marker. */
+.hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.hero__location::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  background-color: currentColor;
+  border-radius: var(--radius-full);
+}
+
+.hero__intro {
+  max-inline-size: 36rem;
+  margin-block-start: var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+}
+
+/* ---------- Hero links (CTA buttons + social links) ---------- */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+/* Shared button shape for the two main calls to action. */
+.hero__link--primary,
+.hero__link--secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 3rem;
+  padding-inline: var(--space-5);
+
+  font-weight: var(--font-weight-medium);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+/* Primary: solid teal. */
+.hero__link--primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Arrow is decorative: the empty alt text after "/" keeps
+   screen readers from announcing it (older browsers fall
+   back to the first declaration). */
+.hero__link--primary::after {
+  content: "→";
+  content: "→" / "";
+  transition: transform var(--transition-fast);
+}
+
+/* Hover is a colour step only: no lift, no glow. */
+.hero__link--primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.hero__link--primary:hover::after {
+  transform: translateX(3px);
+}
+
+/* Secondary: outlined. */
+.hero__link--secondary {
+  background-color: rgb(21 27 38 / 0.6);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.hero__link--secondary:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-text-muted);
+}
+
+/* Pressed state for both buttons. */
+.hero__link--primary:active,
+.hero__link--secondary:active {
+  transform: scale(0.98);
+}
+
+/* Social links: quieter text links with an external-link arrow. */
+.hero__link--social {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.hero__link--social::after {
+  content: "↗";
+  content: "↗" / "";
+  font-size: var(--text-xs);
+}
+
+.hero__link--social:hover {
+  color: var(--color-text);
+  text-decoration-color: currentColor;
+}
+
+.hero__link--social:active {
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Profile photo: 3D card ----------
+   The figure is a 3D stage (perspective). Three layers share
+   one grid cell, so they stack exactly on top of each other:
+     ::before  - neutral plate pushed back in depth
+     img       - the photo, tilted towards the text
+     ::after   - soft shadow on the "floor" below the card  */
+.hero__media {
+  --photo-width: min(100% - var(--space-7), 19rem);
+  --tilt: rotateY(-14deg) rotateX(5deg);
+
+  display: grid;
+  place-items: center;
+  padding-block-end: var(--space-6);   /* room for the floor shadow */
+
+  perspective: 1100px;
+}
+
+.hero__media::before,
+.hero__photo,
+.hero__media::after {
+  grid-area: 1 / 1;
+}
+
+/* Back plate: same size as the photo, offset and pushed back,
+   so the card reads as a layered object rather than a flat image. */
+.hero__media::before {
+  content: "";
+  inline-size: var(--photo-width);
+  aspect-ratio: 616 / 823;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  transform: var(--tilt) translate3d(1.25rem, 1.25rem, -60px);
+  transition: transform var(--transition-slow);
+}
+
+/* The photo card itself. */
+.hero__photo {
+  position: relative;
+  z-index: 1;
+  inline-size: var(--photo-width);
+  aspect-ratio: 616 / 823;
+  object-fit: cover;
+
+  border: 1px solid rgb(244 244 245 / 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  transform: var(--tilt);
+  transition: transform var(--transition-slow);
+}
+
+/* Floor shadow: an ellipse below the card. */
+.hero__media::after {
+  content: "";
+  align-self: end;
+  inline-size: calc(var(--photo-width) * 0.75);
+  block-size: 1.5rem;
+  translate: 0 var(--space-5);
+
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+  transition: transform var(--transition-slow), opacity var(--transition-slow);
+}
+
+/* On devices with a mouse: hovering straightens the card,
+   lifts it, slides the back plate further out and shrinks
+   the floor shadow as the card "rises". */
+@media (hover: hover) {
+  .hero__media:hover .hero__photo {
+    transform: rotateY(-5deg) rotateX(2deg) translateY(-0.5rem);
+  }
+
+  .hero__media:hover::before {
+    transform: rotateY(-5deg) rotateX(2deg) translate3d(1.75rem, 1.5rem, -90px);
+  }
+
+  .hero__media:hover::after {
+    opacity: 0.6;
+    transform: scaleX(0.85);
+  }
+}
+
+/* ---------- Tablet: two columns ---------- */
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--space-7);
+  }
+
+  .hero__media {
+    --photo-width: min(100% - var(--space-6), 18rem);
+  }
+}
+
+/* ---------- Desktop: full-height hero ---------- */
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-8);
+    min-block-size: calc(100svh - var(--header-height));
+    padding-block: var(--space-7);
+  }
+
+  .hero__media {
+    --photo-width: min(100% - var(--space-7), 22rem);
+  }
+}
+
+
+/* =========================================================
+   07. SHARED SECTION STYLES
+   ========================================================= */
+
+/* Every section after the hero uses the same gutter as the
+   header and hero, the same vertical rhythm, and a hairline
+   that marks where one section ends and the next begins. */
+.about,
+.experience,
+.education,
+.projects,
+.achievements,
+.skills,
+.coding-profiles,
+.contact {
+  padding-block: var(--section-space);
+  padding-inline: max(var(--container-padding), (100% - var(--container-width)) / 2);
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Section numbers (01, 02, ...) come from a CSS counter, so the
+   HTML stays unchanged. The hero has no .section-title, so the
+   count starts at About Me. */
+.site-main {
+  counter-reset: section;
+}
+
+.section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-inline-size: 30ch;
+  margin-block-end: var(--space-7);
+
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Signature detail: an editor-style line number ("01 ——") above
+   each heading, in muted mono like a code gutter. It is the one
+   recurring decoration on the page. The number is decorative, so
+   the empty alt text keeps screen readers from reading it. */
+.section-title::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  content: counter(section, decimal-leading-zero) / "";
+  padding-inline-end: calc(var(--space-6) + var(--space-3));
+
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+
+  background: linear-gradient(currentColor, currentColor) right center / var(--space-6) 1px no-repeat;
+}
+
+/* Sub-headings inside sections (About, Achievements, Skills):
+   plain text, set apart by size only. */
+.about__subtitle,
+.achievements__subtitle,
+.skills__block-title {
+  margin-block-end: var(--space-5);
+
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+/* Small mono labels: field names in cards and lists. */
+.project-card__subtitle,
+.education-card__label,
+.certificate-card__label,
+.contact-list__label {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-snug);
+  letter-spacing: 0.04em;
+}
+
+/* External links get a small "↗" (decorative; the HTML already
+   says "opens in a new tab" for screen readers). A narrow
+   no-break space (U+202F) joins it to the last word, so it never
+   wraps onto a line alone and the underline runs under both. */
+.project-card__link::after,
+.achievement-card__link::after,
+.profile-card__link::after,
+.contact-list__item--linkedin .contact-list__link::after,
+.contact-list__item--github .contact-list__link::after {
+  content: "\202F↗";
+  content: "\202F↗" / "";
+  font-size: 0.85em;
+}
+
+/* When Tab scrolls a link into view, keep a gap at the screen
+   edge so its focus ring (drawn 4px outside) is not cut off. */
+a:focus-visible {
+  scroll-margin-block: var(--space-6);
+}
+
+
+/* =========================================================
+   08. ABOUT ME
+   ========================================================= */
+
+/* Mobile: text, interests and principles stack in reading order.
+   Desktop: text and interests side by side, principles below. */
+.about__text {
+  max-inline-size: 42rem;
+}
+
+.about__paragraph {
+  color: var(--color-text-secondary);
+}
+
+/* The first paragraph introduces the person: slightly larger. */
+.about__paragraph:first-child {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+}
+
+.about__paragraph + .about__paragraph {
+  margin-block-start: var(--space-4);
+}
+
+.about__interests {
+  margin-block-start: var(--space-7);
+}
+
+/* Interests: a ruled list, not tags, so it reads differently
+   from the skill and technology chips later on. */
+.interest-list {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.interest-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+
+  color: var(--color-text-secondary);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.interest-list__item::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  margin-block-start: 0.65em;
+  background-color: var(--color-text-muted);
+  border-radius: 1px;
+}
+
+.about__approach {
+  margin-block-start: var(--space-8);
+}
+
+/* Principles: numbered columns, each opened by a hairline.
+   Not cards: they are not clickable. */
+.principle-list {
+  counter-reset: principle;
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+}
+
+.principle {
+  counter-increment: principle;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.principle::before {
+  content: counter(principle, decimal-leading-zero);
+  content: counter(principle, decimal-leading-zero) / "";
+  display: block;
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.principle__title {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.principle__text {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 48rem) {
+  .principle-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title    title"
+      "text     interests"
+      "approach approach";
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .about > .section-title {
+    grid-area: title;
+  }
+
+  .about__text {
+    grid-area: text;
+  }
+
+  .about__interests {
+    grid-area: interests;
+    margin-block-start: 0;
+  }
+
+  .about__approach {
+    grid-area: approach;
+  }
+
+  .principle-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   09. INDEPENDENT PROJECTS & PRACTICAL EXPERIENCE
+   ========================================================= */
+
+/* The note sits close to the heading it qualifies. */
+.experience > .section-title {
+  margin-block-end: var(--space-5);
+}
+
+/* Honest framing, shown as a quiet aside with a rule. */
+.experience__note {
+  max-inline-size: 42rem;
+  padding-inline-start: var(--space-4);
+  color: var(--color-text-secondary);
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.experience-card {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-7);
+}
+
+.experience-card__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+/* "Self-directed projects and hackathons" as a small type tag. */
+.experience-card__type {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--line-height-snug);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* A vertical rail with a node per item: it shows a sequence of
+   work without dates, job titles or an employer. */
+.experience-card__list {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  margin-block-start: var(--space-4);
+  padding-inline-start: var(--space-6);
+}
+
+.experience-card__list::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.75rem;
+  inset-inline-start: 4px;
+  inline-size: 1px;
+  background-color: var(--color-border);
+}
+
+.experience-card__item {
+  position: relative;
+  max-inline-size: 62ch;
+  color: var(--color-text-secondary);
+}
+
+.experience-card__item::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.55em;
+  inset-inline-start: calc(var(--space-6) * -1);
+  inline-size: 9px;
+  block-size: 9px;
+
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-text-muted);
+  border-radius: var(--radius-full);
+}
+
+/* Desktop: title and tag on the left, the rail on the right. */
+@media (min-width: 64rem) {
+  .experience-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .experience-card__list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-block-start: 0;
+  }
+}
+
+
+/* =========================================================
+   10. EDUCATION
+   ========================================================= */
+
+.education__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Compact academic cards. Each card is a size container, so its
+   detail rows switch layout by the card's own width. */
+.education-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* The current course sits one surface step higher, and says
+   "Currently pursuing" in text: never marked by colour alone. */
+.education-card--current {
+  background-color: var(--color-surface-hover);
+}
+
+.education-card__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+/* Quiet status text; the small teal dot means "in progress". */
+.education-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--line-height-snug);
+}
+
+.education-card__status::before {
+  content: "";
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+}
+
+.education-card__details {
+  align-self: stretch;
+  margin-block-start: var(--space-2);
+}
+
+/* Narrow cards: label above value. */
+.education-card__detail {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.education-card__value {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide cards: label and value on one row. */
+@container (min-width: 26rem) {
+  .education-card__detail {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 48rem) {
+  .education__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   11. PROJECTS
+   ========================================================= */
+
+/* A slightly lighter band marks the main showcase of the page. */
+.projects {
+  background-color: var(--color-bg-secondary);
+}
+
+/* The cards sit in a wrapping flex row with a gap: one card per
+   row on phones; from tablet up, GiftGenius takes a full row and
+   the other two share the next one. */
+.projects__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+/* Shared card frame. Each card is also a flex column, so the
+   links sit at the bottom and side-by-side cards line up.
+   min-inline-size: 0 lets a card shrink below its content width
+   (the gallery would otherwise push it wider than the row). */
+.project-card {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);   /* light, neutral shadow */
+}
+
+/* Featured project: a raised surface and a panel radius. Its
+   screenshots carry the colour, so the frame stays plain. */
+.project-card--featured {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.project-card__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.project-card--featured .project-card__title {
+  font-size: var(--text-2xl);
+}
+
+.project-card__description {
+  max-inline-size: 62ch;
+  margin-block-start: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.project-card__subtitle {
+  margin-block: var(--space-6) var(--space-3);
+}
+
+/* ---------- Screenshot gallery ----------
+   Phones: one column, the phone screenshot kept at phone size.
+   Tablet and up: a 12-column grid. Row 1 pairs the large home
+   screenshot with the phone screenshot; the other six follow. */
+.project-gallery {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+}
+
+.project-gallery__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.project-gallery__image {
+  inline-size: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.project-gallery__caption {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-snug);
+}
+
+.project-gallery__item--mobile {
+  inline-size: min(100%, 13rem);
+}
+
+/* ---------- Technologies: mono tags ---------- */
+.project-card__tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+
+.project-card__tech {
+  padding: 0.125rem var(--space-3);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.9;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Links: live site = solid, source code = outline ---------- */
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: auto;
+}
+
+/* inline-block (not flex) keeps the "↗" next to the last word
+   when a long label wraps. Padding gives a ~45px tall target. */
+.project-card__link {
+  display: inline-block;
+  padding: var(--space-3) var(--space-4);
+
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+
+  background-color: rgb(21 27 38 / 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.project-card__link:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-text-muted);
+}
+
+.project-card__link--live {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.project-card__link--live:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.project-card__link:active {
+  transform: scale(0.98);
+}
+
+/* "Source code is currently private": a dashed box, so it reads
+   as a status note and not as a missing link. */
+.project-card__note {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-3);
+
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--line-height-snug);
+
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 48rem) {
+  /* Two cards per row: each starts at half the row minus half
+     the gap, so two fit exactly side by side. */
+  .project-card {
+    flex-basis: calc((100% - var(--space-5)) / 2);
+  }
+
+  .project-card--featured {
+    flex-basis: 100%;
+    padding: var(--space-6);
+  }
+
+  /* --gallery-span: columns per regular screenshot (2 per row
+     on tablet, 3 on desktop). Row 1 is always 9 + 3 columns. */
+  .project-gallery {
+    --gallery-span: 6;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .project-gallery__item {
+    grid-column: span var(--gallery-span);
+  }
+
+  .project-gallery__item--featured {
+    grid-column: 1 / span 9;
+    grid-row: 1;
+  }
+
+  /* The phone screenshot fills the height of the large one next
+     to it: `contain: size` and `aspect-ratio: auto` stop the tall
+     image from setting the row height (its width/height attributes
+     would otherwise give it a ratio), and object-fit crops only
+     its bottom. */
+  .project-gallery__item--mobile {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-column: 10 / -1;
+    grid-row: 1;
+    inline-size: auto;
+  }
+
+  .project-gallery__item--mobile .project-gallery__image {
+    block-size: 100%;
+    aspect-ratio: auto;
+    contain: size;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-card--featured {
+    padding: var(--space-7);
+  }
+
+  .project-gallery {
+    --gallery-span: 4;
+  }
+}
+
+
+/* =========================================================
+   12. ACHIEVEMENTS
+   ========================================================= */
+
+.achievements__group--certificates {
+  margin-block-start: var(--space-8);
+}
+
+.achievements__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* ---------- Hackathon rankings ----------
+   The result line is the key figure of each card: the largest
+   text, in teal, between two rules. No medals, trophies or glow. */
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.achievement-card__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.achievement-card__organiser {
+  margin-block-start: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.achievement-card__result {
+  margin-block: var(--space-4);
+  padding-block: var(--space-4);
+
+  color: var(--color-accent);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+
+  border-block: 1px solid var(--color-border);
+}
+
+.achievement-card__description {
+  margin-block-end: var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* Text links inside cards are underlined, so they are not
+   recognisable by colour alone. */
+.achievement-card__link {
+  align-self: flex-start;
+  margin-block-start: auto;
+
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+
+  transition: text-decoration-color var(--transition-fast);
+}
+
+.achievement-card__link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Certificates ----------
+   Outlined, not filled: they are evidence for the rankings above,
+   so they sit one step lower in the hierarchy. The image is pushed
+   to the bottom so the three certificates line up. */
+.achievements__group--certificates .achievements__list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.certificate-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.certificate-card__details {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.certificate-card__detail {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.certificate-card__value {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-snug);
+}
+
+.certificate-card__figure {
+  margin-block-start: auto;
+}
+
+.certificate-card__image {
+  inline-size: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.certificate-card__caption {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 64rem) {
+  .achievements__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   13. TECHNICAL SKILLS
+   ========================================================= */
+
+.skills {
+  background-color: var(--color-bg-secondary);
+}
+
+.skills__groups {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+}
+
+/* Each group opens with a hairline, like the About principles. */
+.skill-group {
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.skill-group__title {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.skill-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.skill-group__item {
+  padding: var(--space-1) var(--space-3);
+
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-snug);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Currently Learning ----------
+   Kept apart from the skills above: a dashed panel, dashed tags
+   and a half-filled "in progress" marker, so the difference does
+   not depend on colour. */
+.skills__block--learning {
+  margin-block-start: var(--space-8);
+  padding: var(--space-5);
+  border: 1px dashed var(--color-text-muted);
+  border-radius: var(--radius-md);
+}
+
+.skills__block--learning .skills__block-title {
+  margin-block-end: var(--space-2);
+}
+
+.skills__note {
+  margin-block-end: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.skill-group__list--learning .skill-group__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--color-text-muted);
+}
+
+.skill-group__list--learning .skill-group__item::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background: linear-gradient(90deg, var(--color-text-secondary) 50%, transparent 50%);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-full);
+}
+
+@media (min-width: 48rem) {
+  .skills__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .skills__groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Title and note on the left, the topics on the right. */
+  .skills__block--learning {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-7);
+    align-items: start;
+    padding: var(--space-6);
+  }
+
+  .skills__block--learning .skill-group__list--learning {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .skills__note {
+    margin-block-end: 0;
+  }
+}
+
+
+/* =========================================================
+   14. CODING PROFILES
+   ========================================================= */
+
+.coding-profiles__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Each profile is one clickable card: the link's ::before is
+   stretched over the card. A monogram tile (GH / LC / HR), in
+   the style of the SB logo, tells the three apart at a glance. */
+.profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition: background-color var(--transition-fast);
+}
+
+.profile-card::before {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block-end: var(--space-3);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.profile-card--github::before {
+  content: "GH";
+  content: "GH" / "";
+}
+
+.profile-card--leetcode::before {
+  content: "LC";
+  content: "LC" / "";
+}
+
+.profile-card--hackerrank::before {
+  content: "HR";
+  content: "HR" / "";
+}
+
+.profile-card__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.profile-card__description {
+  margin-block-end: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.profile-card__link {
+  margin-block-start: auto;
+
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Stretched link: the whole card is the click target. */
+.profile-card__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+/* Hover and keyboard focus: one surface step for the whole card
+   (the link keeps its own focus ring). No lift. */
+.profile-card:focus-within {
+  background-color: var(--color-surface-hover);
+}
+
+@media (hover: hover) {
+  .profile-card:hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+@media (min-width: 48rem) {
+  .coding-profiles__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   15. CONTACT
+   ========================================================= */
+
+/* The closing section: a lighter band, the largest heading
+   after the hero, and the email as the one teal element. */
+.contact {
+  background-color: var(--color-bg-secondary);
+}
+
+.contact > .section-title {
+  margin-block-end: var(--space-5);
+  font-size: var(--text-4xl);
+}
+
+.contact__intro {
+  max-inline-size: 34rem;
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+}
+
+/* The details list is a size container: rows are stacked when
+   narrow and label | value when there is room. */
+.contact__details {
+  container-type: inline-size;
+  margin-block-start: var(--space-7);
+}
+
+.contact-list {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.contact-list__item {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.contact-list__link {
+  justify-self: start;
+
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.contact-list__link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Email is the main way to get in touch: largest, in teal. */
+.contact-list__item--email .contact-list__link {
+  color: var(--color-accent);
+  font-size: var(--text-2xl);
+  text-decoration-color: var(--color-border-accent);
+}
+
+.contact-list__item--email .contact-list__link:hover {
+  color: var(--color-accent-hover);
+  text-decoration-color: currentColor;
+}
+
+.contact-list__value {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--line-height-snug);
+}
+
+@container (min-width: 30rem) {
+  .contact-list__item {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact__details {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-block-start: 0;
+  }
+}
+
+
+/* =========================================================
+   16. FOOTER
+   ========================================================= */
+
+.site-footer {
+  padding-block: var(--space-6);
+  padding-inline: max(var(--container-padding), (100% - var(--container-width)) / 2);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.site-footer__text {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
