@@ -8,6 +8,11 @@
   <title>Shubham Bhavar | Full Stack Java Developer &amp; AI-Augmented Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="theme-color" content="#0B0D12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shubham Bhavar | Full Stack Java Developer">
+  <meta property="og:description" content="Portfolio of Shubham Bhavar: Java, Spring Boot, MySQL and React projects, hackathon rankings and coding profiles.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -57,7 +62,13 @@
             <a class="hero__link hero__link--primary" href="#projects">View my projects</a>
           </li>
           <li class="hero__action">
-            <a class="hero__link hero__link--secondary" href="#contact">Contact me</a>
+            <a class="hero__link hero__link--secondary hero__link--cv" href="files/Shubham-Bhavar-Resume.pdf" download>Download CV<span class="visually-hidden"> (PDF, one page)</span></a>
+          </li>
+        </ul>
+
+        <ul class="hero__links">
+          <li class="hero__action">
+            <a class="hero__link hero__link--text" href="#contact">Contact me</a>
           </li>
           <li class="hero__action">
             <a class="hero__link hero__link--social" href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -292,7 +303,7 @@
             </figure>
           </div>
 
-          <div class="project-gallery project-gallery--giftgenius">
+          <div class="project-gallery project-gallery--giftgenius" id="giftgenius-screenshots">
             <h4 class="project-gallery__title">GiftGenius screenshots <span class="project-gallery__count">7 more</span></h4>
             <ul class="project-gallery__grid">
               <li class="project-gallery__item">
@@ -367,6 +378,12 @@
                 <li class="project-card__tech">JavaScript</li>
               </ul>
 
+              <ul class="project-card__links">
+                <li class="project-card__links-item">
+                  <a class="project-card__link project-card__link--code" href="#geni-ai-screenshots">See the screenshots<span class="visually-hidden"> of GENI AI</span></a>
+                </li>
+              </ul>
+
               <p class="project-card__note">Personal project &middot; Source code is currently private</p>
             </div>
 
@@ -376,7 +393,7 @@
             </figure>
           </div>
 
-          <div class="project-gallery project-gallery--geni-ai">
+          <div class="project-gallery project-gallery--geni-ai" id="geni-ai-screenshots">
             <h4 class="project-gallery__title">GENI AI screenshots <span class="project-gallery__count">4 more</span></h4>
             <ul class="project-gallery__grid">
               <li class="project-gallery__item">
@@ -711,6 +728,10 @@
           <li class="contact-list__item contact-list__item--github">
             <span class="contact-list__label">GitHub</span>
             <a class="contact-list__link" href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">github.com/Shubham-Bhavar<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </li>
+          <li class="contact-list__item contact-list__item--cv">
+            <span class="contact-list__label">CV</span>
+            <a class="contact-list__link contact-list__link--cv" href="files/Shubham-Bhavar-Resume.pdf" download>Download my CV<span class="visually-hidden"> (PDF, one page)</span></a>
           </li>
           <li class="contact-list__item contact-list__item--location">
             <span class="contact-list__label">Location</span>

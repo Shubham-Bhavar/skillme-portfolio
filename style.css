@@ -65,6 +65,15 @@
   --color-border-accent: rgb(66 232 197 / 0.4);
   --color-keycap-edge: #07090D;          /* the side of a dark keycap */
 
+  /* Colour — details */
+  --color-header-bg: rgb(11 13 18 / 0.94);
+  --color-grid-line: rgb(66 232 197 / 0.14);
+  --color-accent-glow: rgb(66 232 197 / 0.12);
+  --color-accent-outline: rgb(66 232 197 / 0.6);
+  --color-sheen: rgb(255 255 255 / 0.12);
+  --color-app-screen: #0F0F10;           /* GENI AI's own background */
+  --highlight-top: inset 0 1px 0 rgb(255 255 255 / 0.06);
+
   /* Type: Inria Serif everywhere */
   --font-serif: "Inria Serif", Georgia, Cambria, "Times New Roman", serif;
 
@@ -121,6 +130,7 @@
 
   /* Depth */
   --perspective: 1200px;
+  --shadow-sm: 0 8px 20px -8px rgb(0 0 0 / 0.5);   /* light card shadow */
   --shadow-md: 0 18px 40px -12px rgb(0 0 0 / 0.6);
   --shadow-lg:
     0 30px 60px -20px rgb(0 0 0 / 0.75),
@@ -392,7 +402,7 @@ a:focus-visible {
   gap: var(--space-3) var(--space-6);
   padding-block: var(--space-3);
 
-  background-color: rgb(11 13 18 / 0.94);
+  background-color: var(--color-header-bg);
   border-block-end: 1px solid var(--color-border);
 }
 
@@ -415,7 +425,7 @@ a:focus-visible {
   box-shadow:
     0 4px 0 var(--color-keycap-edge),
     0 8px 16px rgb(0 0 0 / 0.45),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 
   transition:
     transform var(--transition-fast),
@@ -429,7 +439,7 @@ a:focus-visible {
   box-shadow:
     0 2px 0 var(--color-keycap-edge),
     0 4px 10px rgb(0 0 0 / 0.45),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 }
 
 /* ---------- Menu button ----------
@@ -458,7 +468,7 @@ a:focus-visible {
   border-radius: var(--radius-md);
   box-shadow:
     0 3px 0 var(--color-keycap-edge),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 
   transition:
     border-color var(--transition-fast),
@@ -606,8 +616,8 @@ a:focus-visible {
   block-size: 70%;
 
   background-image:
-    linear-gradient(rgb(66 232 197 / 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(66 232 197 / 0.14) 1px, transparent 1px);
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
   background-size: 4rem 4rem;
 
   transform: perspective(36rem) rotateX(64deg);
@@ -626,7 +636,7 @@ a:focus-visible {
   inline-size: min(90vw, 40rem);
   aspect-ratio: 1;
 
-  background: radial-gradient(closest-side, rgb(66 232 197 / 0.12), transparent);
+  background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
   pointer-events: none;
 }
 
@@ -701,12 +711,21 @@ a:focus-visible {
   font-weight: var(--font-weight-regular);
 }
 
+/* Two buttons on one row, then a row of plain text links. */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4) var(--space-5);
   margin-block-start: var(--space-6);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-5);
 }
 
 /* ---------- The stage ----------
@@ -769,7 +788,7 @@ a:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(125deg, rgb(255 255 255 / 0.12) 0%, transparent 35%);
+  background: linear-gradient(125deg, var(--color-sheen) 0%, transparent 35%);
   pointer-events: none;
 }
 
@@ -932,7 +951,7 @@ a:focus-visible {
   box-shadow:
     0 4px 0 var(--color-keycap-edge),
     0 14px 24px -10px rgb(0 0 0 / 0.7),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 }
 
 .hero__link--secondary:hover,
@@ -942,7 +961,7 @@ a:focus-visible {
   box-shadow:
     0 6px 0 var(--color-keycap-edge),
     0 20px 30px -12px rgb(0 0 0 / 0.75),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 }
 
 .hero__link--primary:active,
@@ -960,6 +979,7 @@ a:focus-visible {
 /* ---------- Text links ----------
    Underlined; the underline and the text turn teal on hover. */
 .hero__link--social,
+.hero__link--text,
 .achievement-card__link,
 .profile-card__link,
 .contact-list__link,
@@ -978,6 +998,7 @@ a:focus-visible {
 }
 
 .hero__link--social:hover,
+.hero__link--text:hover,
 .achievement-card__link:hover,
 .profile-card__link:hover,
 .contact-list__link:hover,
@@ -993,6 +1014,14 @@ a:focus-visible {
   content: "\202F↗";
   content: "\202F↗" / "";
   font-size: 0.85em;
+}
+
+/* Download links for the CV end with a down arrow (decoration
+   only; the hidden text says it is a PDF). */
+.hero__link--cv::after,
+.contact-list__link--cv::after {
+  content: "\202F↓";
+  content: "\202F↓" / "";
 }
 
 /* ---------- Tags ----------
@@ -1140,7 +1169,7 @@ a:focus-visible {
   font-style: italic;
   font-weight: var(--font-weight-bold);
   line-height: 1;
-  -webkit-text-stroke: 1px rgb(66 232 197 / 0.6);
+  -webkit-text-stroke: 1px var(--color-accent-outline);
 }
 
 .principle__title {
@@ -1375,20 +1404,36 @@ a:focus-visible {
 
 .projects__list {
   counter-reset: project;
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-7);
 }
 
+/* Each project card fills the row: there is a lot to show. */
 .project-card {
   counter-increment: project;
   position: relative;
+  flex: 1 1 100%;
   min-inline-size: 0;
   padding: var(--space-5);
 
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+/* A small lift on hover. */
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 /* Project number, top right, in italic. */
@@ -1436,6 +1481,11 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: var(--space-4);
   margin-block-start: var(--space-6);
+}
+
+/* GENI AI: the note sits close under its one link. */
+.project-card__links + .project-card__note {
+  margin-block-start: var(--space-4);
 }
 
 .project-card__note {
@@ -1566,7 +1616,7 @@ a:focus-visible {
 .project-gallery--geni-ai .project-gallery__image {
   aspect-ratio: 6 / 5;
   object-fit: contain;
-  background-color: #0F0F10;
+  background-color: var(--color-app-screen);
 }
 
 /* ---------- DSA Journey: a compact card with one figure ---------- */
@@ -2085,7 +2135,7 @@ a:focus-visible {
   box-shadow:
     0 5px 0 var(--color-keycap-edge),
     0 12px 20px -6px rgb(0 0 0 / 0.6),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 
   transition:
     transform var(--transition-fast),
@@ -2118,7 +2168,7 @@ a:focus-visible {
   box-shadow:
     0 2px 0 var(--color-keycap-edge),
     0 6px 12px -6px rgb(0 0 0 / 0.6),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    var(--highlight-top);
 }
 
 .profile-card__title {
@@ -2371,6 +2421,10 @@ a:focus-visible {
 
   .hero__actions {
     animation-delay: 320ms;
+  }
+
+  .hero__links {
+    animation-delay: 380ms;
   }
 
   .hero__stage {
