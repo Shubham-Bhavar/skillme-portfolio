@@ -40,7 +40,9 @@ skillme-portfolio/
 ├── files/
 │   └── Shubham-Bhavar-Resume.pdf   # the CV behind the Download CV buttons
 └── images/
-    ├── favicon.svg
+    ├── logo-sb.webp         # SB monogram in the header
+    ├── favicon-48.png       # browser tab icon
+    ├── apple-touch-icon.png # home-screen icon
     ├── profile.webp         # the portrait shown on the page (profile.jpg is the original)
     ├── certifications/      # hackathon certificates
     └── projects/

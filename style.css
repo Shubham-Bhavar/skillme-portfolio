@@ -406,40 +406,22 @@ a:focus-visible {
   border-block-end: 1px solid var(--color-border);
 }
 
-/* The logo is a keycap: a raised tile with a visible edge that
-   presses down on hover. */
+/* The logo is the SB monogram. It lifts slightly on hover. */
 .site-logo {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  aspect-ratio: 1;
-
-  color: var(--color-text);
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.04em;
-
-  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
-  border: 1px solid var(--color-border-strong);
+  display: inline-flex;
+  align-items: center;
   border-radius: var(--radius-md);
-  box-shadow:
-    0 4px 0 var(--color-keycap-edge),
-    0 8px 16px rgb(0 0 0 / 0.45),
-    var(--highlight-top);
+  transition: transform var(--transition-fast);
+}
 
-  transition:
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast),
-    color var(--transition-fast);
+.site-logo img {
+  display: block;
+  block-size: 2.75rem;
+  inline-size: auto;
 }
 
 .site-logo:hover {
-  color: var(--color-accent);
-  transform: translateY(2px);
-  box-shadow:
-    0 2px 0 var(--color-keycap-edge),
-    0 4px 10px rgb(0 0 0 / 0.45),
-    var(--highlight-top);
+  transform: translateY(-2px);
 }
 
 /* ---------- Menu button ----------
