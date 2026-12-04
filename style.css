@@ -6,12 +6,16 @@
    - Type: Inria Serif in all its styles. Bold for headings,
      regular for reading, light for large lead text, italic for
      emphasis, labels and definitions.
-   - Depth: every section sits in a perspective space. The hero
-     portrait floats on a 3D stage that turns towards the mouse
-     (CSS :has + :hover, no JavaScript) and tilts as you scroll.
-     Cards rise and turn into place on scroll, then lift towards
-     the reader on hover. Buttons, tags and profile tiles are
-     physical keycaps with a visible edge.
+   - Depth is saved for a few moments: the hero portrait floats
+     on a 3D stage that turns towards the mouse (CSS :has +
+     :hover, no JavaScript) and tilts as you scroll; each
+     project's lead screenshot stands turned in 3D; section
+     titles, projects and ranking cards stand up on scroll. The
+     name is the only carved text. Buttons, the logo, the menu
+     and the profile tiles are keycaps; everything else is flat.
+   - Structure: every section is its own band, with alternating
+     backgrounds and a teal mark on its top rule. Every project
+     has its own screenshot gallery.
    - Colour: ink-dark surfaces and one teal accent.
    - Motion respects prefers-reduced-motion: with it set, the
      page is fully flat-safe and still (3D poses stay, nothing
@@ -72,7 +76,6 @@
   --line-height-snug: 1.3;
   --line-height-body: 1.7;
 
-  --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.1875rem;
@@ -82,12 +85,8 @@
   --text-4xl: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
   --text-5xl: clamp(3.25rem, 2rem + 5.4vw, 6.25rem);
 
-  /* Extruded type: stacked teal-black shadows give headings a
-     solid, carved depth. */
-  --extrude-sm:
-    1px 1px 0 #10352F,
-    2px 2px 0 #0C2924,
-    3px 3px 10px rgb(0 0 0 / 0.55);
+  /* Extruded type: stacked teal-black shadows carve the name
+     in the hero (the only carved text on the page). */
   --extrude-lg:
     1px 1px 0 #164A41,
     2px 2px 0 #12403A,
@@ -122,14 +121,10 @@
 
   /* Depth */
   --perspective: 1200px;
-  --shadow-sm: 0 6px 16px rgb(0 0 0 / 0.35);
   --shadow-md: 0 18px 40px -12px rgb(0 0 0 / 0.6);
   --shadow-lg:
     0 30px 60px -20px rgb(0 0 0 / 0.75),
     0 60px 120px -40px rgb(0 0 0 / 0.6);
-  --shadow-lift:
-    0 30px 60px -24px rgb(0 0 0 / 0.8),
-    0 0 0 1px var(--color-border-accent);
 
   /* Motion: one curve */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -317,20 +312,35 @@ a:focus-visible {
 }
 
 .site-main > section:not(.hero) {
+  position: relative;
   padding-block: var(--section-space);
   border-block-start: 1px solid var(--color-border);
 }
 
-/* Bands that alternate the background, for rhythm. */
+/* A short teal mark starts each section's top rule, so every
+   section reads as its own chapter. */
+.site-main > section:not(.hero)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: var(--page-gutter);
+  inline-size: var(--space-8);
+  block-size: 2px;
+  background-color: var(--color-accent);
+}
+
+/* Bands that alternate the background, so neighbouring sections
+   never blend into each other. */
 .experience,
 .projects,
-.skills {
+.skills,
+.contact {
   background-color: var(--color-bg-secondary);
 }
 
 /* ---------- Section heading ----------
-   An italic section number and a rule sit above every h2; the
-   title itself is Inria Serif Bold with an extruded edge. */
+   An italic section number sits above every h2; the title is
+   flat Inria Serif Bold (the carved edge is kept for the name). */
 .section-title {
   counter-increment: section;
   display: flex;
@@ -341,7 +351,6 @@ a:focus-visible {
 
   font-size: var(--text-3xl);
   letter-spacing: -0.01em;
-  text-shadow: var(--extrude-sm);
 }
 
 .section-title::before {
@@ -356,7 +365,6 @@ a:focus-visible {
   font-style: italic;
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.04em;
-  text-shadow: none;
 }
 
 /* Small headings inside a section. */
@@ -372,13 +380,17 @@ a:focus-visible {
    05. HEADER & NAVIGATION
    ========================================================= */
 
+/* Phones and tablets: one row with the logo and a Menu button.
+   The button is a <details> summary, so it opens and closes the
+   navigation with no JavaScript and works with the keyboard.
+   Desktop (72rem and up): the full navigation in one row. */
 .site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-6);
-  padding-block: var(--space-4);
+  padding-block: var(--space-3);
 
   background-color: rgb(11 13 18 / 0.94);
   border-block-end: 1px solid var(--color-border);
@@ -420,6 +432,68 @@ a:focus-visible {
     inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
+/* ---------- Menu button ----------
+   Shown only below 72rem and only where :has() works, because
+   :has() is what shows the navigation when the menu is open.
+   Without it, the navigation simply stays visible. */
+.site-menu {
+  display: none;
+}
+
+.site-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+
+  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 3px 0 var(--color-keycap-edge),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.site-menu__toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* Three bars, drawn with gradients. */
+.site-menu__toggle::after {
+  content: "";
+  inline-size: 1rem;
+  block-size: 0.75rem;
+  background:
+    linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+}
+
+.site-menu__toggle:hover,
+.site-menu[open] .site-menu__toggle {
+  color: var(--color-accent);
+  border-color: var(--color-border-accent);
+}
+
+/* Open: the middle bar goes, so two bars remain. */
+.site-menu[open] .site-menu__toggle::after {
+  background:
+    linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+}
+
+/* ---------- Navigation ---------- */
 .site-nav {
   flex-basis: 100%;
 }
@@ -453,9 +527,40 @@ a:focus-visible {
   text-decoration-color: var(--color-accent);
 }
 
+@supports selector(:has(*)) {
+  @media (width < 72rem) {
+    .site-menu {
+      display: block;
+    }
+
+    .site-nav {
+      display: none;
+      padding-block: var(--space-2);
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    .site-header:has(.site-menu[open]) .site-nav {
+      display: block;
+    }
+
+    /* Open menu: a grid of full-height rows, easy to tap. */
+    .site-nav__list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+      gap: 0 var(--space-4);
+    }
+
+    .site-nav__link {
+      display: flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+    }
+  }
+}
+
 @media (min-width: 48rem) {
   html {
-    scroll-padding-top: calc(7.5rem + var(--space-4));
+    scroll-padding-top: calc(var(--header-height) + var(--space-4));
   }
 
   .site-header {
@@ -466,14 +571,9 @@ a:focus-visible {
 }
 
 @media (min-width: 72rem) {
-  html {
-    scroll-padding-top: calc(var(--header-height) + var(--space-4));
-  }
-
   .site-header {
     flex-wrap: nowrap;
     min-block-size: var(--header-height);
-    padding-block: var(--space-3);
   }
 
   .site-nav {
@@ -895,8 +995,9 @@ a:focus-visible {
   font-size: 0.85em;
 }
 
-/* ---------- Keycap tags ----------
-   Technology and skill names as small keys. */
+/* ---------- Tags ----------
+   Technology and skill names: flat, with a hairline border.
+   Keycaps are kept for things you can press. */
 .project-card__tech,
 .skill-group__item {
   padding: var(--space-1) var(--space-3);
@@ -905,56 +1006,45 @@ a:focus-visible {
   font-size: var(--text-sm);
   line-height: var(--line-height-snug);
 
-  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
+  background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  box-shadow:
-    0 2px 0 var(--color-keycap-edge),
-    inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
 /* ---------- Definition labels ----------
-   Small italic labels above or beside a value. */
+   Small italic labels above or beside a value, in the brighter
+   secondary grey so the thin italic stays easy to read. */
 .education-card__label,
 .certificate-card__label,
 .contact-list__label,
 .project-card__subtitle {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-snug);
 }
 
-/* ---------- 3D cards ----------
-   Card lists hold a perspective, so a card can lift towards the
-   reader on hover: forward, a little up, a slight tilt. */
+/* ---------- Cards ----------
+   Project and ranking lists hold a perspective for the scroll
+   entrance (section 17). On hover a card only brightens its
+   border: the depth is saved for the hero and the screenshots. */
 .projects__list,
-.achievements__list,
-.education__list,
-.principle-list,
-.skills__groups {
+.achievements__list {
   perspective: var(--perspective);
 }
 
 @media (hover: hover) {
-  .project-card,
   .achievement-card,
   .certificate-card,
   .education-card {
-    transition:
-      transform var(--transition-normal),
-      box-shadow var(--transition-normal),
-      border-color var(--transition-normal);
+    transition: border-color var(--transition-normal);
   }
 
-  .project-card:not(.project-card--featured):hover,
   .achievement-card:hover,
   .certificate-card:hover,
   .education-card:hover {
-    transform: translateZ(24px) rotateX(3deg) translateY(-4px);
     border-color: var(--color-border-accent);
-    box-shadow: var(--shadow-lift);
   }
 }
 
@@ -996,7 +1086,7 @@ a:focus-visible {
 
 .about__interests .about__subtitle {
   margin-block-end: var(--space-3);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
   font-weight: var(--font-weight-regular);
@@ -1117,7 +1207,7 @@ a:focus-visible {
 .experience-card__type {
   justify-self: start;
   margin-block-start: var(--space-3);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
 }
@@ -1278,30 +1368,26 @@ a:focus-visible {
 
 
 /* =========================================================
-   11. PROJECTS
+   11. PROJECTS — one article per project, each with its own
+   gallery. Nothing is shared between projects, so every
+   screenshot sits with the project it belongs to.
    ========================================================= */
 
-/* A wrapping flex row of cards: GiftGenius takes a full row,
-   the two others share the next one from tablet up. */
 .projects__list {
   counter-reset: project;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-5);
+  display: grid;
+  gap: var(--space-7);
 }
 
 .project-card {
   counter-increment: project;
   position: relative;
-  flex: 1 1 100%;
   min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
   padding: var(--space-5);
 
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
 }
 
@@ -1312,19 +1398,26 @@ a:focus-visible {
   position: absolute;
   inset-block-start: var(--space-5);
   inset-inline-end: var(--space-5);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
 }
 
+.project-card__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .project-card__title {
   padding-inline-end: var(--space-7);
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.01em;
 }
 
 .project-card__description {
-  max-inline-size: 62ch;
-  margin-block-start: var(--space-3);
+  max-inline-size: 60ch;
+  margin-block-start: var(--space-4);
   color: var(--color-text-secondary);
 }
 
@@ -1336,111 +1429,44 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-block-end: var(--space-6);
 }
 
 .project-card__links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  margin-block-start: auto;
+  margin-block-start: var(--space-6);
 }
 
 .project-card__note {
-  align-self: flex-start;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-style: italic;
-}
+  margin-block-start: var(--space-6);
+  padding: var(--space-2) var(--space-3);
 
-/* ---------- Featured project: GiftGenius ---------- */
-.project-card--featured {
-  background:
-    radial-gradient(ellipse 70% 50% at 100% 0%, var(--color-accent-soft), transparent 70%),
-    var(--color-surface);
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-lg);
-}
-
-.project-card--featured .project-card__title {
-  font-size: var(--text-4xl);
-  letter-spacing: -0.01em;
-  text-shadow: var(--extrude-sm);
-}
-
-.project-card--featured .project-card__description {
-  font-size: var(--text-lg);
-  font-weight: var(--font-weight-light);
-}
-
-.project-card__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.project-card__intro .project-card__links {
-  margin-block-start: 0;
-}
-
-.project-card__subtitle--gallery {
-  margin-block-start: var(--space-7);
-}
-
-/* ---------- Screenshot gallery ----------
-   Phones: one column; the phone screenshot stays phone-sized.
-   Tablet: a 12-column grid, home + phone screenshot on row 1.
-   Desktop: the gallery joins the card's own grid (see below). */
-.project-gallery {
-  display: grid;
-  gap: var(--space-5) var(--space-4);
-  perspective: var(--perspective);
-}
-
-.project-gallery__item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-inline-size: 0;
-}
-
-.project-gallery__image {
-  inline-size: 100%;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-}
-
-.project-gallery__caption {
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
-  line-height: var(--line-height-snug);
+
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
 }
 
-/* Screenshots tilt forward a little on hover. */
-@media (hover: hover) {
-  .project-gallery__image {
-    transition:
-      transform var(--transition-normal),
-      box-shadow var(--transition-normal);
-  }
-
-  .project-gallery__item:not(.project-gallery__item--featured):hover .project-gallery__image {
-    transform: translateZ(30px) rotateX(4deg);
-    box-shadow: var(--shadow-lift);
-  }
+/* ---------- Head: introduction + lead screenshot ----------
+   The lead screenshot sits in a browser window (a title bar
+   with three dots, drawn with gradients). On desktop it stands
+   turned in 3D and faces you on hover. */
+.project-card__head {
+  display: grid;
+  gap: var(--space-6);
+  perspective: var(--perspective);
 }
 
-/* The home screenshot sits in a browser window: a title bar
-   with three dots, drawn with gradients. */
-.project-gallery__item--featured {
-  gap: 0;
+.project-card__lead {
+  min-inline-size: 0;
 }
 
-.project-gallery__item--featured::before {
+.project-card__lead::before {
   content: "";
+  display: block;
   block-size: 1.75rem;
 
   background:
@@ -1453,59 +1479,145 @@ a:focus-visible {
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
-.project-gallery__item--featured .project-gallery__image {
+.project-card__lead-image {
+  inline-size: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   box-shadow: var(--shadow-lg);
 }
 
-.project-gallery__item--featured .project-gallery__caption {
-  margin-block-start: var(--space-2);
+.project-card__lead-caption {
+  margin-block-start: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-style: italic;
+  line-height: var(--line-height-snug);
 }
 
-.project-gallery__item--mobile {
-  inline-size: min(100%, 13rem);
+/* ---------- The project's own gallery ----------
+   A titled panel under a rule, with a plain grid of screenshots
+   that all share one size and one caption style. */
+.project-gallery {
+  margin-block-start: var(--space-7);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-border);
 }
 
-@media (min-width: 48rem) {
-  .project-card {
-    flex-basis: calc((100% - var(--space-5)) / 2);
-    padding: var(--space-6);
+.project-gallery__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-block-end: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+.project-gallery__count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+}
+
+.project-gallery__grid {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+}
+
+.project-gallery__item,
+.project-gallery__figure {
+  min-inline-size: 0;
+}
+
+.project-gallery__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  block-size: 100%;
+}
+
+.project-gallery__image {
+  inline-size: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.project-gallery__item:hover .project-gallery__image {
+  border-color: var(--color-border-accent);
+}
+
+.project-gallery__caption {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-style: italic;
+  line-height: var(--line-height-snug);
+}
+
+/* GiftGenius: the phone screenshot stays phone-sized. */
+.project-gallery__item--phone .project-gallery__figure {
+  inline-size: min(100%, 14rem);
+}
+
+/* GENI AI: the panels have different shapes, so each sits in a
+   frame of the same size, on the app's own background colour. */
+.project-gallery--geni-ai .project-gallery__image {
+  aspect-ratio: 6 / 5;
+  object-fit: contain;
+  background-color: #0F0F10;
+}
+
+/* ---------- DSA Journey: a compact card with one figure ---------- */
+.project-card--compact .project-card__title {
+  font-size: var(--text-2xl);
+}
+
+.project-card__stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-block-start: var(--space-6);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-border);
+}
+
+.project-card__stat-value {
+  color: var(--color-accent);
+  font-size: var(--text-4xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card__stat-label {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* Tablet: two-column galleries. The GiftGenius phone screenshot
+   stands in the second column across the first two rows and is
+   cropped to their height: `contain: size` stops the tall image
+   from setting the row height, and object-fit crops its bottom. */
+@media (min-width: 40rem) {
+  .project-gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
   }
 
-  .project-card::before {
-    inset-block-start: var(--space-6);
-    inset-inline-end: var(--space-6);
+  .project-gallery__item--phone {
+    grid-column: -2 / -1;
+    grid-row: 1 / span 2;
   }
 
-  .project-card--featured {
-    flex-basis: 100%;
-  }
-
-  .project-gallery {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .project-gallery__item {
-    grid-column: span 6;
-  }
-
-  .project-gallery__item--featured {
-    grid-column: 1 / span 9;
-    grid-row: 1;
-  }
-
-  /* The phone screenshot matches the height of its row:
-     `contain: size` + `aspect-ratio: auto` stop the tall image
-     from setting the row height; object-fit crops its bottom. */
-  .project-gallery__item--mobile {
+  .project-gallery__item--phone .project-gallery__figure {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    grid-column: 10 / -1;
-    grid-row: 1;
     inline-size: auto;
   }
 
-  .project-gallery__item--mobile .project-gallery__image {
+  .project-gallery__item--phone .project-gallery__image {
     block-size: 100%;
     aspect-ratio: auto;
     contain: size;
@@ -1514,65 +1626,67 @@ a:focus-visible {
   }
 }
 
-/* Desktop: the featured card becomes a 12-column grid.
-   Row 1: intro (5 cols) beside the framed home screenshot (7),
-          which stands turned in 3D and faces you on hover.
-   Row 2: the "Screenshots" label.
-   Rows 3–4: six screenshots in three columns, with the phone
-   screenshot standing in the fourth column across both rows.
-   `display: contents` lets the figures join this grid. */
-@media (min-width: 64rem) {
-  .project-card--featured {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-5);
-    padding: var(--space-7);
-    perspective: var(--perspective);
+@media (min-width: 48rem) {
+  .project-card {
+    padding: var(--space-6);
   }
 
-  .project-card--featured::before {
+  .project-card::before {
+    inset-block-start: var(--space-6);
+    inset-inline-end: var(--space-6);
+  }
+}
+
+/* Desktop: introduction (5 columns) beside the lead screenshot
+   (7 columns); galleries in four columns. */
+@media (min-width: 64rem) {
+  .project-card {
+    padding: var(--space-7);
+  }
+
+  .project-card::before {
     inset-block-start: var(--space-7);
     inset-inline-end: var(--space-7);
   }
 
-  .project-card__intro {
-    grid-column: 1 / span 5;
-    grid-row: 1;
-    align-self: center;
+  .project-card__head {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-8);
   }
 
-  .project-card--featured .project-card__subtitle--gallery {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin-block: var(--space-5) 0;
-  }
-
-  .project-card--featured .project-gallery {
-    display: contents;
-  }
-
-  .project-card--featured .project-gallery__item {
-    grid-column: span 3;
-  }
-
-  .project-card--featured .project-gallery__item--featured {
-    grid-column: 6 / -1;
-    grid-row: 1;
-    align-self: center;
+  .project-card__lead {
     margin-block-start: var(--space-6);
-
     transform: rotateY(-12deg) rotateX(4deg);
     transform-origin: 100% 50%;
     transition: transform var(--transition-slow);
   }
 
-  .project-card--featured .project-gallery__item--featured:hover {
+  .project-card__lead:hover {
     transform: none;
   }
 
-  .project-card--featured .project-gallery__item--mobile {
-    grid-column: 10 / -1;
-    grid-row: 3 / span 2;
+  .project-gallery__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .project-card--compact {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+  }
+
+  .project-card--compact .project-card__intro {
+    grid-row: 1 / span 2;
+  }
+
+  .project-card--compact .project-card__stat {
+    margin-block-start: var(--space-7);
+  }
+
+  .project-card--compact .project-card__links {
+    align-self: start;
   }
 }
 
@@ -1610,7 +1724,7 @@ a:focus-visible {
 
 .achievement-card__organiser {
   margin-block-start: var(--space-1);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
 }
@@ -1631,7 +1745,6 @@ a:focus-visible {
   font-weight: var(--font-weight-bold);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: var(--extrude-lg);
 }
 
 .achievement-card__field {
@@ -1681,6 +1794,85 @@ a:focus-visible {
       grid-template-rows: subgrid;
       row-gap: 0;
     }
+  }
+}
+
+/* ---------- Scholarship: one wide card ----------
+   The figure leads, like the ranks above it. */
+.achievements__group--scholarship {
+  margin-block-start: var(--space-8);
+}
+
+.scholarship-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--shadow-md);
+}
+
+.scholarship-card__title {
+  font-size: var(--text-xl);
+  line-height: var(--line-height-snug);
+}
+
+.scholarship-card__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.scholarship-card__figure {
+  color: var(--color-accent);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scholarship-card__field,
+.scholarship-card__description {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.scholarship-card__description {
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64rem) {
+  .scholarship-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: var(--space-8);
+    padding: var(--space-6);
+  }
+
+  .scholarship-card__title,
+  .scholarship-card__description {
+    grid-column: 1;
+  }
+
+  .scholarship-card__result {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (hover: hover) {
+  .scholarship-card {
+    transition: border-color var(--transition-normal);
+  }
+
+  .scholarship-card:hover {
+    border-color: var(--color-border-accent);
+    border-inline-start-color: var(--color-accent);
   }
 }
 
@@ -1734,8 +1926,8 @@ a:focus-visible {
 
 .certificate-card__caption {
   margin-block-start: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
   font-style: italic;
 }
 
@@ -1768,7 +1960,7 @@ a:focus-visible {
 
 .skill-group__title {
   margin-block-end: var(--space-4);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
   font-weight: var(--font-weight-regular);
@@ -1967,37 +2159,12 @@ a:focus-visible {
    15. CONTACT — the closing scene
    ========================================================= */
 
-/* The same receding grid floor as the hero, so the page opens
-   and closes in the same space. */
 .contact {
-  position: relative;
-  isolation: isolate;
   overflow-x: clip;
-  background-color: var(--color-bg-secondary);
-}
-
-.contact::before {
-  content: "";
-  position: absolute;
-  inset-inline: -25%;
-  inset-block-end: 0;
-  z-index: -1;
-  block-size: 80%;
-
-  background-image:
-    linear-gradient(rgb(66 232 197 / 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(66 232 197 / 0.12) 1px, transparent 1px);
-  background-size: 4rem 4rem;
-
-  transform: perspective(36rem) rotateX(64deg);
-  transform-origin: 50% 100%;
-  mask-image: linear-gradient(to top, #000 0%, transparent 80%);
-  pointer-events: none;
 }
 
 .contact .section-title {
   font-size: var(--text-4xl);
-  text-shadow: var(--extrude-lg);
 }
 
 .contact__intro {
@@ -2111,7 +2278,7 @@ a:focus-visible {
 }
 
 .site-footer__text {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-style: italic;
 }
@@ -2158,9 +2325,10 @@ a:focus-visible {
   }
 }
 
-/* Scroll: cards stand up from a tilt as they enter the view.
+/* Scroll: section titles, projects and ranking cards stand up
+   from a tilt as they enter the view; everything else is still.
    The individual `rotate` and `translate` properties are used,
-   so the hover lift (`transform`) still works on top. */
+   so they never fight a `transform` set elsewhere. */
 @keyframes stand-up {
   from {
     opacity: 0;
@@ -2211,19 +2379,18 @@ a:focus-visible {
 
   @supports (animation-timeline: view()) {
     .section-title,
-    .principle,
-    .experience-card__item,
-    .education-card,
     .project-card,
-    .achievement-card,
-    .certificate-card,
-    .skills__groups,
-    .skills__block--learning,
-    .profile-card {
+    .achievement-card {
       transform-origin: 50% 100%;
       animation: stand-up linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 280px;
+    }
+
+    /* Project cards are taller than a phone screen, so they hinge
+       on their top edge: the part you see first stays in place. */
+    .project-card {
+      transform-origin: 50% 0;
     }
 
     .hero__scene {
