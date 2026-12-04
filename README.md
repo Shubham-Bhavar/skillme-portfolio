@@ -1,6 +1,6 @@
 # Shubham Bhavar — Portfolio
 
-A single-page personal portfolio built with **HTML5 and CSS3 only**, with no JavaScript, frameworks or external libraries.
+A single-page personal portfolio built with **HTML5 and CSS3 only**, with no JavaScript and no frameworks. The only external file is the Inria Serif font, loaded from Google Fonts.
 It is my Week 1 project for the SkillMe web development internship: "Your First Portfolio Page with HTML & CSS".
 
 ## Sections
@@ -16,6 +16,7 @@ Every link in the navigation jumps to its section, with smooth scrolling.
 - **Flexbox:** the navigation bar, the row of project cards, buttons and tag lists.
 - **CSS Grid:** the hero, the screenshot gallery and the card grids.
 - **Responsive layout:** tested at 375px (phone), 768px (tablet) and 1440px (desktop).
+- **3D in pure CSS:** `perspective`, `preserve-3d` and `translateZ` layers in the hero, a hero portrait that turns towards the mouse using `:has()` and `:hover` (no JavaScript), cards that stand up on scroll with `animation-timeline: view()`, and keycap-style buttons. All motion is off when the visitor prefers reduced motion.
 - **Accessibility:**
   - a skip link
   - visible keyboard focus

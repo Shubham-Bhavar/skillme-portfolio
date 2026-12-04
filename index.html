@@ -6,6 +6,9 @@
   <meta name="description" content="Portfolio of Shubham Bhavar, a Diploma in Computer Engineering student, Full Stack Java Developer, AI-augmented developer and problem solver building web applications with Java, Spring Boot, MySQL and React.">
   <meta name="author" content="Shubham Balasaheb Bhavar">
   <title>Shubham Bhavar | Full Stack Java Developer &amp; AI-Augmented Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,7 +45,7 @@
         <p class="hero__intro">
           I build web applications using Java, Spring Boot, MySQL and modern
           frontend technologies. I enjoy solving programming problems, exploring
-          AI-assisted development and turning ideas into practical software.
+          AI-assisted development and turning ideas into <em>practical software</em>.
         </p>
 
         <ul class="hero__actions">
@@ -61,9 +64,30 @@
         </ul>
       </div>
 
-      <figure class="hero__media">
-        <img class="hero__photo" src="images/profile.jpg" width="616" height="823" alt="Portrait of Shubham Bhavar in a black suit, white shirt and blue tie">
-      </figure>
+      <!-- A 3D stage: the portrait and three facts float at different
+           depths. The nine empty zones let the scene turn towards the
+           mouse with CSS alone (:has + :hover), no JavaScript. -->
+      <div class="hero__stage">
+        <div class="hero__scene">
+          <figure class="hero__media">
+            <img class="hero__photo" src="images/profile.jpg" width="616" height="823" alt="Portrait of Shubham Bhavar in a black suit, white shirt and blue tie">
+          </figure>
+          <p class="hero__chip hero__chip--stack" aria-hidden="true">Java &middot; Spring Boot &middot; MySQL</p>
+          <p class="hero__chip hero__chip--rank" aria-hidden="true"><strong>Rank 112</strong> of 4,094</p>
+          <p class="hero__chip hero__chip--project" aria-hidden="true"><em>GiftGenius</em>, full-stack</p>
+        </div>
+        <div class="hero__zones" aria-hidden="true">
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+            <span class="hero__zone"></span>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== 2. ABOUT ME ==================== -->
@@ -72,7 +96,7 @@
 
       <div class="about__text">
         <p class="about__paragraph">
-          I am Shubham Balasaheb Bhavar, and I am pursuing a Diploma in Computer
+          I am <strong>Shubham Balasaheb Bhavar</strong>, and I am pursuing a Diploma in Computer
           Engineering at Government Polytechnic, Ahilyanagar. I work on full-stack
           web development projects, using Java and Spring Boot on the backend,
           MySQL for data management and modern frontend technologies for the user
