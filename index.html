@@ -1,21 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Shubham Bhavar, a Diploma in Computer Engineering student, Full Stack Java Developer, AI-augmented developer and problem solver building web applications with Java, Spring Boot, MySQL and React.">
   <meta name="author" content="Shubham Balasaheb Bhavar">
   <title>Shubham Bhavar | Full Stack Java Developer &amp; AI-Augmented Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#0B0D12">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shubham Bhavar | Full Stack Java Developer">
   <meta property="og:description" content="Portfolio of Shubham Bhavar: Java, Spring Boot, MySQL and React projects, hackathon rankings and coding profiles.">
   <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,400;1,700&amp;display=swap">
+  <!-- The fonts are served from this site (fonts/). The four used
+       in the first screen are fetched at once, alongside the CSS. -->
+  <link rel="preload" href="fonts/inria-serif-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inria-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inria-serif-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inria-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <!-- Before the first paint:
+       - "js": the phone menu starts closed.
+       - With motion allowed, "reveal": the scroll entrances are CSS
+         keyframes started by reveal.js (style.css section 17).
+       - On desktop with motion allowed, also "anim" (the hero text
+         waits for its entrance) and GSAP + animations.js, which run
+         the hero only. If the animation script has not started
+         after 3s, "anim" is removed so nothing can stay hidden.
+       - The 3D stage (scene.js) is loaded only on desktop with a
+         mouse or trackpad. Phones and tablets download neither
+         GSAP nor the stage. -->
+  <script>
+    (function (root) {
+      root.classList.replace("no-js", "js");
+      var motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+      var desktop = window.matchMedia("(min-width: 64rem)");
+      var stage = window.matchMedia("(min-width: 64rem) and (hover: hover) and (pointer: fine)");
+      var loaded = {};
+
+      function load(src, module) {
+        if (loaded[src]) return;
+        loaded[src] = true;
+        var script = document.createElement("script");
+        script.src = src;
+        if (module) script.type = "module";
+        else script.async = false;   // classic scripts run in this order
+        document.head.appendChild(script);
+      }
+      function loadMotion() {
+        if (!motion.matches || !desktop.matches) return;
+        load("vendor/gsap/gsap.min.js");
+        load("animations.js");
+      }
+      function loadStage() {
+        if (!stage.matches) return;
+        // scene.js looks for the hero, so it waits for the parsed page.
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", loadStage, { once: true });
+        } else {
+          load("scene.js", true);
+        }
+      }
+
+      if (motion.matches) root.classList.add("reveal");
+      if (motion.matches && desktop.matches) {
+        root.classList.add("anim");
+        setTimeout(function () { if (!window.__motionReady) root.classList.remove("anim"); }, 3000);
+      }
+      loadMotion();
+      loadStage();
+      // A window widened to desktop later gets the desktop parts then.
+      desktop.addEventListener("change", loadMotion);
+      motion.addEventListener("change", loadMotion);
+      stage.addEventListener("change", loadStage);
+    })(document.documentElement);
+  </script>
+  <script src="script.js" defer></script>
+  <script src="reveal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -23,12 +84,13 @@
   <!-- ==================== HEADER & NAVIGATION ==================== -->
   <header class="site-header">
     <a class="site-logo" href="#home">
-      <img src="images/logo-sb.webp" alt="Shubham Bhavar, home" width="210" height="154">
+      <img src="images/logo-sb-120.webp" srcset="images/logo-sb-120.webp 2x, images/logo-sb.webp 3x" alt="Shubham Bhavar, home" width="120" height="88">
     </a>
 
-    <details class="site-menu">
-      <summary class="site-menu__toggle">Menu</summary>
-    </details>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="site-nav__list">
@@ -49,6 +111,7 @@
 
     <!-- ==================== 1. HOME / HERO ==================== -->
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__canvas" aria-hidden="true" data-avatar="assets/avatar.glb"></div>
       <div class="hero__content">
         <p class="hero__greeting">Computer Engineering student</p>
         <h1 class="hero__name" id="hero-title">Shubham Bhavar</h1>
@@ -147,7 +210,7 @@
 
       <div class="about__approach">
         <h3 class="about__subtitle">How I build software</h3>
-        <ol class="principle-list">
+        <ol class="principle-list" data-rail data-rail-label="How I build software, four principles">
           <li class="principle">
             <h4 class="principle__title">Clear architecture</h4>
             <p class="principle__text">
@@ -261,205 +324,25 @@
     </section>
 
     <!-- ==================== 5. PROJECTS ==================== -->
-    <!-- Each project is one article: its introduction and lead
-         screenshot first, then its own screenshot gallery. -->
+    <!-- Project cards are built by renderProjects() in script.js from
+         the projects array; the filter buttons re-render the list. -->
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Projects</h2>
 
-      <div class="projects__list">
-
-        <!-- Project 01: GiftGenius -->
-        <article class="project-card project-card--showcase" id="project-giftgenius" aria-labelledby="giftgenius-title">
-          <div class="project-card__head">
-            <div class="project-card__intro">
-              <h3 class="project-card__title" id="giftgenius-title">GiftGenius</h3>
-              <p class="project-card__description">
-                A full-stack gift discovery website that helps users find suitable
-                gifts based on occasions, recipients, budgets and categories.
-              </p>
-
-              <h4 class="project-card__subtitle">Technologies</h4>
-              <ul class="project-card__tech-list">
-                <li class="project-card__tech">Java</li>
-                <li class="project-card__tech">Spring Boot</li>
-                <li class="project-card__tech">Spring Security</li>
-                <li class="project-card__tech">Spring Data JPA</li>
-                <li class="project-card__tech">MySQL</li>
-                <li class="project-card__tech">React</li>
-                <li class="project-card__tech">Vite</li>
-                <li class="project-card__tech">JavaScript</li>
-              </ul>
-
-              <ul class="project-card__links">
-                <li class="project-card__links-item">
-                  <a class="project-card__link project-card__link--live" href="https://giftgenius-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the live website<span class="visually-hidden"> of GiftGenius (opens in a new tab)</span></a>
-                </li>
-                <li class="project-card__links-item">
-                  <a class="project-card__link project-card__link--code" href="https://github.com/Shubham-Bhavar/GiftGenius-AI-Powered-Gift-Website-for-All-" target="_blank" rel="noopener noreferrer">View the source code<span class="visually-hidden"> of GiftGenius on GitHub (opens in a new tab)</span></a>
-                </li>
-              </ul>
-            </div>
-
-            <figure class="project-card__lead">
-              <img class="project-card__lead-image" src="images/projects/giftgenius/giftgenius-home-light.webp" width="1440" height="900" loading="lazy" alt="GiftGenius home page in light mode, with the headline &ldquo;Find the Perfect Gift for Every Occasion&rdquo;, buttons to explore gifts or start the gift finder, and a collage of gift photos.">
-              <figcaption class="project-card__lead-caption">Home page with routes to the shop and the gift finder</figcaption>
-            </figure>
-          </div>
-
-          <div class="project-gallery project-gallery--giftgenius" id="giftgenius-screenshots">
-            <h4 class="project-gallery__title">GiftGenius screenshots <span class="project-gallery__count">7 more</span></h4>
-            <ul class="project-gallery__grid">
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-gift-finder-quiz.webp" width="1440" height="900" loading="lazy" alt="Step 6 of 7 of the GiftGenius gift finder, asking &ldquo;What's your budget?&rdquo; with four price ranges to choose from.">
-                  <figcaption class="project-gallery__caption">Seven-question gift finder</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-gift-finder-results.webp" width="1440" height="900" loading="lazy" alt="GiftGenius gift finder results for a partner's anniversary, showing each suggested gift with a match percentage and a checklist of reasons such as budget fit and occasion.">
-                  <figcaption class="project-gallery__caption">Results with a match score and the reasons for each suggestion</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-shop-catalogue.webp" width="1440" height="900" loading="lazy" alt="GiftGenius shop page listing 20 gifts, with search, category, price and sort filters and occasion buttons such as Birthday and Anniversary.">
-                  <figcaption class="project-gallery__caption">Gift catalogue with search, filters and occasion tags</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-product-personalisation.webp" width="1440" height="900" loading="lazy" alt="GiftGenius product page for an Engraved Timepiece, with price, rating, fields for a custom name and a gift message, a quantity selector and an Add to Cart button.">
-                  <figcaption class="project-gallery__caption">Product page with free personalisation</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-gift-studio.webp" width="1440" height="900" loading="lazy" alt="GiftGenius Gift Studio page, where shoppers choose a reveal experience such as Royal Luxury Reveal or Birthday Surprise and a theme and wrapping colour for the gift box.">
-                  <figcaption class="project-gallery__caption">Gift Studio for previewing the gift box and its reveal</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-home-dark-mode.webp" width="1440" height="900" loading="lazy" alt="GiftGenius home page in dark mode.">
-                  <figcaption class="project-gallery__caption">Dark mode</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item project-gallery__item--phone">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/giftgenius/giftgenius-home-mobile.webp" width="780" height="1688" loading="lazy" alt="GiftGenius home page on a mobile screen, with the menu collapsed into a button.">
-                  <figcaption class="project-gallery__caption">Responsive layout on mobile</figcaption>
-                </figure>
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Project 02: GENI AI -->
-        <article class="project-card project-card--showcase" id="project-geni-ai" aria-labelledby="geni-ai-title">
-          <div class="project-card__head">
-            <div class="project-card__intro">
-              <h3 class="project-card__title" id="geni-ai-title">GENI AI</h3>
-              <p class="project-card__description">
-                A private, local-first AI study assistant for Windows that runs on my
-                own laptop. Its browser dashboard has chat and study modes, a task
-                and reminder tracker, approved apps and websites that open in one
-                click, and a system health panel. It can run a small language model
-                locally through Ollama. Actions that modify files or repositories
-                need my approval, and conversations and notes are stored locally
-                in SQLite.
-              </p>
-
-              <h4 class="project-card__subtitle">Technologies</h4>
-              <ul class="project-card__tech-list">
-                <li class="project-card__tech">Python</li>
-                <li class="project-card__tech">Flask</li>
-                <li class="project-card__tech">SQLite</li>
-                <li class="project-card__tech">Ollama</li>
-                <li class="project-card__tech">HTML</li>
-                <li class="project-card__tech">CSS</li>
-                <li class="project-card__tech">JavaScript</li>
-              </ul>
-
-              <ul class="project-card__links">
-                <li class="project-card__links-item">
-                  <a class="project-card__link project-card__link--code" href="#geni-ai-screenshots">See the screenshots<span class="visually-hidden"> of GENI AI</span></a>
-                </li>
-              </ul>
-
-              <p class="project-card__note">Personal project &middot; Source code is currently private</p>
-            </div>
-
-            <figure class="project-card__lead">
-              <img class="project-card__lead-image" src="images/projects/geni-ai/geni-ai-dashboard.webp" width="1912" height="862" loading="lazy" alt="GENI AI study desk. A status bar shows the local model qwen2.5:1.5b, the microphone closed, the network set to local only and protections on, next to an Emergency Stop button. Below are quick actions such as Plan my day and Check conflicts, study modes such as Explain, Debug, DSA and LeetCode and Quiz me, and a settings panel for choosing a local Ollama model.">
-              <figcaption class="project-card__lead-caption">Study desk with quick actions, study modes and local model settings</figcaption>
-            </figure>
-          </div>
-
-          <div class="project-gallery project-gallery--geni-ai" id="geni-ai-screenshots">
-            <h4 class="project-gallery__title">GENI AI screenshots <span class="project-gallery__count">4 more</span></h4>
-            <ul class="project-gallery__grid">
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/geni-ai/geni-ai-tasks-summary.webp" width="654" height="520" loading="lazy" alt="GENI AI tasks dashboard with a progress bar, counts of tasks due today, pending, overdue, upcoming and done, and a quick-add field that accepts natural language.">
-                  <figcaption class="project-gallery__caption">Tasks dashboard with today's progress</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/geni-ai/geni-ai-task-filters.webp" width="642" height="543" loading="lazy" alt="GENI AI task list with filters for today, pending, overdue, upcoming and done, a search field, priority and due-date sorting, and a summary of deadlines in the next seven days.">
-                  <figcaption class="project-gallery__caption">Task filters and a weekly summary</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/geni-ai/geni-ai-approved-apps.webp" width="660" height="540" loading="lazy" alt="GENI AI lists of approved applications, such as VS Code, Notepad, Calculator, Explorer, CMD and PowerShell, and approved websites, such as GitHub, LeetCode and Python Docs.">
-                  <figcaption class="project-gallery__caption">Approved apps and websites that open in one click</figcaption>
-                </figure>
-              </li>
-              <li class="project-gallery__item">
-                <figure class="project-gallery__figure">
-                  <img class="project-gallery__image" src="images/projects/geni-ai/geni-ai-system-health.webp" width="634" height="418" loading="lazy" alt="GENI AI system health panel showing battery level, memory use and free space on drives C and D.">
-                  <figcaption class="project-gallery__caption">System health: battery, memory and free disk space</figcaption>
-                </figure>
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Project 03: DSA Journey -->
-        <article class="project-card project-card--compact" id="project-dsa" aria-labelledby="dsa-title">
-          <div class="project-card__intro">
-            <h3 class="project-card__title" id="dsa-title">DSA Journey</h3>
-            <p class="project-card__description">
-              An ongoing record of my Data Structures and Algorithms practice. I solve
-              LeetCode and HackerRank problems in Java and keep public GitHub
-              repositories of my solutions and C++ practice programs.
-            </p>
-
-            <h4 class="project-card__subtitle">Technologies</h4>
-            <ul class="project-card__tech-list">
-              <li class="project-card__tech">Java</li>
-              <li class="project-card__tech">C++</li>
-            </ul>
-          </div>
-
-          <p class="project-card__stat"><strong class="project-card__stat-value">734</strong> <span class="project-card__stat-label">problems solved on LeetCode</span></p>
-
-          <ul class="project-card__links">
-            <li class="project-card__links-item">
-              <a class="project-card__link project-card__link--code" href="https://github.com/Shubham-Bhavar/LeetCodeProblems-Java" target="_blank" rel="noopener noreferrer">LeetCode solutions in Java<span class="visually-hidden"> on GitHub (opens in a new tab)</span></a>
-            </li>
-            <li class="project-card__links-item">
-              <a class="project-card__link project-card__link--code" href="https://github.com/Shubham-Bhavar/HackerRank_Java_Problems" target="_blank" rel="noopener noreferrer">HackerRank solutions in Java<span class="visually-hidden"> on GitHub (opens in a new tab)</span></a>
-            </li>
-            <li class="project-card__links-item">
-              <a class="project-card__link project-card__link--code" href="https://github.com/Shubham-Bhavar/CPP-Practice-Program" target="_blank" rel="noopener noreferrer">C++ practice programs<span class="visually-hidden"> on GitHub (opens in a new tab)</span></a>
-            </li>
-          </ul>
-        </article>
-
+      <div class="project-filters" role="group" aria-labelledby="project-filters-label" hidden>
+        <p class="project-filters__label" id="project-filters-label">Filter by technology</p>
+        <ul class="project-filters__list" id="project-filters"></ul>
+        <p class="project-filters__status" id="project-status" role="status" aria-live="polite"></p>
       </div>
+
+      <div class="projects__list" id="project-list"></div>
+
+      <noscript>
+        <p class="projects__noscript">
+          The project cards need JavaScript. You can see all my projects on
+          <a href="https://github.com/Shubham-Bhavar">github.com/Shubham-Bhavar</a>.
+        </p>
+      </noscript>
     </section>
 
     <!-- ==================== 6. ACHIEVEMENTS ==================== -->
@@ -470,7 +353,7 @@
       <div class="achievements__group achievements__group--rankings">
         <h3 class="achievements__subtitle">Hackathon rankings</h3>
 
-        <div class="achievements__list">
+        <div class="achievements__list" data-rail data-rail-label="Hackathon rankings">
           <article class="achievement-card">
             <h4 class="achievement-card__title">TechVerse &mdash; Build The Next Big UI</h4>
             <p class="achievement-card__organiser">TechVerse Solutions, hosted on Unstop</p>
@@ -536,7 +419,7 @@
       <div class="achievements__group achievements__group--certificates">
         <h3 class="achievements__subtitle">Certificates</h3>
 
-        <div class="achievements__list">
+        <div class="achievements__list" data-rail data-rail-label="Certificates">
           <article class="certificate-card">
             <h4 class="certificate-card__title">Certificate of Achievement &mdash; HackerRank Orchestrate, October 2026 Edition</h4>
             <dl class="certificate-card__details">
@@ -594,7 +477,7 @@
               </div>
             </dl>
             <figure class="certificate-card__figure">
-              <img class="certificate-card__image" src="images/certifications/techverse-build-the-next-big-ui-participation-certificate.webp" width="1400" height="989" loading="lazy" alt="Unstop certificate of participation stating that Shubham Bhavar from Government Polytechnic Ahmednagar, Maharashtra participated in Build The Next Big UI, organised by TechVerse Solutions.">
+              <img class="certificate-card__image" src="images/certifications/techverse-build-the-next-big-ui-participation-certificate.webp" srcset="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp 720w, images/certifications/techverse-build-the-next-big-ui-participation-certificate.webp 1400w" sizes="(min-width: 64rem) 350px, 280px" width="1400" height="989" loading="lazy" alt="Unstop certificate of participation stating that Shubham Bhavar from Government Polytechnic Ahmednagar, Maharashtra participated in Build The Next Big UI, organised by TechVerse Solutions.">
               <figcaption class="certificate-card__caption">Certificate as issued through Unstop</figcaption>
             </figure>
           </article>
@@ -722,11 +605,11 @@
         <ul class="contact-list">
           <li class="contact-list__item contact-list__item--email">
             <span class="contact-list__label">Email</span>
-            <a class="contact-list__link" href="mailto:shubhambhavar108@gmail.com">shubhambhavar108@gmail.com</a>
+            <a class="contact-list__link" href="mailto:shubhambhavar108@gmail.com">shubhambhavar108@<wbr>gmail.com</a>
           </li>
           <li class="contact-list__item contact-list__item--linkedin">
             <span class="contact-list__label">LinkedIn</span>
-            <a class="contact-list__link" href="https://www.linkedin.com/in/shubhambhavar-/" target="_blank" rel="noopener noreferrer">linkedin.com/in/shubhambhavar-<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a class="contact-list__link" href="https://www.linkedin.com/in/shubhambhavar-/" target="_blank" rel="noopener noreferrer">linkedin.com/<wbr>in/shubhambhavar-<span class="visually-hidden"> (opens in a new tab)</span></a>
           </li>
           <li class="contact-list__item contact-list__item--github">
             <span class="contact-list__label">GitHub</span>

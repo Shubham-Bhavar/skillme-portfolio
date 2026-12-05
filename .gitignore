@@ -1,1 +1,3 @@
 submission/
+# full avatar conversion, 15 MB, kept locally only (the page loads assets/avatar.glb)
+assets/avatar-source.glb
