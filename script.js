@@ -3,9 +3,11 @@
 
    1. Mobile navigation (the hamburger menu)
    2. Project data: the `projects` array
-   3. Rendering: renderProjects() builds the cards
+   3. Rendering: renderProjects() builds one case row per project
    4. Filters: re-render only the matching projects
-   5. Card rows that swipe sideways on phones
+
+   The animations (opening sequence, reveals, pointer effects,
+   the contribution heatmap) live in motion.js.
 
    Loaded with `defer`, so the HTML is parsed before it runs.
    ========================================================= */
@@ -18,8 +20,10 @@
    Below 72rem the navigation hides behind a button. The button
    toggles an `open` class on the nav and keeps `aria-expanded`
    in step, so screen readers know whether the menu is open.
-   The menu closes when a link is chosen, on Escape, on a tap
-   outside the header, and when the screen grows to desktop.
+   The open menu covers the screen, so the page behind it stops
+   scrolling. It closes when a link is chosen, on Escape, on a
+   tap outside the header or on the empty part of the open menu,
+   and when the screen grows to desktop.
    ========================================================= */
 
 const header = document.querySelector(".site-header");
@@ -34,6 +38,8 @@ function isMenuOpen() {
 function setMenuOpen(open, { returnFocus = false } = {}) {
   navToggle.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("open", open);
+  header.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
 
   if (!open && returnFocus) {
     navToggle.focus();
@@ -64,9 +70,13 @@ if (header && navToggle && nav) {
     }
   });
 
-  // A tap or click anywhere outside the header closes it.
+  // A tap or click outside the header closes it. The open menu
+  // fills the screen, so a tap on its empty space, away from any
+  // link or button, counts as outside too.
   document.addEventListener("click", (event) => {
-    if (isMenuOpen() && !header.contains(event.target)) {
+    if (!isMenuOpen()) return;
+    const onEmptyMenu = nav.contains(event.target) && !event.target.closest("a, button");
+    if (!header.contains(event.target) || onEmptyMenu) {
       setMenuOpen(false);
     }
   });
@@ -100,7 +110,10 @@ if (header && navToggle && nav) {
    Optional fields add more to a card:
      id, linkText, live (true when `link` is a live website),
      source (repository), moreLinks, note, stat,
-     lead (one large screenshot) and gallery (more screenshots).
+     lead (one large screenshot) and gallery (more screenshots),
+     kind (a short label above the title), stats (up to two
+     figures) and visual (a small animated drawing for projects
+     without a screenshot: trust, forecast, pricing, code, grid).
 
    To add a project, add one more object to this array: a new
    card appears, and the filter counts update, with no HTML
@@ -113,6 +126,11 @@ const projects = [
   {
     id: "giftgenius",
     title: "GiftGenius",
+    kind: "Full-stack · Live",
+    stats: [
+      { value: "Rank 4", label: "of 1,500+ at TechVerse" },
+      { value: "7", label: "question gift finder" },
+    ],
     description:
       "A full-stack gift discovery website that helps users find suitable gifts based on occasions, recipients, budgets and categories.",
     tags: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "MySQL", "React", "Vite", "JavaScript"],
@@ -190,6 +208,11 @@ const projects = [
   {
     id: "geni-ai",
     title: "GENI AI",
+    kind: "Local AI · Personal",
+    stats: [
+      { value: "Local", label: "model, through Ollama" },
+      { value: "SQLite", label: "notes stay on my laptop" },
+    ],
     description:
       "A private, local-first AI study assistant for Windows that runs on my own laptop. Its browser dashboard has chat and study modes, a task and reminder tracker, approved apps and websites that open in one click, and a system health panel. It can run a small language model locally through Ollama. Actions that modify files or repositories need my approval, and conversations and notes are stored locally in SQLite.",
     tags: ["Python", "Flask", "SQLite", "Ollama", "HTML", "CSS", "JavaScript"],
@@ -237,6 +260,9 @@ const projects = [
   {
     id: "scamshield-ai",
     title: "ScamShield AI",
+    kind: "AI · Security",
+    visual: "trust",
+    stats: [{ value: "0–100", label: "trust score for every link or message" }],
     description:
       "A real-time checker for ad links, ad text and SMS messages. It looks for phishing, brand impersonation and fake urgency, gives a trust score from 0 to 100 and drafts a cyber cell complaint.",
     tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "Anakin Wire & Search API"],
@@ -247,6 +273,12 @@ const projects = [
   {
     id: "buy-or-wait",
     title: "Buy or Wait?",
+    kind: "Hackathon · HackerRank Orchestrate",
+    visual: "forecast",
+    stats: [
+      { value: "90", label: "day cash-flow forecast" },
+      { value: "Bronze", label: "Rank 272 of 3,062" },
+    ],
     description:
       "An AI financial decision agent built for HackerRank Orchestrate, September 2026. It decides whether a user can afford a purchase and how to pay: the language model only classifies messages and images, and plain Python rebuilds the balances and forecasts the next 90 days.",
     tags: ["Python", "Language model API"],
@@ -256,6 +288,8 @@ const projects = [
   {
     id: "axon-ai",
     title: "Axon AI landing page",
+    kind: "Frontend · Frontend Battle 2026",
+    visual: "pricing",
     description:
       "A responsive landing page for an AI automation platform, built for Frontend Battle 2026 with reusable React components and multi-currency pricing.",
     tags: ["React", "Vite", "JavaScript", "HTML", "CSS"],
@@ -267,8 +301,10 @@ const projects = [
   {
     id: "portfolio",
     title: "This portfolio",
+    kind: "Frontend · SkillMe",
+    visual: "code",
     description:
-      "My SkillMe internship portfolio. Week 1 built the page in semantic HTML and CSS; Week 2 added the phone menu and these project cards, rendered from a JavaScript array with filters.",
+      "My SkillMe internship portfolio. Week 1 built the page in semantic HTML and CSS; Week 2 added the phone menu and these project rows, rendered from a JavaScript array with filters. No frameworks: the animations are CSS and a little JavaScript.",
     tags: ["HTML", "CSS", "JavaScript"],
     link: `${GITHUB}/skillme-portfolio`,
     linkText: "View the source code",
@@ -276,6 +312,8 @@ const projects = [
   {
     id: "dsa",
     title: "DSA Journey",
+    kind: "Practice · Ongoing",
+    visual: "grid",
     description:
       "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
     tags: ["Java", "C++"],
@@ -401,44 +439,87 @@ function galleryHTML(project) {
     </details>`;
 }
 
-function projectCardHTML(project) {
+// Small animated drawings for projects without a screenshot.
+// They are decoration (aria-hidden): the description says it all.
+const VISUALS = {
+  trust: () => `
+    <div class="vis vis--trust">
+      <p class="vis__msg">&ldquo;URGENT: your account is blocked. Verify now at bit.ly/&hellip;&rdquo;</p>
+      <span class="vis__scan"></span>
+      <div class="vis__meter"><span class="vis__meter-fill"></span></div>
+      <p class="vis__verdict"><span>Trust score</span><b>12 / 100</b><em>Likely a scam</em></p>
+    </div>`,
+  forecast: () => `
+    <div class="vis vis--forecast">
+      <p class="vis__head">Balance &middot; next 90 days</p>
+      <svg class="vis__chart" viewBox="0 0 300 140" preserveAspectRatio="none">
+        <path class="vis__floor" d="M0 104 H300"/>
+        <path class="vis__line" pathLength="1" d="M0 40 C30 46 45 60 70 58 S110 70 130 84 S170 112 190 108 S230 96 250 72 S285 50 300 44"/>
+      </svg>
+      <p class="vis__verdict vis__verdict--row"><span>Safety floor</span><b>Wait</b><em>until the dip passes</em></p>
+    </div>`,
+  pricing: () => `
+    <div class="vis vis--pricing">
+      <p class="vis__currency"><span>&#8377;</span><span>$</span><span>&euro;</span></p>
+      <div class="vis__plans"><i></i><i class="is-pick"></i><i></i></div>
+    </div>`,
+  code: () => `
+    <div class="vis vis--code">
+      <p><span class="k">const</span> projects = [ &hellip; ];</p>
+      <p><span class="k">function</span> <span class="f">renderProjects</span>(list) {</p>
+      <p class="i">list.map(projectCardHTML);</p>
+      <p>}</p>
+      <p><span class="f">applyFilter</span>(<span class="s">"All"</span>);</p>
+    </div>`,
+  grid: () => `
+    <div class="vis vis--grid">
+      <div class="vis__squares">${"<i></i>".repeat(60)}</div>
+      <p class="vis__verdict vis__verdict--row"><span>LeetCode</span><b>734</b><em>problems solved</em></p>
+    </div>`,
+};
+
+function visualHTML(project) {
+  if (project.lead) {
+    return `
+      <figure class="case__shot">
+        <div class="case__browser" aria-hidden="true"><i></i><i></i><i></i></div>
+        ${imageHTML(project.lead, "project-card__lead-image", "(min-width: 64rem) 560px, 92vw")}
+        <figcaption class="project-card__lead-caption">${escapeHTML(project.lead.caption)}</figcaption>
+      </figure>`;
+  }
+  const draw = VISUALS[project.visual];
+  return draw ? `<div class="case__art" aria-hidden="true">${draw()}</div>` : "";
+}
+
+function statsHTML(project) {
+  const stats = [...(project.stats ?? []), ...(project.stat ? [project.stat] : [])];
+  if (!stats.length) return "";
+  return `<dl class="case__stats">${stats.slice(0, 3).map((stat) => `
+    <div><dt class="visually-hidden">${escapeHTML(stat.label)}</dt><dd class="case__stat-value">${escapeHTML(stat.value)}</dd><dd class="case__stat-label" aria-hidden="true">${escapeHTML(stat.label)}</dd></div>`).join("")}</dl>`;
+}
+
+// One case row: a visual on one side, the story on the other
+// (rows alternate sides on wide screens).
+function projectCardHTML(project, index) {
   const id = `project-${escapeHTML(project.id)}`;
   const tags = project.tags ?? [];
-  const showcase = Boolean(project.lead);
+  const number = String(index + 1).padStart(2, "0");
 
-  const intro = `
-    <div class="project-card__intro">
-      <h3 class="project-card__title" id="${id}-title">${escapeHTML(project.title)}</h3>
-      <p class="project-card__description">${escapeHTML(project.description)}</p>
-      ${tags.length ? `
-        <h4 class="project-card__subtitle">Technologies</h4>
-        <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
-      ${project.stat ? `
-        <p class="project-card__stat"><strong class="project-card__stat-value">${escapeHTML(project.stat.value)}</strong> <span class="project-card__stat-label">${escapeHTML(project.stat.label)}</span></p>` : ""}
-      ${showcase ? linksHTML(project) : ""}
-      ${project.note ? `<p class="project-card__note">${escapeHTML(project.note)}</p>` : ""}
-    </div>`;
-
-  if (showcase) {
-    return `
-      <article class="project-card project-card--showcase" id="${id}" aria-labelledby="${id}-title">
-        <div class="project-card__head">
-          ${intro}
-          <figure class="project-card__lead">
-            ${imageHTML(project.lead, "project-card__lead-image", "(min-width: 64rem) 600px, 90vw")}
-            <figcaption class="project-card__lead-caption">${escapeHTML(project.lead.caption)}</figcaption>
-          </figure>
-        </div>
-        ${galleryHTML(project)}
-      </article>`;
-  }
-
-  // Compact cards keep their links at the bottom, so cards that
-  // sit side by side line their buttons up.
   return `
-    <article class="project-card project-card--compact" id="${id}" aria-labelledby="${id}-title">
-      ${intro}
-      ${linksHTML(project)}
+    <article class="project-card case" id="${id}" aria-labelledby="${id}-title">
+      ${visualHTML(project)}
+      <div class="case__body">
+        <p class="case__meta"><span>${number}</span> ${escapeHTML(project.kind ?? "")}</p>
+        <h3 class="project-card__title case__title" id="${id}-title">${escapeHTML(project.title)}</h3>
+        <p class="project-card__description case__desc">${escapeHTML(project.description)}</p>
+        ${statsHTML(project)}
+        ${tags.length ? `
+          <h4 class="visually-hidden">Technologies</h4>
+          <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
+        ${linksHTML(project)}
+        ${project.note ? `<p class="project-card__note">${escapeHTML(project.note)}</p>` : ""}
+        ${galleryHTML(project)}
+      </div>
     </article>`;
 }
 
@@ -462,7 +543,7 @@ function renderProjects(list) {
 
   projectList.innerHTML = valid.map(projectCardHTML).join("");
 
-  // reveal.js listens for this to bring the new cards in.
+  // motion.js listens for this to bring the new rows in.
   document.dispatchEvent(new CustomEvent("projects:rendered"));
 }
 
@@ -551,38 +632,3 @@ document.addEventListener("click", (event) => {
 renderFilters();
 applyFilter("All");
 if (filterBar) filterBar.hidden = false;
-
-
-/* =========================================================
-   5. CARD ROWS (data-rail)
-   On phones some card lists become rows that swipe sideways
-   (see style.css). While a row actually scrolls, it is made
-   reachable with Tab (so arrow keys can scroll it) and, if it
-   is not already a list, named as a region for screen readers.
-   ========================================================= */
-
-const rails = document.querySelectorAll("[data-rail]");
-
-function updateRails() {
-  rails.forEach((rail) => {
-    const scrolls = rail.scrollWidth > rail.clientWidth + 1;
-    const isList = rail.tagName === "OL" || rail.tagName === "UL";
-
-    if (scrolls) {
-      rail.tabIndex = 0;
-      rail.setAttribute("aria-label", rail.dataset.railLabel || "Cards");
-      if (!isList) rail.setAttribute("role", "region");
-    } else {
-      rail.removeAttribute("tabindex");
-      rail.removeAttribute("aria-label");
-      if (!isList) rail.removeAttribute("role");
-    }
-  });
-}
-
-// Only the rows themselves are watched: their width changes with
-// the screen, not with every change in the page's height.
-if (rails.length) {
-  const watcher = new ResizeObserver(updateRails);
-  rails.forEach((rail) => watcher.observe(rail));
-}

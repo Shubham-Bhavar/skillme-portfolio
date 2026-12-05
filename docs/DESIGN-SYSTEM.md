@@ -4,138 +4,102 @@ How this portfolio looks, moves and behaves, and why. Every value below lives on
 
 ## Direction
 
-A dark, three-dimensional room set in a serif. The page is calm and ink-dark; depth and colour are saved for a few moments that carry the work:
+An editorial dark page set in a serif. Large light headlines, small mono details, hairlines and plenty of space. Colour and movement are saved for a few moments:
 
-1. **The hero stage:** a real Three.js floor and light behind the portrait on desktop, built to receive the 3D avatar later.
-2. **The portrait,** which turns towards the pointer.
-3. **Each showcase project's lead screenshot,** standing turned in 3D.
-4. **Keycap buttons,** the signature detail: every primary action is a key you press.
+1. **The portrait in an arch:** my photo in an arched frame, multiplied into a soft mint wash, inside three orbits that carry the stack I work in (Java, Spring, SQL, AI), with dots travelling round them. Two glass badges with my best hackathon results float beside it.
+2. **The name,** which rises out of line masks once the page opens.
+3. **The commit log:** a year of my real GitHub contributions as a heatmap.
+4. **The project rows:** a real screenshot in a browser frame, or a small animated drawing of what the project does.
 
-Everything around those moments stays quiet: navigation, text, borders and cards use the neutral ramp and a single accent.
+The layout and the motion were inspired by Sushmita Dasari's portfolio. Its code was only studied, not copied: everything here is written for this site, in its own colours and with its own content.
 
 ## Colour
 
 | Role | Token | Value | Use |
 | --- | --- | --- | --- |
-| Page | `--color-bg` | `#0B0D12` | the page, and the colour the 3D stage fades into |
-| Band | `--color-bg-secondary` | `#10141D` | every other section, so neighbours never blend |
-| Surface | `--color-surface` | `#151B26` | cards |
-| Raised | `--color-surface-raised` | `#1B2432` | buttons and chips on cards |
-| Text | `--color-text` | `#F4F4F5` | headings and body (15.7 : 1 on a card) |
-| Secondary | `--color-text-secondary` | `#A1A1AA` | lead text, descriptions (6.7 : 1) |
-| Muted | `--color-text-muted` | `#8A909C` | labels, meta (5.4 : 1) |
-| Accent | `--color-accent` | `#42E8C5` | what you can act on, or the one figure that matters |
-| Accent hover | `--color-accent-hover` | `#65F0D3` | hover state of the accent only |
-| Line | `--color-border` | `#252C38` | hairlines between and around things |
+| Page | `--bg` | `#0B0D12` | the page |
+| Band | `--bg-2` | `#0F131A` | the bottom of cards and panels |
+| Surface | `--surface` | `#131821` | cards, panels, the heatmap |
+| Raised | `--surface-2` | `#1A202B` | browser bars, chat bubbles in drawings |
+| Text | `--text` | `#F2F4F6` | headings and body (17.6 : 1 on the page, 16.1 on a card) |
+| Secondary | `--text-2` | `#A7B0BC` | lead text, descriptions (8.9 : 1, 8.1 on a card) |
+| Muted | `--muted` | `#858E9B` | labels, meta (5.9 : 1, 5.4 on a card) |
+| Accent | `--accent` | `#42E8C5` | what you can act on, or the one figure that matters |
+| Accent light | `--accent-hi` | `#7DF0D7` | hover of the accent, the busiest heatmap days |
+| Warning | `--warn` | `#F08A7E` | only inside the project drawings (a low trust score, a safety floor) |
+| Lines | `--line`, `--line-2` | text at 8% and 14% | hairlines between and around things |
 
 Rules:
 
-- **One accent.** Teal marks the primary action, the current filter, the current section in the navigation, the email address, the medal standings and the LeetCode total. The signature is the short teal mark on each section's top rule with its mono section number. Everything else that is only decoration (numerals, card edges, profile monograms) uses the neutral ramp and turns teal only on hover or focus. It never fills a large area.
-- **Text on teal is dark** (`--color-on-accent`), because white on `#42E8C5` fails contrast.
-- **Depth comes from surface steps and hairlines,** not glow. Shadows are neutral black, and appear only under things that stand in 3D.
+- **One accent.** Teal marks the primary actions, the current filter, the current section in the navigation, the italic word in each headline and the key figures. It never fills a large area.
+- **Text on teal is dark** (`--on-accent`), because white on `#42E8C5` fails contrast.
+- **Depth comes from surface steps and hairlines.** The only glows are a faint teal light behind the hero, which follows the pointer, and the light that follows the pointer over skill panels and award cards.
 
 ## Type
 
-The two families below are served from `fonts/`. The four Inria Serif styles used on the first screen are preloaded, so the text appears in its own face at the first paint.
+Both families are served from `fonts/` (Latin subset, SIL Open Font License). The styles used on the first screen are preloaded.
 
-- **Inria Serif** for everything people read: bold headings, light lead text, and italic labels and emphasis.
-- **IBM Plex Mono**, small, for anything machine-like: section numbers, project numbers, technology tags, filter counts, the status line and gallery counts.
-- A fixed scale from `--text-xs` (13px, mono only) to `--text-5xl` (fluid, the hero name). The large sizes use `clamp()`, so they scale with the screen without breakpoints.
-- Numbers that count up use `tabular-nums`, so their width never jumps.
-- The hero name is the only carved (extruded) text on the page.
+- **Inria Serif** for everything people read. Headlines are light (300) with tight tracking; one word in each is italic and teal.
+- **IBM Plex Mono**, small, for anything machine-like: section numbers, labels, technology tags, counts, captions and the ticker.
+- Sizes are fluid with `clamp()`, from the 11px mono labels to the hero name (up to 128px).
+- Numbers use `tabular-nums`, so count-ups never change width.
 
 ## Space and layout
 
-- **A 4px grid:** `--space-1` (4px) to `--space-9` (96px).
-- Sections breathe with `--section-space`, which is fluid from 56px on phones to 128px on wide screens.
-- The content width is 1200px. `--page-gutter` keeps edges aligned even where a band runs full width.
+- **Content width** 1200px. `--edge` keeps every section, the header and the footer on the same left and right lines.
+- **Sections** breathe with `--section-space`, fluid from 80px to 160px.
 - **Mobile first.** Breakpoints:
 
   | Width | Change |
   | --- | --- |
-  | below 30rem (480px) | contact links drop to the body size |
-  | 40rem (640px) | project screenshot galleries go to two columns |
-  | below 48rem (768px) | card rows swipe sideways |
-  | 48rem (768px) | project cards go to two columns |
-  | 64rem (1024px) | desktop layout, hero split, the 3D stage |
+  | 40rem (640px) | skill panels go to two columns |
+  | 48rem (768px) | numbers in three columns, award and contact cards in rows, heatmap totals in four |
+  | 64rem (1024px) | hero split (text and portrait), project rows side by side, alternating; About and Experience in two columns |
   | 72rem (1152px) | the full navigation replaces the Menu button |
-
-- **Card rows (`data-rail`):** on phones, the four principles, the hackathon rankings and the certificates swipe sideways instead of stacking. Each card takes 84% of the width (at most 20rem) with the next one peeking, and snaps into place. This shortened the phone page from 19,019px to 16,201px without removing anything. While a row scrolls, it can be reached with Tab and scrolled with the arrow keys, and screen readers announce its name.
-
-## Shape and depth
-
-- **Radius:** small details `--radius-sm` (6px), controls `--radius-md` (10px), cards `--radius-lg` (14px), panels `--radius-xl` (20px).
-- **Perspective:** one value, `--perspective` (1200px), for every 3D element.
-- **Layers:** `--z-stage` (the WebGL canvas, behind the hero), `--z-raised`, `--z-header`, `--z-skip`.
 
 ## Components
 
-- **Header:** sticky at every width, translucent with a blur. Below 72rem the links sit behind a Menu button: three bars that turn into an X, and a panel that drops down. The current section is marked in teal with `aria-current`.
-- **Buttons:** keycaps. Primary is teal with a darker teal side; secondary is a dark key. Both are pressed down on `:active`.
-- **Text links:** underlined, with padding that makes them 46px tall to tap, even when the text is one line.
-- **Project cards:** built from data in `script.js`. A card has a number, title, description, technologies (mono tags), links, an optional lead screenshot and an optional gallery that folds into a `<details>` panel.
-- **Filters:** pill buttons with a quiet mono count (muted, not a badge), `aria-pressed`, and a live status line.
-- **Achievement standing** (finalist, medal): quiet teal text under the rank, not a badge. The rank is the figure that matters, in the primary text colour, and the scholarship's "1 of 500" matches it.
-- **Project grid:** on desktop, six tracks with compact cards taking two (three in a row). The last row never ends in an empty cell: two cards share it, a lone card takes half. On tablets a lone last card spans the row. The cards are counted with `:nth-child(… of .project-card--compact)`, so this holds for every filter; older browsers keep a plain three-column grid.
-- **Screenshots:** the large project screenshots and the TechVerse certificate have a 720px copy next to the full one (`srcset` with `sizes` that match the grid), so phones and gallery thumbnails download about a third of the bytes. The originals are unchanged.
+- **Header:** sticky; transparent over the hero, frosted once you scroll. It slides away while you scroll down and returns when you scroll up, or when it gets keyboard focus. Below 72rem the links sit behind a Menu button and open as a full-screen menu that grows from the button as a circle.
+- **Hero:** a pill with a pulsing dot, a mono eyebrow, the name in two masked lines, a short intro, two buttons (magnetic towards the pointer) and three text links. A ticker of my results runs along the bottom.
+- **Portrait:** an arch (`border-radius` as half an ellipse) with a thin ring, the photo multiplied into a mint wash, a sheen and a slight 3D tilt that follow the pointer, a "Fig. 01" caption, two corner marks and two floating badges. The labels sit still on three rings while a dashed ring and two dots travel round; only transforms move, so this runs on the compositor.
+- **Numbers:** six figures that count up once, each on a hairline.
+- **Section heads:** a mono number and name, then a large headline.
+- **Heatmap:** my public GitHub calendar as a snapshot (`data/contributions.json`, refreshed with `node tools/update-contributions.mjs`), with a year, six months or 90 days, four totals and a readout. It is one keyboard stop; the arrow keys move between days.
+- **Project rows:** built from the `projects` array in `script.js`. A visual on one side (a screenshot in a browser frame, or a CSS drawing), the story on the other: number and kind, title, description, up to three figures, technologies, links and a folded screenshot gallery.
+- **Skill panels:** a skill that a project on this page proves is a button; hovering, focusing or tapping it shows where I used it. Other skills are dashed and quiet.
+- **Award cards:** a large outlined numeral behind each result.
+- **Timeline and certificates:** experience and education on a line that draws itself, with the certificates in a sticky card beside it.
+- **Contact:** a three-line masked headline, the email as the primary button, a copy button, and three cards.
 
 ## Motion
 
-One curve (`--ease-out` for interface states; the entrances use GSAP's `power3.out`, written in CSS as `--ease-reveal`) and three speeds. Every element has exactly one owner for its motion:
+One curve (`--ease`) and one owner for each movement:
 
-| Who | What | Where it loads |
-| --- | --- | --- |
-| **GSAP** (`animations.js`) | the hero entrance, the hero parallax and the portrait turning towards the pointer: the moments where a timeline and smooth retargeting (`quickTo`) matter | desktop (64rem+) with motion allowed |
-| **CSS keyframes** (`style.css` section 17), started by **`reveal.js`** | the scroll entrances: each section's teal mark draws and its title rises, cards rise in small groups, re-filtered projects settle in | every screen, with motion allowed |
-| **`reveal.js`** (plain JavaScript) | when an entrance starts (an IntersectionObserver, so the page is never measured for it), the count-ups for the ranks and the LeetCode total, and the current-section marker in the navigation | every screen |
-| **CSS** (`style.css`) | hover, focus, button presses, the menu panel, gallery panels | every screen |
-| **Three.js** (`scene.js`) | the hero stage and its camera | desktop with a mouse or trackpad |
+| Who | What |
+| --- | --- |
+| **CSS** (`style.css`) | every animation: the opening sequence, line masks, rises, wipes, orbits, ticker, badges, the drawings, hover and focus states |
+| **`motion.js`** | when things start: the once-per-visit opening, reveals (an IntersectionObserver), count-ups, the header, pointer effects, skill notes, the copy button, and loading the heatmap when its section comes near |
+| **`heatmap.js`** | drawing the heatmap; loaded only when its section is within 600px |
 
-Phones and tablets download no animation library: about 31 KB of script in total (`script.js` and `reveal.js`), against 163 KB when GSAP and ScrollTrigger ran on every screen. ScrollTrigger is no longer used: its last job, the hero parallax, is a passive scroll listener feeding the same `quickTo`.
+No animation library is used.
 
 Rules:
 
-- **Purpose first:** every movement shows order (what came first), grouping (which cards belong together) or response (the thing you point at reacts). Nothing loops or moves on its own.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, GSAP is not downloaded, the CSS that hides waiting elements does not apply (it sits inside a `no-preference` query), numbers do not count, the portrait stays still and the 3D stage draws one still frame. Switched on mid-visit, GSAP reverts its tweens through `gsap.matchMedia()` and everything shows at once. The current-section marker still updates, because it is information, not motion.
-- **Never stuck hidden:** the hero text is hidden for its entrance only on desktop, and a three-second failsafe shows it if GSAP does not load. Cards are hidden only while the `reveal` class is set, which `reveal.js` removes if the browser has no IntersectionObserver. Anything still waiting when the footer comes into view appears at once.
-- **Never out of reach:** waiting cards are only transparent, never `visibility: hidden`, so every link stays in the Tab order. A card whose link gets keyboard focus before it has been scrolled to appears at once.
-- **The first screen is never held back:** the portrait (the largest thing on a desktop's first screen) is painted at once and only turns into place. On phones the hero has no entrance at all, so the text is there at the first paint.
-- **Numbers never change width:** count-ups hold missing digits with figure spaces, so nothing around them moves.
-- **Cheap properties:** only `transform`, `translate`, `opacity` and three registered custom properties (`--tilt-x`, `--tilt-y`, `--mark`, declared with `@property` as non-inherited numbers, so changing one restyles a single element).
-
-## 3D rules
-
-- **The stage loads only where it is worth its cost:**
-  - 64rem or wider, with a mouse or trackpad
-  - WebGL 2 available
-  - the visitor isn't saving data
-- **Phones and tablets never download Three.js.** On desktop, it loads after the page has finished loading and the browser is idle.
-- **No constant render loop.** A frame is drawn when the size or pointer changes, the camera eases with a time-based curve, and drawing stops once it settles. Nothing is drawn while the hero is off screen.
-- **The canvas is transparent.** The floor is a round pool that fades out, so the page colour shows around it and the stage has no edge.
-- **The avatar:** my rigged 3D avatar stands on the plinth (`avatar.js`, see `docs/AVATAR.md`). It makes one entrance per visit, about 3 seconds, then stands still: no idle loop. The scene draws only during that entrance and while the head or camera eases after a mouse move. Phones, tablets and browsers without a usable GPU keep the real photo.
+- **The opening plays once per visit.** The SB monogram draws itself, then lifts away (1.7 s). The flag is kept in `sessionStorage`, and it is set in the `<head>` before the first paint, so a reload in the same visit never flashes it.
+- **Loops rest off screen.** The orbits, badges, ticker and project drawings pause while they are not visible (`.is-offscreen`).
+- **Reduced motion:** with `prefers-reduced-motion: reduce` there is no opening, nothing is hidden for an entrance, numbers do not count, nothing loops and the drawings show their final frame. The ticker becomes a still list.
+- **Never stuck hidden:** waiting elements are hidden only when JavaScript runs (`js` on `<html>`) and motion is allowed. Content reached with Tab before it has been scrolled to appears at once.
+- **Cheap properties:** the endless loops move only `transform` and `opacity` (the code drawing also `clip-path`); nothing that loops changes layout.
 
 ## Accessibility
 
 - A skip link, visible focus rings, and meaningful `alt` text on every image.
-- Every link and button is at least 44px tall to tap.
-- Text contrast meets WCAG AA. The figures are listed in the colour table above.
+- Every link and button is at least 44px tall on phones.
+- Text contrast meets WCAG AA (see the colour table).
 - The menu works with touch, mouse and keyboard. Escape closes it and returns focus to the button.
-- The filter results are announced through a live status line.
-- Every interactive element is reachable with Tab, in reading order, with a visible focus ring, and none is hidden under the sticky header (`scroll-padding-top`). Tested by tabbing through the whole page at 375, 768 and 1440px.
-- The 3D canvas is `aria-hidden`. It is decoration, and everything it shows is also in the page.
+- Filter results and the copied email are announced through live status lines.
+- The orbits, badges, ticker copies and drawings are `aria-hidden`; everything they show is also in the text of the page.
 
 ## Libraries
 
-| Library | Decision | Why |
-| --- | --- | --- |
-| GSAP 3.15 | **used** (vendored, desktop only, about 28 KB gzipped) | The hero timeline, tweens of custom properties, `quickTo` for the pointer tilt and parallax, and `matchMedia` clean-up. Free under GSAP's standard licence. |
-| GSAP ScrollTrigger | not used | Once the scroll entrances moved to CSS and an IntersectionObserver, it only drove one parallax, which a passive scroll listener does the same. Measured on a simulated phone, GSAP and ScrollTrigger together cost about 0.4 s of script execution and forced the page's first full layout early. |
-| Three.js r187 | **used** (vendored, desktop only, about 195 KB gzipped) | Real light, depth and a camera for the hero stage. Its GLTFLoader add-on (about 38 KB gzipped, in `vendor/three/addons/`) loads the avatar, and only when the page names a model. MIT licence. |
-| React + React Three Fiber, drei, @react-three/postprocessing | not used | They need React and a build step. The site is one page of plain HTML; a migration would add weight and no visible gain. |
-| Motion (Framer Motion) | not used | Its strongest features (layout animation) are React-only. In plain JavaScript it duplicates what GSAP already does here. |
-| Lenis (smooth scroll) | not used | It replaces native scrolling, which hurts phones, keyboard users and in-page links. |
-| Post-processing (bloom etc.) | not used | Costly on laptops, and the glow would go against the quiet-chrome direction. |
-| Icon library (Lucide) | not used | The page needs only a few arrows, which are text characters. |
-| CSS animations + IntersectionObserver | **used** (no library) | The scroll entrances on every screen. They run on the compositor and cost about 3 KB gzipped (`reveal.js`). |
-
-Both libraries are copied into `vendor/` at fixed versions, and the two fonts into `fonts/` (Latin subset, SIL Open Font License), so the site loads nothing from another server, needs no build step and keeps working on GitHub Pages.
+None. The page is HTML, CSS and plain JavaScript with no build step, so it runs on GitHub Pages as it is. The earlier GSAP and Three.js versions (with a 3D avatar) were removed in this redesign; they are in the Git history.
