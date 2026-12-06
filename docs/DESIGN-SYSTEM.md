@@ -70,6 +70,7 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
 - **Award cards:** a large outlined numeral behind each result.
 - **Timeline and certificates:** experience and education on a line that draws itself, with the certificates in a sticky card beside it.
 - **Contact:** a three-line masked headline, the email as the primary button, a copy button, and three cards.
+- **Cursor:** with a mouse or trackpad (and motion allowed), a teal dot and a ring that trails it like the orbits. The ring opens over anything you can click and becomes a teal caret over text. Touch, keyboard and reduced-motion users keep the system cursor.
 
 ## Motion
 

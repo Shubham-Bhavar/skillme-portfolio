@@ -10,7 +10,8 @@
       reached with Tab shows at once
    5. Count-ups for the numbers
    6. Pointer effects (mouse or trackpad only, motion allowed):
-      hero light, magnetic buttons, portrait tilt, panel light
+      hero light, magnetic buttons, portrait tilt, panel light,
+      and the cursor
    7. Skill notes, copy email, ticker
    8. The contribution heatmap, loaded when its section is near
 
@@ -224,6 +225,58 @@ function pointerEffects() {
   });
 }
 pointerEffects();
+
+// The cursor: a teal dot, with a ring that trails it like the orbits
+// round the portrait. The ring opens over anything you can click and
+// becomes a caret over text. Mouse or trackpad only, motion allowed;
+// touch, keyboard and reduced motion keep the system cursor.
+function customCursor() {
+  if (!finePointer.matches || reduceMotion.matches) return;
+  let dot = null;
+  let ring = null;
+  const LINK = "a, button, summary, label, select, [role='button'], .heatmap__day[data-index]";
+  const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
+  // Position uses `translate`, which CSS applies after `scale`, so the
+  // ring can grow or shrink without moving away from the pointer.
+  let x = 0, y = 0, ringX = 0, ringY = 0, frame = 0;
+
+  const follow = () => {
+    ringX += (x - ringX) * 0.2;
+    ringY += (y - ringY) * 0.2;
+    ring.style.translate = `${ringX}px ${ringY}px`;
+    frame = Math.abs(x - ringX) + Math.abs(y - ringY) > 0.1 ? requestAnimationFrame(follow) : 0;
+  };
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    x = event.clientX;
+    y = event.clientY;
+    // Made on the first movement, so nothing is added without a mouse.
+    if (!dot) {
+      dot = document.createElement("div");
+      ring = document.createElement("div");
+      dot.className = "cursor-dot";
+      ring.className = "cursor-ring";
+      for (const element of [dot, ring]) {
+        element.setAttribute("aria-hidden", "true");
+        document.body.append(element);
+      }
+      ringX = x;
+      ringY = y;
+      root.classList.add("has-cursor");
+    }
+    dot.style.translate = `${x}px ${y}px`;
+    root.classList.add("cursor-visible");
+    if (!frame) frame = requestAnimationFrame(follow);
+  }, { passive: true });
+  document.addEventListener("pointerover", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    root.dataset.cursor = target?.closest(LINK) ? "link" : target?.closest(TEXT) ? "text" : "";
+  });
+  root.addEventListener("mouseleave", () => root.classList.remove("cursor-visible"));
+  document.addEventListener("pointerdown", () => root.classList.add("cursor-down"));
+  document.addEventListener("pointerup", () => root.classList.remove("cursor-down"));
+}
+customCursor();
 
 
 /* ---------- 7. Skill notes, copy email, ticker ---------- */
