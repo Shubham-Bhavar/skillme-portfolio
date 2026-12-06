@@ -2,7 +2,7 @@
    Shubham Bhavar — GitHub contribution heatmap
 
    Draws data/contributions.json (a snapshot of my public GitHub
-   calendar, refreshed with `node tools/update-contributions.mjs`)
+   calendar, refreshed daily by tools/sync-profile-data.mjs)
    as a grid of days, one column per week, for the last year, six
    months or 90 days, with four totals above it.
 

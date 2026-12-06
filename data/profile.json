@@ -1,0 +1,23 @@
+{
+  "github": {
+    "user": "Shubham-Bhavar",
+    "note": "Fetched every day by .github/workflows/refresh-data.yml through GitHub's GraphQL API."
+  },
+  "leetcode": {
+    "solved": 739,
+    "checked": "2026-12-06",
+    "source": "https://leetcode.com/u/Shubham-Bhavar/",
+    "note": "Checked by hand: LeetCode has no public API, and its terms and robots.txt forbid scraping."
+  },
+  "hackerrank": {
+    "medals": 2,
+    "checked": "2026-12-06",
+    "source": "https://www.hackerrank.com/profile/Shubham_Bhavar",
+    "note": "Orchestrate medals, checked by hand: HackerRank has no public profile API and its robots.txt disallows /profile/ and /rest/."
+  },
+  "linkedin": {
+    "source": "https://www.linkedin.com/in/shubhambhavar-/",
+    "note": "Link only: LinkedIn's Profile API is restricted to approved partners, and no figures from it are shown."
+  },
+  "howToUpdate": "Edit a figure and its checked date here, on GitHub or locally. On GitHub, the workflow writes it into the page; locally, run: node tools/sync-profile-data.mjs --no-fetch"
+}

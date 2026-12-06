@@ -1,0 +1,58 @@
+name: Refresh profile data
+
+# Every day: reads my GitHub contribution calendar through the official
+# GraphQL API. On an edit to data/profile.json: writes the hand-checked
+# LeetCode and HackerRank figures and their dates into the page. Commits
+# only when something changed; GitHub Pages then serves the new files.
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  push:
+    branches: [main]
+    paths: [data/profile.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Test the sync tool
+        run: node tools/sync-profile-data.test.mjs
+      - name: Fetch and write the data
+        run: node tools/sync-profile-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add data/contributions.json index.html README.md
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile data"
+          git pull --rebase
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # A push made with GITHUB_TOKEN may not start a Pages build by itself,
+      # so ask for one through the official REST API.
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.pushed == 'true'
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

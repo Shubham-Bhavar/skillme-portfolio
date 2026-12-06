@@ -64,7 +64,7 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
 - **Portrait:** an arch (`border-radius` as half an ellipse) with a thin ring, the photo multiplied into a mint wash, a sheen and a slight 3D tilt that follow the pointer, a "Fig. 01" caption, two corner marks and two floating badges. The labels sit still on three rings while a dashed ring and two dots travel round; only transforms move, so this runs on the compositor.
 - **Numbers:** six figures that count up once, each on a hairline.
 - **Section heads:** a mono number and name, then a large headline.
-- **Heatmap:** my public GitHub calendar as a snapshot (`data/contributions.json`, refreshed with `node tools/update-contributions.mjs`), with a year, six months or 90 days, four totals and a readout. It is one keyboard stop; the arrow keys move between days.
+- **Heatmap:** my public GitHub calendar as a snapshot (`data/contributions.json`, refreshed every day by `tools/sync-profile-data.mjs` in a GitHub Actions workflow), with a year, six months or 90 days, four totals and a readout. It is one keyboard stop; the arrow keys move between days.
 - **Project rows:** built from the `projects` array in `script.js`. A visual on one side (a screenshot in a browser frame, or a CSS drawing), the story on the other: number and kind, title, description, up to three figures, technologies, links and a folded screenshot gallery.
 - **Skill panels:** a skill that a project on this page proves is a button; hovering, focusing or tapping it shows where I used it. Other skills are dashed and quiet.
 - **Award cards:** a large outlined numeral behind each result.

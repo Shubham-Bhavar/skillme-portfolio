@@ -63,9 +63,13 @@ skillme-portfolio/
 ├── motion.js                # opening, reveals, count-ups, header, pointer effects
 ├── heatmap.js               # the GitHub contribution heatmap (loaded when near)
 ├── data/
-│   └── contributions.json   # snapshot of my public GitHub calendar
+│   ├── contributions.json   # snapshot of my public GitHub calendar
+│   └── profile.json         # LeetCode and HackerRank figures, checked by hand
 ├── tools/
-│   └── update-contributions.mjs   # refreshes the snapshot: node tools/update-contributions.mjs
+│   ├── sync-profile-data.mjs   # refreshes the data and the figures in index.html
+│   └── sync-profile-data.test.mjs   # failure tests: node tools/sync-profile-data.test.mjs
+├── .github/workflows/
+│   └── refresh-data.yml     # runs the tool every day with GitHub's API
 ├── README.md
 ├── docs/
 │   ├── DESIGN-SYSTEM.md     # tokens, components, motion rules
@@ -93,6 +97,12 @@ skillme-portfolio/
 
 ## Run it
 
+## Profile data
+
+The GitHub figures (the heatmap and its totals) refresh every day: the `Refresh profile data` workflow reads the contribution calendar through GitHub's GraphQL API and commits any change. It can also be run by hand from the Actions tab.
+
+LeetCode and HackerRank have no public profile API, and their terms and robots.txt rule out scraping; LinkedIn's profile API is only for approved partners. So the LeetCode count and the HackerRank medals are checked by hand, and the page shows the date they were checked. To update one, edit the figure and its `checked` date in `data/profile.json`: on GitHub the workflow writes it into the page; locally, run `node tools/sync-profile-data.mjs --no-fetch`. If a hand-checked figure is more than 30 days old, the daily run shows a warning. LinkedIn is linked, with no figures.
+
 No build step is needed. Open `index.html` in any modern browser, or visit the live site: https://shubham-bhavar.github.io/skillme-portfolio/
 
 ## Projects shown
@@ -103,7 +113,7 @@ No build step is needed. Open `index.html` in any modern browser, or visit the l
 - **Buy or Wait?:** an AI financial decision agent from HackerRank Orchestrate, September 2026 (Python).
 - **Axon AI landing page:** a responsive React landing page from Frontend Battle 2026 (React, Vite).
 - **This portfolio:** HTML, CSS and JavaScript.
-- **DSA Journey:** Data Structures and Algorithms practice in Java and C++ (734 LeetCode problems solved).
+- **DSA Journey:** Data Structures and Algorithms practice in Java and C++ (739 LeetCode problems solved by 6 December 2026).
 
 ## Contact
 

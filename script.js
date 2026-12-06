@@ -121,6 +121,8 @@ if (header && navToggle && nav) {
    ========================================================= */
 
 const GITHUB = "https://github.com/Shubham-Bhavar";
+// The LeetCode count is written once, into index.html, by tools/sync-profile-data.mjs.
+const LEETCODE_SOLVED = document.querySelector('[data-sync="leetcode-solved"]')?.textContent.trim() ?? "";
 
 const projects = [
   {
@@ -317,7 +319,7 @@ const projects = [
     description:
       "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
     tags: ["Java", "C++"],
-    stat: { value: "734", label: "problems solved on LeetCode" },
+    stat: { value: LEETCODE_SOLVED, label: "problems solved on LeetCode" },
     link: `${GITHUB}/LeetCodeProblems-Java`,
     linkText: "LeetCode solutions in Java",
     moreLinks: [
@@ -474,7 +476,7 @@ const VISUALS = {
   grid: () => `
     <div class="vis vis--grid">
       <div class="vis__squares">${"<i></i>".repeat(60)}</div>
-      <p class="vis__verdict vis__verdict--row"><span>LeetCode</span><b>734</b><em>problems solved</em></p>
+      <p class="vis__verdict vis__verdict--row"><span>LeetCode</span><b>${LEETCODE_SOLVED}</b><em>problems solved</em></p>
     </div>`,
 };
 
