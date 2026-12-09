@@ -74,6 +74,35 @@ The automated suites ran at 375×812, 768×1024 and 1440×900, each with motion 
     - *Scripts:* 3.5 KB larger.
 
   The differences are within this machine's run-to-run noise.
+- **Polish and calmer effects, 9 December 2026** (following the unslop checklist by Damir Sokolovsky, CC BY 4.0):
+  - *What changed:*
+    - mono labels in sentence case instead of spaced capitals;
+    - no full stops on headlines and no italics inside paragraphs;
+    - the hero badge pill became a plain role line;
+    - filters, chips and tags got small corners instead of pills;
+    - a teal square marks the role line and the real GitHub data;
+    - the drifting hero orbs, the button gradient and the colour border glow were removed;
+    - the tilt dropped to 2° (pictures) and 4° (portrait), the magnetic pull to 4px.
+  - *Week 2 suite:* 375, 768, 1024 and 1440, with motion on and reduced, all passed. One 375 reduced-motion run lost its connection to the local server (`ERR_CONNECTION_REFUSED`) and passed on both reruns.
+  - *Effects suite:* desktop three times, reduced motion and touch, all passed. It now also checks that no label is in capitals, no headline ends with a full stop, paragraph emphasis is upright, the main buttons have no gradient, the tilt stays within 2° and the pull within 4px.
+  - *Keyboard:* 71 stops at 1440 and 63 at 375, unchanged.
+  - *Images:* all 18 load.
+  - *Contrast:* all 418 text runs meet AA, lowest 4.95 : 1.
+- **Dark Calm Teal, 9 December 2026** (a return to the original charcoal and teal identity):
+  - *What changed:*
+    - the approved palette: `#080B10` page, `#0D121A` band, `#121923` cards, `#18212C` hover, `#35C9AC` accent, `#26343D` borders, `#E8EDF2` and `#9AA6B2` text;
+    - the six ambient colours and every coloured section glow were removed;
+    - the mouse-following background light was removed;
+    - the hero keeps its grid and one faint teal light behind the portrait;
+    - the cursor's glow and its violet project-picture ring are now plain teal.
+  - *Week 2 suite:* 375, 390, 768, 1024 and 1440, with motion on and reduced, all passed. Its active-filter check had the old teal (`#42E8C5`) written into it; it now accepts the new accent too.
+  - *Effects suite:* desktop three times, reduced motion and touch, all passed. It now checks that no background light is made, that no section has a coloured glow, and the exact page, card, border, text and button colours.
+  - *Keyboard:* 71 stops at 1440, 63 at 768 and 375.
+  - *Images:* all 18 load at 1440 and 375.
+  - *Contrast:*
+    - 418 text runs at 1440, lowest 5.00 : 1;
+    - 468 at 375, lowest 4.97 : 1;
+    - none below AA.
 - **Keyboard:** Tab through the whole page, with 64 stops at 375 and 768 and 72 at 1440 (with motion, and with reduced motion at 1440). Every stop has a visible focus ring, is not under the sticky header and is fully opaque when focused. The long jump from the hero to the heatmap scrolls smoothly, so the sweep waits 0.9 s per stop.
 - **Fallback:** with `motion.js` blocked, everything that waits for an entrance appears 2.5 seconds after the page has loaded, and scrolling is not locked by the opening sequence.
 - **Opening sequence:** plays once per visit (`sessionStorage`), never with reduced motion; tabbing during it skips straight to the page.

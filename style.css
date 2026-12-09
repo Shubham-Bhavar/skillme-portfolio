@@ -3,8 +3,8 @@
    style.css · design tokens, layout, components and motion
 
    Direction: an editorial dark page set in Inria Serif, with IBM
-   Plex Mono for small details. One accent, teal (#42E8C5), on a
-   near-black ground (#0B0D12). The hero shows my photo in an
+   Plex Mono for small details. One accent, teal (#35C9AC), on a
+   near-black ground (#080B10). The hero shows my photo in an
    arch, inside slowly turning orbits.
 
    Motion is opt-in: elements start hidden only when JavaScript
@@ -88,37 +88,28 @@
 :root {
   color-scheme: dark;
 
-  /* Surfaces */
-  --bg: #0B0D12;
-  --bg-2: #0F131A;
-  --surface: #131821;
-  --surface-2: #1A202B;
+  /* Surfaces: Dark Calm Teal */
+  --bg: #080B10;
+  --bg-2: #0D121A;
+  --surface: #121923;
+  --surface-2: #18212C;
 
-  /* Text (on --bg: 17.6 / 8.9 / 5.9 : 1; on --surface 16.1 / 8.1 / 5.4) */
-  --text: #F2F4F6;
-  --text-2: #A7B0BC;
-  --muted: #858E9B;
+  /* Text (on --bg: 16.7 / 8.0 / 5.9 : 1; on --surface-2: 13.8 / 6.6 / 4.9) */
+  --text: #E8EDF2;
+  --text-2: #9AA6B2;
+  --muted: #858F9B;
 
-  /* Accent */
-  --accent: #42E8C5;
-  --accent-hi: #7DF0D7;
-  --accent-soft: rgb(66 232 197 / 0.1);
-  --accent-line: rgb(66 232 197 / 0.35);
-  --on-accent: #0B0D12;
+  /* Accent: buttons, links, active states and small highlights only */
+  --accent: #35C9AC;
+  --accent-hi: #5ED6BE;
+  --accent-soft: rgb(53 201 172 / 0.1);
+  --accent-line: rgb(53 201 172 / 0.35);
+  --on-accent: #080B10;
   --warn: #F08A7E;
 
-  /* Ambient light: used only as soft, low-opacity light behind the
-     content, never for text or controls. Each section mixes two. */
-  --c-cyan: 34 211 238;     /* #22D3EE */
-  --c-purple: 167 139 250;  /* #A78BFA */
-  --c-blue: 59 130 246;     /* #3B82F6 */
-  --c-pink: 244 114 182;    /* #F472B6 */
-  --c-emerald: 52 211 153;  /* #34D399 */
-  --c-amber: 251 191 36;    /* #FBBF24 */
-
   /* Lines */
-  --line: rgb(242 244 246 / 0.08);
-  --line-2: rgb(242 244 246 / 0.14);
+  --line: rgb(38 52 61 / 0.6);  /* quiet dividers */
+  --line-2: #26343D;             /* card and control borders */
 
   /* Type */
   --serif: "Inria Serif", Georgia, Cambria, "Times New Roman", serif;
@@ -195,81 +186,13 @@ code {
   border-radius: 4px;
 }
 
-/* ---------- Ambient light ----------
-   Soft coloured light behind the content, like an aurora on a dark
-   sky. Every section has its own pair of colours; the glows reach a
-   little past their section, so neighbours blend into each other.
-   All of it sits on layers below the text (main is isolated, so the
-   negative z-index stays inside it). Only the pointer light moves. */
+/* main is its own stacking context, so the hero's light and grid
+   (z-index below zero) stay above the page background and below the
+   text. */
 .site-main {
   position: relative;
   isolation: isolate;
 }
-.hero         { --tint-a: var(--c-cyan);    --tint-b: var(--c-purple); }
-.numbers      { --tint-a: var(--c-amber);   --tint-b: var(--c-cyan); }
-.about        { --tint-a: var(--c-purple);  --tint-b: var(--c-blue); }
-.activity     { --tint-a: var(--c-emerald); --tint-b: var(--c-cyan); }
-.projects     { --tint-a: var(--c-blue);    --tint-b: var(--c-purple); }
-.skills       { --tint-a: var(--c-cyan);    --tint-b: var(--c-emerald); }
-.achievements { --tint-a: var(--c-amber);   --tint-b: var(--c-pink); }
-.path         { --tint-a: var(--c-blue);    --tint-b: var(--c-cyan); }
-.contact      { --tint-a: var(--c-pink);    --tint-b: var(--c-purple); }
-
-.section,
-.numbers { position: relative; }
-.section::before,
-.numbers::before {
-  content: "";
-  position: absolute;
-  inset: -8rem 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(46rem 34rem at var(--tint-at, 88% 16rem), rgb(var(--tint-a) / var(--tint-a-alpha, 0.1)), transparent 70%),
-    radial-gradient(40rem 30rem at var(--tint-bt, 6% calc(100% - 16rem)), rgb(var(--tint-b) / var(--tint-b-alpha, 0.075)), transparent 70%);
-}
-/* Cyan and emerald are the brightest of the six, so the sections
-   that use them glow a little less and their small grey text stays
-   above 4.5 : 1. */
-.activity,
-.skills { --tint-a-alpha: 0.065; --tint-b-alpha: 0.05; }
-/* Alternate sides, so the light does not line up down the page. */
-.activity,
-.skills,
-.path { --tint-at: 10% 16rem; --tint-bt: 94% calc(100% - 16rem); }
-.numbers { --tint-at: 20% 50%; --tint-bt: 85% 50%; }
-.numbers::before { inset: -4rem 0; }
-/* The last section stops at its own edge, so the page gets no longer. */
-.contact::before { bottom: 0; }
-
-/* A soft light that follows the mouse (desktop, motion allowed),
-   tinted by the section in view. Made by motion.js. */
-@property --light-a {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: rgb(34 211 238 / 0.05);
-}
-@property --light-b {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: rgb(167 139 250 / 0.03);
-}
-.ambient-light {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  width: 44rem;
-  height: 44rem;
-  margin: -22rem 0 0 -22rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--light-a), var(--light-b) 50%, transparent);
-  opacity: 0;
-  pointer-events: none;
-  will-change: translate;
-  transition: opacity 0.8s, --light-a 1.6s, --light-b 1.6s;
-}
-.cursor-visible .ambient-light { opacity: 1; }
 
 .visually-hidden {
   position: absolute !important;
@@ -374,23 +297,17 @@ code {
   /* The magnetic pull (motion.js) uses `translate`, so it adds to any
      transform; a press shrinks the button a little. */
   translate: var(--mag-x) var(--mag-y);
-  transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, background-position 0.6s var(--ease), border-color 0.25s, color 0.25s, box-shadow 0.4s;
+  transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s;
 }
 .button:active { scale: 0.97; }
 .button .icon { font-size: 1rem; transition: transform 0.3s var(--ease); }
 .button:hover .icon { transform: translateX(3px); }
 
-/* Teal into cyan, with violet waiting at the far end: the hover
-   slides the gradient so a little of it shows. Dark text stays above
-   10 : 1 on teal and cyan, 7 : 1 on violet. */
 .button--primary {
-  background: var(--accent) linear-gradient(115deg, var(--accent) 0%, rgb(var(--c-cyan)) 55%, rgb(var(--c-purple)) 110%) 0 0 / 200% 100%;
+  background: var(--accent);
   color: var(--on-accent);
 }
-.button--primary:hover {
-  background-position: 45% 0;
-  box-shadow: 0 10px 30px -12px rgb(var(--c-cyan) / 0.45);
-}
+.button--primary:hover { background: var(--accent-hi); }
 
 .button--ghost {
   border-color: var(--line-2);
@@ -433,7 +350,7 @@ code {
   transition: background-color 0.3s, border-color 0.3s;
 }
 .site-header.is-scrolled::before {
-  background: rgb(11 13 18 / 0.78);
+  background: rgb(8 11 16 / 0.78);
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
@@ -646,43 +563,15 @@ code {
   padding-top: calc(var(--header-h) + clamp(2rem, 6vh, 4rem));
   overflow: clip;
 }
-/* A faint grid under balanced, multi-coloured light: teal-cyan
-   behind the portrait, violet below it, blue at the far left and a
-   trace of pink at the foot. The pointer light (see Ambient light)
-   moves over it on desktop. */
+/* A faint grid under one soft teal light behind the portrait. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(40rem 30rem at 74% 30%, rgb(var(--c-cyan) / 0.09), transparent 70%),
-    radial-gradient(34rem 26rem at 96% 78%, rgb(var(--c-purple) / 0.09), transparent 70%),
-    radial-gradient(38rem 28rem at 4% 8%, rgb(var(--c-blue) / 0.08), transparent 70%),
-    radial-gradient(30rem 18rem at 42% 104%, rgb(var(--c-pink) / 0.05), transparent 70%);
+    radial-gradient(40rem 30rem at 74% 34%, rgb(53 201 172 / 0.06), transparent 70%);
 }
-/* Three large, soft orbs drift very slowly (paused off screen and
-   with reduced motion). Gradients, not filter: blur(), so they cost
-   no blur work, and only their transform changes. */
-.hero__aurora {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.hero__aurora span {
-  position: absolute;
-  width: 46rem;
-  height: 46rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--orb) / 0.12), rgb(var(--orb) / 0.04) 55%, transparent);
-  will-change: transform;
-  animation: drift-a 40s ease-in-out infinite alternate;
-}
-.hero__aurora span:nth-child(1) { --orb: var(--c-cyan); top: -16rem; right: -10rem; }
-.hero__aurora span:nth-child(2) { --orb: var(--c-purple); bottom: -20rem; right: 16%; width: 40rem; height: 40rem; animation-name: drift-b; animation-duration: 48s; }
-.hero__aurora span:nth-child(3) { --orb: var(--c-blue); top: 4%; left: -20rem; width: 42rem; height: 42rem; animation-name: drift-c; animation-duration: 56s; }
 .hero__grid {
   position: absolute;
   inset: 0;
@@ -698,35 +587,27 @@ code {
 
 .hero__content { position: relative; z-index: 2; }
 
-.hero__pill {
+.hero__role {
   text-wrap: balance;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.375rem 0.875rem;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  background: rgb(19 24 33 / 0.6);
   color: var(--text-2);
   font-family: var(--mono);
   font-size: 0.75rem;
   line-height: 1.4;
 }
-.hero__pill-dot {
-  position: relative;
-  width: 6px;
-  height: 6px;
+
+/* The signature: one day of the contribution grid, a small teal
+   square, marks what is real and current (the role line, the
+   live GitHub data). Used there and nowhere else. */
+.mark {
+  display: inline-block;
   flex: none;
-  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
   background: var(--accent);
-}
-.hero__pill-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2.4s var(--ease) infinite;
 }
 
 .hero__eyebrow {
@@ -738,8 +619,7 @@ code {
   color: var(--accent);
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .hero__eyebrow::before {
   content: "";
@@ -773,7 +653,7 @@ code {
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   line-height: 1.6;
 }
-.hero__intro em { color: var(--text); }
+.hero__intro em { color: var(--text); font-style: normal; }
 
 .hero__location {
   display: flex;
@@ -841,7 +721,7 @@ code {
   border-radius: 50%;
 }
 .orbit--1 { --d: 122cqw; --t: 70s; }
-.orbit--1::before { border-color: rgb(66 232 197 / 0.28); }
+.orbit--1::before { border-color: rgb(53 201 172 / 0.28); }
 .orbit--2 { --d: 150cqw; --t: 110s; }
 .orbit--2::before { border-style: dashed; border-color: var(--line-2); animation: ring 160s linear infinite reverse; }
 .orbit--3 { --d: 96cqw; --t: 50s; }
@@ -860,7 +740,7 @@ code {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--accent-line);
   border-radius: 999px;
-  background: rgb(15 19 26 / 0.92);
+  background: rgb(13 18 26 / 0.92);
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.6875rem;
@@ -878,7 +758,7 @@ code {
   animation: dot-orbit var(--t) linear infinite;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgb(66 232 197 / 0.15);
+  box-shadow: 0 0 0 4px rgb(53 201 172 / 0.15);
 }
 
 .portrait__frame {
@@ -901,7 +781,7 @@ code {
      wash that deepens into the page colour at the bottom. */
   background: linear-gradient(180deg, #E9FBF6 0%, #CFF5EA 45%, #8EDFCB 100%);
   box-shadow:
-    0 0 0 0.5rem rgb(19 24 33 / 0.9),
+    0 0 0 0.5rem rgb(18 25 35 / 0.9),
     0 0 0 calc(0.5rem + 1px) var(--line-2),
     0 40px 80px -30px rgb(0 0 0 / 0.7);
 }
@@ -909,7 +789,7 @@ code {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgb(11 13 18 / 0.55) 100%);
+  background: linear-gradient(180deg, transparent 55%, rgb(8 11 16 / 0.55) 100%);
   pointer-events: none;
 }
 .portrait__photo {
@@ -943,8 +823,7 @@ code {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .portrait__caption span:first-child { flex: none; text-align: left; }
 
@@ -965,7 +844,7 @@ code {
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--line-2);
   border-radius: var(--r-md);
-  background: rgb(19 24 33 / 0.82);
+  background: rgb(18 25 35 / 0.82);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
@@ -974,9 +853,8 @@ code {
 .badge__label {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
 }
 .badge__value { font-size: 0.9375rem; line-height: 1.3; }
 .badge--one { left: -14%; top: 12%; }
@@ -995,8 +873,7 @@ code {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   text-decoration: none;
 }
 .scroll-cue__line {
@@ -1019,7 +896,7 @@ code {
   margin-inline: calc(var(--edge) * -1);
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background: rgb(15 19 26 / 0.6);
+  background: rgb(13 18 26 / 0.6);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -1049,12 +926,10 @@ code {
 .ticker__item strong { color: var(--text); font-weight: 500; }
 
 /* Endless loops rest while their section is off screen. */
-.hero.is-offscreen .hero__aurora span,
 .hero.is-offscreen .orbit::before,
 .hero.is-offscreen .orbit__dot,
 .hero.is-offscreen .badge,
 .hero.is-offscreen .ticker__track,
-.hero.is-offscreen .hero__pill-dot::after,
 .hero.is-offscreen .scroll-cue__line::after { animation-play-state: paused; }
 
 @media (min-width: 64rem) {
@@ -1129,8 +1004,7 @@ code {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .section__eyebrow span { color: var(--accent); }
 .section__eyebrow::after {
@@ -1170,7 +1044,7 @@ code {
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
-.about__lead em { color: var(--accent); }
+.about__lead em { color: var(--accent); font-style: normal; }
 .about__lead strong { font-weight: 400; }
 
 .principles { border-top: 1px solid var(--line-2); }
@@ -1224,8 +1098,7 @@ code {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .facts__item dd { font-size: 1.0625rem; line-height: 1.4; }
 .facts__item--big dd {
@@ -1242,8 +1115,7 @@ code {
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .interest-list {
   position: relative;
@@ -1294,7 +1166,7 @@ code {
   border: 1px solid var(--line-2);
   border-radius: var(--r-lg);
   background:
-    radial-gradient(40rem 20rem at 100% 0%, rgb(66 232 197 / 0.06), transparent 70%),
+    radial-gradient(40rem 20rem at 100% 0%, rgb(53 201 172 / 0.06), transparent 70%),
     linear-gradient(180deg, var(--surface), var(--bg-2));
 }
 .heatmap__top {
@@ -1308,13 +1180,13 @@ code {
   display: inline-flex;
   padding: 0.25rem;
   border: 1px solid var(--line-2);
-  border-radius: 999px;
+  border-radius: 12px;
 }
 .heatmap__range {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: none;
   color: var(--text-2);
   font-family: var(--mono);
@@ -1338,14 +1210,11 @@ code {
 }
 .heatmap__source a:hover { color: var(--accent); }
 .heatmap__tag {
-  margin-right: 0.375rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.5rem;
+  color: var(--text);
 }
 
 .heatmap__stats {
@@ -1360,8 +1229,7 @@ code {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .heatmap__stats dd:not(.heatmap__sub) {
   margin-top: 0.375rem;
@@ -1438,13 +1306,13 @@ code {
   width: var(--cell);
   height: var(--cell);
   border-radius: 3px;
-  background: rgb(242 244 246 / 0.05);
+  background: rgb(232 237 242 / 0.05);
   transition: transform 0.2s var(--ease);
 }
 .heatmap__day--empty { background: none; }
-.heatmap__day[data-level="1"], .heatmap__legend [data-l="1"] { background: rgb(66 232 197 / 0.24); }
-.heatmap__day[data-level="2"], .heatmap__legend [data-l="2"] { background: rgb(66 232 197 / 0.46); }
-.heatmap__day[data-level="3"], .heatmap__legend [data-l="3"] { background: rgb(66 232 197 / 0.72); }
+.heatmap__day[data-level="1"], .heatmap__legend [data-l="1"] { background: rgb(53 201 172 / 0.24); }
+.heatmap__day[data-level="2"], .heatmap__legend [data-l="2"] { background: rgb(53 201 172 / 0.46); }
+.heatmap__day[data-level="3"], .heatmap__legend [data-l="3"] { background: rgb(53 201 172 / 0.72); }
 .heatmap__day[data-level="4"], .heatmap__legend [data-l="4"] { background: var(--accent-hi); }
 .heatmap__day[data-index] { cursor: pointer; }
 .heatmap__day[data-index]:hover { transform: scale(1.35); }
@@ -1477,7 +1345,7 @@ code {
   width: 11px;
   height: 11px;
   border-radius: 3px;
-  background: rgb(242 244 246 / 0.05);
+  background: rgb(232 237 242 / 0.05);
 }
 .heatmap__legend i:first-child { margin-left: 0.375rem; }
 .heatmap__legend i:last-child { margin-right: 0.375rem; }
@@ -1516,7 +1384,7 @@ code {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--line-2);
-  border-radius: 999px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-2);
   font-family: var(--mono);
@@ -1607,18 +1475,16 @@ code {
 .project-card__tech {
   padding: 0.25rem 0.625rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--text-2);
   font-family: var(--mono);
   font-size: 0.6875rem;
-  transition: border-color 0.3s, color 0.3s, background-color 0.3s, translate 0.3s var(--ease);
+  transition: border-color 0.3s, color 0.3s;
 }
 @media (hover: hover) {
   .project-card__tech:hover {
-    border-color: rgb(var(--c-cyan) / 0.35);
-    background-color: rgb(var(--c-cyan) / 0.06);
+    border-color: var(--accent-line);
     color: var(--text);
-    translate: 0 -2px;
   }
 }
 .project-card__links {
@@ -1642,7 +1508,7 @@ code {
   text-decoration: none;
   cursor: pointer;
   translate: var(--mag-x, 0px) var(--mag-y, 0px);
-  transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, background-position 0.6s var(--ease), border-color 0.25s, color 0.25s;
+  transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s;
 }
 .project-card__link:active { scale: 0.97; }
 .project-card__link::after {
@@ -1655,10 +1521,10 @@ button.project-card__link::after { content: "\2193"; }
 .project-card__link:hover { border-color: var(--accent-line); color: var(--accent); }
 .project-card__link--live {
   border-color: transparent;
-  background: var(--accent) linear-gradient(115deg, var(--accent) 0%, rgb(var(--c-cyan)) 55%, rgb(var(--c-purple)) 110%) 0 0 / 200% 100%;
+  background: var(--accent);
   color: var(--on-accent);
 }
-.project-card__link--live:hover { background-position: 45% 0; color: var(--on-accent); }
+.project-card__link--live:hover { background: var(--accent-hi); color: var(--on-accent); }
 .project-card__note {
   margin-top: 1.25rem;
   color: var(--muted);
@@ -1688,17 +1554,16 @@ button.project-card__link::after { content: "\2193"; }
   border-radius: 50%;
   background: var(--line-2);
 }
-.case__browser i:first-child { background: rgb(66 232 197 / 0.6); }
+.case__browser i:first-child { background: rgb(53 201 172 / 0.6); }
 .project-card__lead-image {
   width: 100%;
   transition: transform 1.2s var(--ease);
 }
 .case:hover .project-card__lead-image { transform: scale(1.04); }
 
-/* Hover: a light runs along the border of the picture, cyan where
-   the pointer is (motion.js moves it), fading through violet and a
-   trace of pink; the picture lifts on a soft shadow. With motion
-   allowed it also tilts towards the pointer (see Reveals). */
+/* Hover: a teal hairline around the picture and a soft neutral
+   shadow that leans away from the pointer. With motion allowed the
+   picture also tilts a little (see Reveals). */
 @media (hover: hover) {
   .case__shot::after,
   .case__art::after {
@@ -1706,23 +1571,18 @@ button.project-card__link::after { content: "\2193"; }
     position: absolute;
     inset: 0;
     z-index: 3;
-    padding: 1px;
     border-radius: inherit;
-    background: radial-gradient(26rem 26rem at var(--gx, 50%) var(--gy, 0%), rgb(var(--c-cyan)), rgb(var(--c-purple) / 0.75) 35%, rgb(var(--c-pink) / 0.3) 62%, rgb(var(--c-blue) / 0.12) 85%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    box-shadow: inset 0 0 0 1px var(--accent-line);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.5s;
+    transition: opacity 0.4s;
   }
   .case:hover > .case__shot::after,
   .case:hover > .case__art::after { opacity: 1; }
   .case:hover > .case__shot,
   .case:hover > .case__art {
     box-shadow:
-      calc(var(--sx, 0) * -18px) calc(40px - var(--sy, 0) * 12px) 80px -40px rgb(0 0 0 / 0.9),
-      0 0 70px -24px rgb(var(--c-blue) / 0.32);
+      calc(var(--sx, 0) * -10px) calc(36px - var(--sy, 0) * 6px) 80px -40px rgb(0 0 0 / 0.9);
   }
 }
 .project-card__lead-caption {
@@ -1745,7 +1605,7 @@ button.project-card__link::after { content: "\2193"; }
   border: 1px solid var(--line-2);
   border-radius: var(--r-lg);
   background:
-    radial-gradient(28rem 20rem at 30% 20%, rgb(66 232 197 / 0.08), transparent 70%),
+    radial-gradient(28rem 20rem at 30% 20%, rgb(53 201 172 / 0.08), transparent 70%),
     linear-gradient(180deg, var(--surface), var(--bg-2));
 }
 .case__art::before {
@@ -1772,7 +1632,7 @@ button.project-card__link::after { content: "\2193"; }
   gap: 0.25rem;
   margin-top: 1rem;
 }
-.vis__verdict span { color: var(--muted); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.vis__verdict span { color: var(--muted); font-size: 0.6875rem; letter-spacing: 0.02em; }
 .vis__verdict b {
   font-family: var(--serif);
   font-size: 2.5rem;
@@ -1801,7 +1661,7 @@ button.project-card__link::after { content: "\2193"; }
   right: -4%;
   top: 0;
   height: 3.5rem;
-  background: linear-gradient(180deg, transparent, rgb(66 232 197 / 0.22) 85%, var(--accent) 100%);
+  background: linear-gradient(180deg, transparent, rgb(53 201 172 / 0.22) 85%, var(--accent) 100%);
   opacity: 0.8;
   animation: scan 3.2s var(--ease-in-out) infinite;
   pointer-events: none;
@@ -1825,7 +1685,7 @@ button.project-card__link::after { content: "\2193"; }
 .vis--trust .vis__verdict b { color: var(--warn); }
 
 /* Forecast: the balance line draws itself over a safety floor. */
-.vis__head { color: var(--muted); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.vis__head { color: var(--muted); font-size: 0.6875rem; letter-spacing: 0.02em; }
 .vis__chart { width: 100%; height: 9rem; margin-top: 0.75rem; overflow: visible; }
 .vis__floor { fill: none; stroke: var(--warn); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.7; vector-effect: non-scaling-stroke; }
 .vis__line {
@@ -1872,7 +1732,7 @@ button.project-card__link::after { content: "\2193"; }
 .vis__plans i.is-pick {
   height: 8rem;
   border-color: var(--accent);
-  background: linear-gradient(180deg, rgb(66 232 197 / 0.18), var(--surface-2));
+  background: linear-gradient(180deg, rgb(53 201 172 / 0.18), var(--surface-2));
   animation: lift 4s ease-in-out infinite;
 }
 
@@ -1918,7 +1778,7 @@ button.project-card__link::after { content: "\2193"; }
 .vis__squares i {
   aspect-ratio: 1;
   border-radius: 3px;
-  background: rgb(242 244 246 / 0.06);
+  background: rgb(232 237 242 / 0.06);
   animation: square 4.8s ease-in-out infinite;
 }
 .vis__squares i:nth-child(3n) { animation-delay: -0.6s; }
@@ -2030,19 +1890,18 @@ button.project-card__link::after { content: "\2193"; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(18rem 18rem at var(--px) var(--py), rgb(66 232 197 / 0.1), transparent 70%);
+  background: radial-gradient(18rem 18rem at var(--px) var(--py), rgb(53 201 172 / 0.1), transparent 70%);
   opacity: 0;
   transition: opacity 0.4s;
 }
-.panel:hover { border-color: rgb(66 232 197 / 0.22); }
+.panel:hover { border-color: rgb(53 201 172 / 0.22); }
 .panel:hover::before { opacity: 1; }
 .panel__title {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .panel__title span { margin-right: 0.5rem; color: var(--accent); }
 .panel__skills {
@@ -2056,8 +1915,8 @@ button.project-card__link::after { content: "\2193"; }
   min-height: 2.75rem;
   padding: 0.375rem 1rem;
   border: 1px solid var(--line-2);
-  border-radius: 999px;
-  background: rgb(242 244 246 / 0.02);
+  border-radius: 10px;
+  background: rgb(232 237 242 / 0.02);
   color: var(--text);
   font-size: 1rem;
   line-height: 1.2;
@@ -2139,11 +1998,11 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(22rem 22rem at var(--px) var(--py), rgb(66 232 197 / 0.09), transparent 70%);
+  background: radial-gradient(22rem 22rem at var(--px) var(--py), rgb(53 201 172 / 0.09), transparent 70%);
   opacity: 0;
   transition: opacity 0.4s;
 }
-.award:hover { border-color: rgb(66 232 197 / 0.22); }
+.award:hover { border-color: rgb(53 201 172 / 0.22); }
 .award:hover::before { opacity: 1; }
 .award__ghost {
   position: absolute;
@@ -2155,18 +2014,17 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.05em;
-  -webkit-text-stroke: 1px rgb(66 232 197 / 0.26);
+  -webkit-text-stroke: 1px rgb(53 201 172 / 0.26);
   transition: transform 0.8s var(--ease), -webkit-text-stroke-color 0.4s;
   pointer-events: none;
 }
-.award:hover .award__ghost { transform: translate(-0.08em, -0.04em); -webkit-text-stroke-color: rgb(66 232 197 / 0.4); }
+.award:hover .award__ghost { transform: translate(-0.08em, -0.04em); -webkit-text-stroke-color: rgb(53 201 172 / 0.4); }
 .award__label {
   text-wrap: balance;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .award__title {
   max-width: 18em;
@@ -2263,7 +2121,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   background: var(--line-2);
 }
 .timeline::after {
-  background: linear-gradient(180deg, var(--accent), rgb(66 232 197 / 0.2));
+  background: linear-gradient(180deg, var(--accent), rgb(53 201 172 / 0.2));
   transform-origin: top;
 }
 .timeline__group {
@@ -2272,8 +2130,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   color: var(--accent);
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .timeline__group:not(:first-child) { margin-top: 3.5rem; }
 .timeline__item {
@@ -2325,7 +2182,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   display: inline-block;
   margin-top: 0.875rem;
   padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--accent-soft);
   color: var(--accent);
   font-family: var(--mono);
@@ -2355,7 +2212,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   padding-block: 1.25rem 0.5rem;
   border-top: 1px solid var(--line);
 }
-.cert__issuer { color: var(--muted); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.cert__issuer { color: var(--muted); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.02em; }
 .cert__name { line-height: 1.35; }
 .cert__for { margin-top: 0.25rem; color: var(--text-2); font-size: 0.875rem; }
 .cert__view summary {
@@ -2441,7 +2298,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   border-radius: 50%;
   color: var(--accent);
 }
-.contact-list__label { grid-area: label; color: var(--muted); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.contact-list__label { grid-area: label; color: var(--muted); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.02em; }
 .contact-list__value { grid-area: value; font-size: 1.125rem; overflow-wrap: anywhere; }
 .contact-list__arrow {
   position: absolute;
@@ -2512,7 +2369,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
    orbits round the portrait. The ring changes with what is under it:
    - link: a teal ring, a little larger
    - button: a wide, soft light disc
-   - project picture: a large violet ring with a cyan glow inside
+   - project picture: a large, soft teal ring
    - text: a caret, so selecting text still reads as text
    A click sends out one faint ripple. None of it takes pointer
    events, so clicks and selections go straight to the page. */
@@ -2535,14 +2392,14 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   height: 6px;
   margin: -3px 0 0 -3px;
   background: var(--accent-hi);
-  box-shadow: 0 0 6px 1px rgb(66 232 197 / 0.8), 0 0 16px 4px rgb(var(--c-cyan) / 0.25);
+  box-shadow: 0 0 4px rgb(53 201 172 / 0.5);
   transition: opacity 0.2s, scale 0.2s var(--ease);
 }
 .cursor-ring {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1px solid rgb(66 232 197 / 0.45);
+  border: 1px solid rgb(53 201 172 / 0.45);
   transition:
     opacity 0.3s,
     scale 0.35s var(--ease),
@@ -2565,21 +2422,21 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 [data-cursor="link"] .cursor-ring {
   scale: 1.5;
   border-color: var(--accent);
-  background-color: rgb(66 232 197 / 0.08);
+  background-color: rgb(53 201 172 / 0.08);
 }
 [data-cursor="button"] .cursor-ring {
   width: 60px;
   height: 60px;
   margin: -30px 0 0 -30px;
-  border-color: rgb(242 244 246 / 0.4);
-  background-color: rgb(242 244 246 / 0.07);
+  border-color: rgb(232 237 242 / 0.4);
+  background-color: rgb(232 237 242 / 0.07);
 }
 [data-cursor="card"] .cursor-ring {
   width: 84px;
   height: 84px;
   margin: -42px 0 0 -42px;
-  border-color: rgb(var(--c-purple) / 0.5);
-  background-color: rgb(var(--c-cyan) / 0.06);
+  border-color: rgb(53 201 172 / 0.4);
+  background-color: rgb(53 201 172 / 0.05);
 }
 [data-cursor="text"] .cursor-ring {
   width: 2px;
@@ -2596,8 +2453,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 @media print {
   .cursor-dot,
   .cursor-ring,
-  .cursor-pulse,
-  .ambient-light { display: none; }
+  .cursor-pulse { display: none; }
 }
 
 
@@ -2638,8 +2494,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
     color: var(--muted);
     font-family: var(--mono);
     font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     opacity: 0;
     animation: fade-in 0.5s ease 0.45s forwards;
   }
@@ -2653,7 +2508,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   .js .hero .line:nth-child(2) .line__inner { transition-delay: 0.1s; }
   .js .hero.is-ready .line__inner { transform: none; }
 
-  .js .hero__pill,
+  .js .hero__role,
   .js .hero__eyebrow,
   .js .hero__intro,
   .js .hero__location,
@@ -2666,11 +2521,11 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
     transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
   }
   .js .hero__visual { transform: translateY(2rem) scale(0.97); transition-duration: 1.3s; }
-  .js .hero.is-ready :is(.hero__pill, .hero__eyebrow, .hero__intro, .hero__location, .hero__actions, .hero__links, .hero__visual, .ticker) {
+  .js .hero.is-ready :is(.hero__role, .hero__eyebrow, .hero__intro, .hero__location, .hero__actions, .hero__links, .hero__visual, .ticker) {
     opacity: 1;
     transform: none;
   }
-  .js .hero.is-ready .hero__pill { transition-delay: 0s; }
+  .js .hero.is-ready .hero__role { transition-delay: 0s; }
   .js .hero.is-ready .hero__eyebrow { transition-delay: 0.05s; }
   .js .hero.is-ready .hero__visual { transition-delay: 0.15s; }
   .js .hero.is-ready .hero__intro { transition-delay: 0.35s; }
@@ -2679,7 +2534,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   .js .hero.is-ready .hero__links { transition-delay: 0.58s; }
   .js .hero.is-ready .ticker { transition-delay: 0.7s; }
   /* Buttons keep their own transitions for the magnetic pull. */
-  .js .hero__actions .button { transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, background-position 0.6s var(--ease), border-color 0.25s, color 0.25s, box-shadow 0.4s; }
+  .js .hero__actions .button { transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s; }
 
   /* Elements rise in as they reach the screen. */
   .js [data-reveal],
@@ -2746,7 +2601,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 
 /* Fallback: motion.js did not start (blocked or failed to load),
    so nothing waits for it. */
-.no-motion :is([data-reveal], .case, .case > *, .hero__pill, .hero__eyebrow, .hero__intro, .hero__location, .hero__actions, .hero__links, .hero__visual, .ticker, .line__inner) {
+.no-motion :is([data-reveal], .case, .case > *, .hero__role, .hero__eyebrow, .hero__intro, .hero__location, .hero__actions, .hero__links, .hero__visual, .ticker, .line__inner) {
   opacity: 1 !important;
   transform: none !important;
   clip-path: none !important;
@@ -2763,10 +2618,6 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 @keyframes dot-orbit {
   from { transform: rotate(var(--a)) translateX(calc(var(--d) / 2)); }
   to { transform: rotate(calc(var(--a) + 360deg)) translateX(calc(var(--d) / 2)); }
-}
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  80%, 100% { transform: scale(3); opacity: 0; }
 }
 @keyframes float { 50% { transform: translateY(-10px); } }
 @keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
@@ -2799,9 +2650,6 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   38%, 100% { opacity: 0; transform: translateY(-30%); }
 }
 @keyframes lift { 50% { transform: translateY(-6px); } }
-@keyframes drift-a { to { transform: translate(-7rem, 5rem) scale(1.1); } }
-@keyframes drift-b { to { transform: translate(6rem, -4rem) scale(0.92); } }
-@keyframes drift-c { to { transform: translate(5rem, 6rem) scale(1.06); } }
 @keyframes type-line {
   0% { clip-path: inset(0 100% 0 0); }
   35%, 90% { clip-path: inset(0 0 0 0); }
@@ -2809,8 +2657,8 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 }
 @keyframes blink { to { visibility: hidden; } }
 @keyframes square {
-  0%, 100% { background: rgb(242 244 246 / 0.06); }
-  40% { background: rgb(66 232 197 / 0.5); }
+  0%, 100% { background: rgb(232 237 242 / 0.06); }
+  40% { background: rgb(53 201 172 / 0.5); }
   55% { background: var(--accent-hi); }
 }
 
@@ -2822,12 +2670,10 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__aurora span,
   .orbit::before,
   .orbit__dot,
   .badge,
   .ticker__track,
-  .hero__pill-dot::after,
   .scroll-cue__line::after,
   .vis *,
   .vis *::after,
@@ -2837,7 +2683,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   .ticker__item { padding: 0.75rem 1.25rem; white-space: normal; }
   .vis__line { stroke-dashoffset: 0; }
   .vis__currency span:first-child { opacity: 1; }
-  .vis__squares i:nth-child(3n) { background: rgb(66 232 197 / 0.46); }
+  .vis__squares i:nth-child(3n) { background: rgb(53 201 172 / 0.46); }
   .vis__squares i:nth-child(7n) { background: var(--accent-hi); }
   .vis--trust .vis__scan { display: none; }
   .scroll-progress { animation: none; transform: scaleX(var(--progress, 0)); }

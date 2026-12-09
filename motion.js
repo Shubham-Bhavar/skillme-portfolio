@@ -11,8 +11,7 @@
       with Tab shows at once
    5. Count-ups for the numbers
    6. Pointer effects (mouse or trackpad only, motion allowed):
-      the cursor, a light that follows it in the colours of the
-      section in view, magnetic buttons, project picture and
+      the cursor, magnetic buttons, project picture and
       portrait tilt, panel light
    7. Skill notes, copy email, ticker
    8. The contribution heatmap, loaded when its section is near
@@ -173,7 +172,7 @@ function countUp(element) {
 }
 
 
-/* ---------- 6. Pointer: cursor, light, magnetic buttons, tilt ----------
+/* ---------- 6. Pointer: cursor, magnetic buttons, tilt ----------
    Mouse or trackpad only, with motion allowed: touch, keyboard and
    reduced motion keep the system cursor and a still page. One
    pointermove listener (delegated, so project cards re-rendered by the
@@ -190,8 +189,8 @@ function pointerEffects() {
   const MAGNETIC = "[data-magnetic], .project-card__link";
   const LIT = ".panel, .award";
 
-  let dot = null, ring = null, pulse = null, light = null;
-  let x = 0, y = 0, ringX = 0, ringY = 0, lightX = 0, lightY = 0, frame = 0;
+  let dot = null, ring = null, pulse = null;
+  let x = 0, y = 0, ringX = 0, ringY = 0, frame = 0;
   let magnet = null, card = null, tilt = null;
 
   const make = (className, parent) => {
@@ -206,25 +205,19 @@ function pointerEffects() {
     dot = make("cursor-dot", document.body);
     ring = make("cursor-ring", document.body);
     pulse = make("cursor-pulse", document.body);
-    // Inside main, so it sits under the content with the section light.
-    light = make("ambient-light", $("#main-content") || document.body);
-    ringX = lightX = x;
-    ringY = lightY = y;
+    ringX = x;
+    ringY = y;
     root.classList.add("has-cursor");
-    watchZones();
   }
 
-  // The ring trails the dot; the light trails further behind, slowly.
-  // Position uses `translate`, which CSS applies after `scale`, so the
-  // ring can grow or shrink without moving away from the pointer.
+  // The ring trails the dot. Position uses `translate`, which CSS
+  // applies after `scale`, so the ring can grow or shrink without
+  // moving away from the pointer.
   const loop = () => {
     ringX += (x - ringX) * 0.2;
     ringY += (y - ringY) * 0.2;
-    lightX += (x - lightX) * 0.07;
-    lightY += (y - lightY) * 0.07;
     ring.style.translate = `${ringX}px ${ringY}px`;
-    light.style.translate = `${lightX}px ${lightY}px`;
-    const left = Math.abs(x - ringX) + Math.abs(y - ringY) + Math.abs(x - lightX) + Math.abs(y - lightY);
+    const left = Math.abs(x - ringX) + Math.abs(y - ringY);
     frame = left > 0.3 ? requestAnimationFrame(loop) : 0;
   };
 
@@ -233,13 +226,13 @@ function pointerEffects() {
     for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, value);
   };
 
-  // Magnetic buttons lean a little towards the pointer, never far.
+  // Magnetic buttons lean towards the pointer by a few pixels at most.
   function pull(element, event) {
     const box = element.getBoundingClientRect();
-    const limit = Math.min(10, box.height * 0.22);
+    const limit = Math.min(4, box.height * 0.1);
     setVars(element, {
-      "--mag-x": `${clamp((event.clientX - (box.left + box.width / 2)) * 0.22, limit)}px`,
-      "--mag-y": `${clamp((event.clientY - (box.top + box.height / 2)) * 0.3, limit)}px`,
+      "--mag-x": `${clamp((event.clientX - (box.left + box.width / 2)) * 0.1, limit)}px`,
+      "--mag-y": `${clamp((event.clientY - (box.top + box.height / 2)) * 0.15, limit)}px`,
     });
   }
   const release = (element) => setVars(element, { "--mag-x": "0px", "--mag-y": "0px" });
@@ -256,13 +249,13 @@ function pointerEffects() {
     "--ry": `${((px - 0.5) * degrees).toFixed(2)}deg`,
     "--rx": `${((0.5 - py) * degrees).toFixed(2)}deg`,
   });
-  // Project pictures tilt up to 5 degrees; the border light and the
-  // shadow follow the pointer. They settle back slowly when it leaves.
+  // Project pictures tilt up to 2 degrees and their shadow leans away
+  // from the pointer. They settle back slowly when it leaves.
   const settle = (element) => {
     element.classList.remove("is-tilting");
     setVars(element, { "--rx": "0deg", "--ry": "0deg", "--sx": "0", "--sy": "0" });
   };
-  // The portrait keeps its own 10 degrees and a sheen that follows.
+  // The portrait tilts up to 4 degrees, with a sheen that follows.
   const portraitOf = (element) => $(".portrait__frame", element) || element;
 
   document.addEventListener("pointermove", (event) => {
@@ -288,9 +281,7 @@ function pointerEffects() {
       card.classList.add("is-tilting");
       const at = spot(card, event);
       setVars(card, {
-        ...angles(at, 5),
-        "--gx": `${(at.px * 100).toFixed(1)}%`,
-        "--gy": `${(at.py * 100).toFixed(1)}%`,
+        ...angles(at, 2),
         "--sx": ((at.px - 0.5) * 2).toFixed(3),
         "--sy": ((at.py - 0.5) * 2).toFixed(3),
       });
@@ -302,7 +293,7 @@ function pointerEffects() {
     if (tilt) {
       const at = spot(tilt, event);
       setVars(portraitOf(tilt), {
-        ...angles(at, 10),
+        ...angles(at, 4),
         "--sx": `${(at.px * 100).toFixed(1)}%`,
         "--sy": `${(at.py * 100).toFixed(1)}%`,
       });
@@ -343,23 +334,6 @@ function pointerEffects() {
     );
   });
   document.addEventListener("pointerup", () => root.classList.remove("cursor-down"));
-
-  // The pointer light takes the colours of the section in the middle
-  // of the screen; CSS fades between them.
-  function watchZones() {
-    if (!("IntersectionObserver" in window)) return;
-    const zones = new IntersectionObserver((entries) => {
-      const current = entries.find((entry) => entry.isIntersecting);
-      if (!current) return;
-      const style = getComputedStyle(current.target);
-      const a = style.getPropertyValue("--tint-a").trim();
-      const b = style.getPropertyValue("--tint-b").trim();
-      if (!a || !b) return;
-      light.style.setProperty("--light-a", `rgb(${a} / 0.06)`);
-      light.style.setProperty("--light-b", `rgb(${b} / 0.035)`);
-    }, { rootMargin: "-50% 0px -50% 0px" });
-    $$("[data-hero], .numbers, .section").forEach((zone) => zones.observe(zone));
-  }
 }
 pointerEffects();
 

@@ -4,62 +4,56 @@ How this portfolio looks, moves and behaves, and why. Every value below lives on
 
 ## Direction
 
-An editorial dark page set in a serif. Large light headlines, small mono details, hairlines and plenty of space, under a soft, multi-coloured ambient light that changes from section to section. Bright colour and movement are saved for a few moments:
+An editorial dark page set in a serif. Large light headlines, small mono details, hairlines and plenty of space, in charcoal and one calm teal. Colour and movement are saved for a few moments:
 
 1. **The portrait in an arch:** my photo in an arched frame, multiplied into a soft mint wash, inside three orbits that carry the stack I work in (Java, Spring, SQL, AI), with dots travelling round them. Two glass badges with my best hackathon results float beside it.
 2. **The name,** which rises out of line masks once the page opens.
 3. **The commit log:** a year of my real GitHub contributions as a heatmap.
 4. **The project rows:** a real screenshot in a browser frame, or a small animated drawing of what the project does.
 
+Everything else stays quiet: one teal accent, sentence-case mono labels, solid buttons and hairlines.
+
+**Signature:** a small teal square, the size of one day in the contribution grid, marks what is real and current. It sits before my role in the hero and before "Real data" on the heatmap, and nowhere else.
+
 The layout and the motion were inspired by Sushmita Dasari's portfolio. Its code was only studied, not copied: everything here is written for this site, in its own colours and with its own content.
 
 ## Colour
 
+**Dark Calm Teal:** charcoal and one teal, calm rather than bright. The background is still and dark; teal is kept for what you can act on and a few small highlights.
+
 | Role | Token | Value | Use |
 | --- | --- | --- | --- |
-| Page | `--bg` | `#0B0D12` | the page |
-| Band | `--bg-2` | `#0F131A` | the bottom of cards and panels |
-| Surface | `--surface` | `#131821` | cards, panels, the heatmap |
-| Raised | `--surface-2` | `#1A202B` | browser bars, chat bubbles in drawings |
-| Text | `--text` | `#F2F4F6` | headings and body (17.6 : 1 on the page, 16.1 on a card) |
-| Secondary | `--text-2` | `#A7B0BC` | lead text, descriptions (8.9 : 1, 8.1 on a card) |
-| Muted | `--muted` | `#858E9B` | labels, meta (5.9 : 1, 5.4 on a card) |
-| Accent | `--accent` | `#42E8C5` | what you can act on, or the one figure that matters |
-| Accent light | `--accent-hi` | `#7DF0D7` | hover of the accent, the busiest heatmap days |
+| Page | `--bg` | `#080B10` | the main background |
+| Band | `--bg-2` | `#0D121A` | the secondary background: the lower end of the gentle card gradient (card colour into band) |
+| Surface | `--surface` | `#121923` | cards, panels, the heatmap |
+| Raised | `--surface-2` | `#18212C` | hover surfaces, browser bars, chat bubbles in drawings |
+| Text | `--text` | `#E8EDF2` | headings and body (16.7 : 1 on the page, 15.0 on a card, 13.8 on a hover surface) |
+| Secondary | `--text-2` | `#9AA6B2` | lead text, descriptions (7.9 : 1, 7.1, 6.6) |
+| Muted | `--muted` | `#858F9B` | small labels, dates, captions (6.0 : 1, 5.4, 5.0) |
+| Accent | `--accent` | `#35C9AC` | buttons, links, active states, key figures (9.5 : 1 on the page, 7.8 on a hover surface) |
+| Accent light | `--accent-hi` | `#5ED6BE` | hover of teal buttons, the busiest heatmap days |
+| On accent | `--on-accent` | `#080B10` | text on teal (9.5 : 1; 11.1 on the hover teal) |
+| Borders | `--line-2` | `#26343D` | card and control borders |
+| Dividers | `--line` | `#26343D` at 60% | hairlines between things, a step quieter than borders |
 | Warning | `--warn` | `#F08A7E` | only inside the project drawings (a low trust score, a safety floor) |
-| Lines | `--line`, `--line-2` | text at 8% and 14% | hairlines between and around things |
 
-### Ambient light
-
-Six colours are used only as light, at low opacity, behind the content, like an aurora on a dark sky. They are stored as RGB triplets so they can be used at any opacity (`rgb(var(--c-cyan) / 0.1)`).
-
-| Token | Value | Sections that use it |
-| --- | --- | --- |
-| `--c-cyan` | `#22D3EE` | hero, numbers, activity, skills, experience |
-| `--c-purple` | `#A78BFA` | hero, about, projects, contact |
-| `--c-blue` | `#3B82F6` | hero, about, projects, experience |
-| `--c-pink` | `#F472B6` | hero (a trace), recognition, contact |
-| `--c-emerald` | `#34D399` | activity, skills |
-| `--c-amber` | `#FBBF24` | numbers, recognition |
-
-- Each section has its own pair (`--tint-a`, `--tint-b`): two large radial glows at 5–10% opacity, on alternating sides. They reach 8rem past their section, so neighbours blend.
-- The hero has four still glows (cyan, violet, blue, a trace of pink) and three large orbs that drift over 40–56 seconds. Only their `transform` changes; they pause off screen and stay still with reduced motion.
-- On desktop a soft light follows the mouse, slowly, in the colours of the section in the middle of the screen.
-- **All of it sits under the content.** `main` is isolated, and the light layers have `z-index: -1` inside it, so text and cards are never tinted.
-- **Contrast is measured, not assumed:** with the text hidden, the background under every text run was captured and compared with its colour. Every text run meets AA (lowest 4.95 : 1), including the award text over its outlined numeral, which has a soft halo in the card's colour. The pointer light sits under the cards and cannot reach their text; on the bare page, text still meets AA with the light at full strength. Cyan and emerald are the brightest colours, so Activity and Skills glow a little less.
+The muted tier is not part of the approved eight colours: it is the dimmer grey the page already used for small meta text, tuned to the new ramp so it still meets AA on every background.
 
 Rules:
 
-- **One accent for the interface.** Teal marks the primary actions, the current filter, the current section in the navigation, the italic word in each headline and the key figures. It never fills a large area. The six ambient colours never colour text or controls. They appear only in the light, in the hover glow on project pictures, and as a gradient on primary buttons: teal into cyan, sliding towards violet on hover.
-- **Text on teal is dark** (`--on-accent`), because white on `#42E8C5` fails contrast. Dark text stays above 7 : 1 across the whole button gradient.
-- **Depth comes from surface steps and hairlines,** with soft light behind; no neon, no rainbow gradients.
+- **Teal is used sparingly.** It marks the primary buttons, links, the current filter, the current section in the navigation, the italic phrase in each headline and a few key figures. It never fills a large area, and it never glows.
+- **The background is still.** No coloured gradients behind sections and no light that follows the mouse. The hero keeps its faint grid and one soft teal light behind the portrait (6% opacity). Skill panels and award cards brighten slightly where the pointer is, inside the card only.
+- **Depth comes from surface steps and borders:** page, band, card, hover surface. No neon, no rainbow colours, no coloured shadows.
+- **Text on teal is dark** (`--on-accent`), because white on teal fails contrast.
+- **Contrast is measured, not assumed:** with the text hidden, the background under every text run was captured and compared with its colour, at 1440 and 375. Every run meets AA (lowest 5.0 : 1 on desktop, 4.97 : 1 on a phone). The award text keeps a soft halo in the card's colour, so the outlined numeral never touches the letters.
 
 ## Type
 
 Both families are served from `fonts/` (Latin subset, SIL Open Font License). The styles used on the first screen are preloaded.
 
 - **Inria Serif** for everything people read. Headlines are light (300) with tight tracking; one word in each is italic and teal.
-- **IBM Plex Mono**, small, for anything machine-like: section numbers, labels, technology tags, counts, captions and the ticker.
+- **IBM Plex Mono**, small, for anything machine-like: section numbers, labels, technology tags, counts, captions and the ticker. Labels are in sentence case with slight tracking (0.02em), never in spaced capitals.
+- **No full stops on headlines,** and no italics inside paragraphs: a stressed phrase there is brighter, not slanted. The italic teal phrase belongs to headlines only.
 - Sizes are fluid with `clamp()`, from the 11px mono labels to the hero name (up to 128px).
 - Numbers use `tabular-nums`, so count-ups never change width.
 
@@ -67,6 +61,7 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
 
 - **Content width** 1200px. `--edge` keeps every section, the header and the footer on the same left and right lines.
 - **Sections** breathe with `--section-space`, fluid from 80px to 160px.
+- **Corners by size:** buttons are pills; filters, skill chips and the heatmap range switch use 8–12px; technology tags and timeline chips 6px; cards 14–20px (`--r-md`, `--r-lg`).
 - **Mobile first.** Breakpoints:
 
   | Width | Change |
@@ -79,7 +74,7 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
 ## Components
 
 - **Header:** sticky; transparent over the hero, frosted once you scroll. It slides away while you scroll down and returns when you scroll up, or when it gets keyboard focus. Below 72rem the links sit behind a Menu button and open as a full-screen menu that grows from the button as a circle.
-- **Hero:** a pill with a pulsing dot, a mono eyebrow, the name in two masked lines, a short intro, two buttons (magnetic towards the pointer) and three text links. A ticker of my results runs along the bottom.
+- **Hero:** a quiet mono role line with the signature square, a mono eyebrow, the name in two masked lines, a short intro, two buttons (they lean a few pixels towards the pointer) and three text links. A ticker of my results runs along the bottom.
 - **Portrait:** an arch (`border-radius` as half an ellipse) with a thin ring, the photo multiplied into a mint wash, a sheen and a slight 3D tilt that follow the pointer, a "Fig. 01" caption, two corner marks and two floating badges. The labels sit still on three rings while a dashed ring and two dots travel round; only transforms move, so this runs on the compositor.
 - **Numbers:** six figures that count up once, each on a hairline.
 - **Section heads:** a mono number and name, then a large headline.
@@ -89,12 +84,12 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
 - **Award cards:** a large outlined numeral behind each result.
 - **Timeline and certificates:** experience and education on a line that draws itself, with the certificates in a sticky card beside it.
 - **Contact:** a three-line masked headline, the email as the primary button, a copy button, and three cards.
-- **Project pictures (hover):** a 1px light runs along the border, cyan where the pointer is, fading through violet and a trace of pink. The picture lifts on a soft shadow that shifts with the pointer, and its screenshot zooms to 104%. With a mouse and motion allowed, it also tilts up to 5° towards the pointer and settles back slowly when the pointer leaves. Only the picture tilts; the text beside it stays flat and readable.
-- **Small interactions:** text links draw an underline from the left on hover, technology tags lift 2px with a faint cyan edge, and buttons and filters shrink slightly when pressed. Project buttons, the contact buttons and the hero buttons are magnetic (at most 10px).
-- **Cursor:** with a mouse or trackpad (and motion allowed), a glowing teal dot and a ring that trails it like the orbits. The ring changes with what is under it:
+- **Project pictures (hover):** a 1px teal hairline appears around the picture, which lifts on a soft neutral shadow that leans away from the pointer, and its screenshot zooms to 104%. With a mouse and motion allowed, it also tilts up to 2° towards the pointer and settles back slowly when the pointer leaves. Only the picture tilts; the text beside it stays flat and readable.
+- **Small interactions:** text links draw an underline from the left on hover, technology tags get a teal edge, and buttons and filters shrink slightly when pressed. Project buttons, the contact buttons and the hero buttons lean towards the pointer by at most 4px.
+- **Cursor:** with a mouse or trackpad (and motion allowed), a small teal dot and a ring that trails it like the orbits. The ring changes with what is under it:
   - a teal ring over links
   - a wide, soft disc over buttons
-  - a large violet ring with a cyan glow over project pictures
+  - a large, soft teal ring over project pictures
   - a teal caret over text
 
   A click sends out one faint ripple. None of the cursor takes pointer events, so clicks and text selection reach the page. Touch, keyboard and reduced-motion users keep the system cursor.
@@ -117,8 +112,8 @@ Rules:
 - **Loops rest off screen.** The orbits, badges, ticker and project drawings pause while they are not visible (`.is-offscreen`).
 - **Reduced motion:** with `prefers-reduced-motion: reduce` there is no opening, nothing is hidden for an entrance, numbers do not count, nothing loops and the drawings show their final frame. The ticker becomes a still list.
 - **Never stuck hidden:** waiting elements are hidden only when JavaScript runs (`js` on `<html>`) and motion is allowed. Content reached with Tab before it has been scrolled to appears at once.
-- **Cheap properties:** the endless loops move only `transform` and `opacity` (the code drawing also `clip-path`); nothing that loops changes layout. The ambient orbs are gradients, not `filter: blur()`, so they cost no blur work.
-- **One pointer listener:** the cursor, the pointer light, magnetic buttons, picture and portrait tilt and the panel light all run from one delegated `pointermove` listener on the document, plus one animation-frame loop that stops when nothing is moving. Project cards re-rendered by the filters need no new listeners.
+- **Cheap properties:** the endless loops move only `transform` and `opacity` (the code drawing also `clip-path`); nothing that loops changes layout.
+- **One pointer listener:** the cursor, magnetic buttons, picture and portrait tilt and the panel light all run from one delegated `pointermove` listener on the document, plus one animation-frame loop that stops when nothing is moving. Project cards re-rendered by the filters need no new listeners.
 
 ## Accessibility
 

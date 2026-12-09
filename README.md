@@ -75,16 +75,16 @@ The full design system (colour roles, type, layout, components and motion rules)
 - **Opening, once per visit:** the SB monogram draws itself and lifts away, then my name rises out of line masks and the rest of the hero follows. Later pages of the same visit skip it.
 - **Portrait in an arch:** my photo in an arched frame inside three orbits labelled with my stack, with dots travelling round them, with two floating badges for my best hackathon results. It tilts slightly and catches a sheen under the mouse.
 - **On scroll:** sections rise in, numbers count up once, project screenshots wipe open, the experience line draws itself and the footer signature writes itself. The header hides while you scroll down and returns on the way up.
-- **Ambient light:** a soft, multi-coloured light behind the page, like an aurora: cyan, violet, blue, pink, emerald and amber at low opacity, with each section in its own pair of colours that blend into the next. Three large orbs drift slowly behind the hero, and on desktop a soft light follows the mouse in the colours of the section in view. The light always sits under the text, and text contrast was measured against it.
+- **Dark Calm Teal:** a near-black charcoal page (`#080B10`) with darker cards and quiet borders, and one teal accent (`#35C9AC`) kept for buttons, links, active states and small highlights. The background is still: no coloured glows and no light that follows the mouse. The only soft light is one faint teal glow behind the portrait.
 - **Cursor and hover:**
-  - a glowing teal cursor with a trailing ring, with different states for links, buttons, project pictures and text, and a faint ripple on click
-  - project pictures tilt slightly towards the mouse, with a light along their border
-  - magnetic buttons
+  - a teal cursor with a trailing ring, with different states for links, buttons, project pictures and text, and a faint ripple on click
+  - project pictures tilt very slightly towards the mouse and gain a thin teal outline
+  - buttons lean a few pixels towards the mouse
   - underlines that draw in
   - a light that follows the mouse over skill panels and award cards
 - **Small touches:** a ticker of results, and skills that tell you which project used them.
 - **Commit log:** my real GitHub contributions for the last year as a heatmap ([`heatmap.js`](heatmap.js), data in `data/contributions.json`), with the arrow keys to move between days.
-- **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once. On touch screens and with reduced motion there is no custom cursor, tilt, magnetic pull or pointer light, but the still ambient light remains. Loops pause while off screen. All pointer effects share one listener and one animation loop that stops when nothing moves. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
+- **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once. On touch screens and with reduced motion there is no custom cursor, tilt or magnetic pull. Loops pause while off screen. All pointer effects share one listener and one animation loop that stops when nothing moves. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
 
 ## What it uses
 
