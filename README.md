@@ -15,16 +15,58 @@ Home · Numbers · About · Activity (GitHub heatmap) · Projects · Skills · A
 
 Every link in the navigation jumps to its section, with smooth scrolling. A Download CV button in the hero and in Contact downloads my one-page CV as a PDF. Achievements are split into hackathon rankings, a scholarship and certificates.
 
+**Live site:** https://shubham-bhavar.github.io/skillme-portfolio/
+
 ## Week 2: responsive layout and JavaScript
 
-All the JavaScript is in [`script.js`](script.js), loaded with `defer`.
+Week 2 made the page responsive and moved the project cards out of the HTML into JavaScript data, with category filters. All of it is in [`script.js`](script.js), loaded with `defer`, in plain JavaScript.
 
-- **Hamburger menu:** below 72rem the navigation hides behind a Menu button that only shows on phones and tablets. A click toggles an `open` class on the nav and keeps `aria-expanded` in step for screen readers. The menu closes when a link is chosen, on Escape (focus goes back to the button), on a tap outside the header and when the screen grows to desktop size.
-- **Projects from data:** the project cards are no longer written in HTML. A `projects` array of objects (`title`, `description`, `tags`, `link`, plus optional screenshots and extra links) is turned into cards by `renderProjects()`, which clears the list and builds the cards with template literals. Adding a new object to the array adds a new card.
-- **Filters:** All, HTML/CSS, JavaScript, Java and Python. Each button re-renders only the matching projects with `array.filter()`. The active button is teal and marked with `aria-pressed`, a status line announces how many projects are shown, and an empty state appears if nothing matches.
-- **Safe rendering:** every value from the data is escaped before it goes into the page, and only `https:` links, in-page anchors and local files are allowed.
-- **Mobile first:** project rows stack on phones and sit side by side, alternating, on desktop; the screenshot galleries fold into panels; every link and button is at least 44px tall on phones.
-- **Tested** at 375px, 768px and 1440px, with and without reduced motion: no horizontal scrolling, the menu and every filter work with touch, mouse and keyboard, and the console shows no errors. The measured results and how they were taken, Lighthouse included, are in [`docs/AUDIT.md`](docs/AUDIT.md).
+### Features
+
+- **Hamburger menu** on phones and tablets; the full navigation on desktop.
+- **Project cards built from an array:** no project card is written in the HTML.
+- **Category filters:** All, Java / Spring Boot, JavaScript / Frontend and Python / AI, with the active filter highlighted and a message when nothing matches.
+- **Live demo and GitHub buttons** on each card, shown only where the project really has a public demo or public code.
+- **Mobile first:** cards stack on phones and become a two-column layout on desktop; no horizontal scrolling at 375px; every link and button is at least 44px tall on phones.
+- **Active navigation and smooth scrolling:** the link of the section on screen is marked as current.
+- **Accessible:** keyboard support for the menu and filters, `aria-expanded` and `aria-pressed`, filter results announced to screen readers, visible focus.
+
+### How the projects are rendered
+
+Each project is one object in the `projects` array:
+
+```js
+{
+  title: "GiftGenius",
+  description: "A full-stack gift discovery website…",
+  tags: ["Java", "Spring Boot", "MySQL", "React" /* … */],
+  category: "Java",                                   // "Java", "JavaScript" or "Python"
+  link: "https://giftgenius-sigma.vercel.app/",       // live demo; left out if there is none
+  github: "https://github.com/Shubham-Bhavar/GiftGenius-AI-Powered-Gift-Website-for-All-", // left out if the code is private
+}
+```
+
+`renderProjects(list)` empties `#project-list` and builds one `<article class="project-card">` per object with template literals (`list.map(...).join("")`). Every value is escaped before it goes into the page, and only `https:` links, in-page anchors and local files are allowed, so a mistake in the data can't break the page or inject code. **To add a project, add an object to the array:** a new card appears, and the filter counts update.
+
+### How the mobile menu works
+
+Below 72rem the navigation hides behind a Menu button (`.nav-toggle`), which only shows on phones and tablets. The script finds the button and the nav with `querySelector()` and listens for clicks with `addEventListener()`. A click toggles the `open` class on the nav with `classList.toggle()` and keeps `aria-expanded` in step; the button has a visible "Menu" label and `aria-controls="site-nav"`, and the nav is labelled "Main". The menu closes when a link is chosen, on Escape (focus goes back to the button), on a tap outside the header and when the screen grows to desktop size. If the button or the nav is missing, the script skips the menu instead of failing.
+
+### How the filters work
+
+The filter buttons are built from a `filters` list (label and category). One delegated click listener handles every filter button (and the "Show all projects" button), so re-rendering never adds duplicate listeners. A click calls `projects.filter((project) => project.category === filter.category)` (or keeps every project for All) and passes the result to `renderProjects()`. The chosen button gets the `is-active` class (`classList.add` / `classList.remove`) and `aria-pressed="true"`, and turns teal. A status line reads "Showing 3 of 7 projects: Python / AI". If a category has no projects, the list shows "No projects match this filter yet." with a button to show all projects again.
+
+### JavaScript concepts used
+
+`querySelector`, `querySelectorAll`, `addEventListener`, `classList.toggle`, `classList.add` / `remove`, arrays of objects, `filter`, `map`, `forEach` and template literals.
+
+### Tested
+
+At 375px, 390px, 768px, 1024px and 1440px, with and without reduced motion: no horizontal scrolling, the hamburger shows only below desktop width, the menu opens and closes, every filter shows the right projects, a new object in the array adds a card, and the console shows no errors. The measured results and how they were taken, Lighthouse included, are in [`docs/AUDIT.md`](docs/AUDIT.md).
+
+## Technologies
+
+HTML5, CSS3 (custom properties, Flexbox, Grid, media queries) and plain JavaScript (ES2020). No framework, library or build step. GitHub Pages hosts the site, and a GitHub Actions workflow refreshes the GitHub activity data.
 
 ## Design and motion
 
@@ -33,9 +75,16 @@ The full design system (colour roles, type, layout, components and motion rules)
 - **Opening, once per visit:** the SB monogram draws itself and lifts away, then my name rises out of line masks and the rest of the hero follows. Later pages of the same visit skip it.
 - **Portrait in an arch:** my photo in an arched frame inside three orbits labelled with my stack, with dots travelling round them, with two floating badges for my best hackathon results. It tilts slightly and catches a sheen under the mouse.
 - **On scroll:** sections rise in, numbers count up once, project screenshots wipe open, the experience line draws itself and the footer signature writes itself. The header hides while you scroll down and returns on the way up.
-- **Small touches:** magnetic buttons, a light that follows the mouse over the hero, skill panels and award cards, a ticker of results, and skills that tell you which project used them.
+- **Ambient light:** a soft, multi-coloured light behind the page, like an aurora: cyan, violet, blue, pink, emerald and amber at low opacity, with each section in its own pair of colours that blend into the next. Three large orbs drift slowly behind the hero, and on desktop a soft light follows the mouse in the colours of the section in view. The light always sits under the text, and text contrast was measured against it.
+- **Cursor and hover:**
+  - a glowing teal cursor with a trailing ring, with different states for links, buttons, project pictures and text, and a faint ripple on click
+  - project pictures tilt slightly towards the mouse, with a light along their border
+  - magnetic buttons
+  - underlines that draw in
+  - a light that follows the mouse over skill panels and award cards
+- **Small touches:** a ticker of results, and skills that tell you which project used them.
 - **Commit log:** my real GitHub contributions for the last year as a heatmap ([`heatmap.js`](heatmap.js), data in `data/contributions.json`), with the arrow keys to move between days.
-- **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once. Loops pause while off screen. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
+- **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once. On touch screens and with reduced motion there is no custom cursor, tilt, magnetic pull or pointer light, but the still ambient light remains. Loops pause while off screen. All pointer effects share one listener and one animation loop that stops when nothing moves. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
 
 ## What it uses
 
@@ -93,17 +142,17 @@ skillme-portfolio/
 
 | Projects | Phones |
 | --- | --- |
-| ![The Projects section on desktop with the JavaScript filter active, showing 5 of 7 projects](docs/screenshots/portfolio-projects.webp) | ![Three phone screens: the hero, the open hamburger menu and the projects filtered to Python](docs/screenshots/portfolio-mobile.webp) |
+| ![The Projects section on desktop with the JavaScript / Frontend filter active, showing 2 of 7 projects, with Live demo and GitHub buttons](docs/screenshots/portfolio-projects.webp) | ![Three phone screens: the hero, the open hamburger menu and the projects filtered to Python / AI](docs/screenshots/portfolio-mobile.webp) |
 
 ## Run it
+
+No build step is needed. Open `index.html` in any modern browser, or serve the folder (for example `python -m http.server`), or visit the live site: https://shubham-bhavar.github.io/skillme-portfolio/
 
 ## Profile data
 
 The GitHub figures (the heatmap and its totals) refresh every day: the `Refresh profile data` workflow reads the contribution calendar through GitHub's GraphQL API and commits any change. It can also be run by hand from the Actions tab.
 
 LeetCode and HackerRank have no public profile API, and their terms and robots.txt rule out scraping; LinkedIn's profile API is only for approved partners. So the LeetCode count and the HackerRank medals are checked by hand, and the page shows the date they were checked. To update one, edit the figure and its `checked` date in `data/profile.json`: on GitHub the workflow writes it into the page; locally, run `node tools/sync-profile-data.mjs --no-fetch`. If a hand-checked figure is more than 30 days old, the daily run shows a warning. LinkedIn is linked, with no figures.
-
-No build step is needed. Open `index.html` in any modern browser, or visit the live site: https://shubham-bhavar.github.io/skillme-portfolio/
 
 ## Projects shown
 

@@ -107,6 +107,15 @@
   --on-accent: #0B0D12;
   --warn: #F08A7E;
 
+  /* Ambient light: used only as soft, low-opacity light behind the
+     content, never for text or controls. Each section mixes two. */
+  --c-cyan: 34 211 238;     /* #22D3EE */
+  --c-purple: 167 139 250;  /* #A78BFA */
+  --c-blue: 59 130 246;     /* #3B82F6 */
+  --c-pink: 244 114 182;    /* #F472B6 */
+  --c-emerald: 52 211 153;  /* #34D399 */
+  --c-amber: 251 191 36;    /* #FBBF24 */
+
   /* Lines */
   --line: rgb(242 244 246 / 0.08);
   --line-2: rgb(242 244 246 / 0.14);
@@ -186,6 +195,82 @@ code {
   border-radius: 4px;
 }
 
+/* ---------- Ambient light ----------
+   Soft coloured light behind the content, like an aurora on a dark
+   sky. Every section has its own pair of colours; the glows reach a
+   little past their section, so neighbours blend into each other.
+   All of it sits on layers below the text (main is isolated, so the
+   negative z-index stays inside it). Only the pointer light moves. */
+.site-main {
+  position: relative;
+  isolation: isolate;
+}
+.hero         { --tint-a: var(--c-cyan);    --tint-b: var(--c-purple); }
+.numbers      { --tint-a: var(--c-amber);   --tint-b: var(--c-cyan); }
+.about        { --tint-a: var(--c-purple);  --tint-b: var(--c-blue); }
+.activity     { --tint-a: var(--c-emerald); --tint-b: var(--c-cyan); }
+.projects     { --tint-a: var(--c-blue);    --tint-b: var(--c-purple); }
+.skills       { --tint-a: var(--c-cyan);    --tint-b: var(--c-emerald); }
+.achievements { --tint-a: var(--c-amber);   --tint-b: var(--c-pink); }
+.path         { --tint-a: var(--c-blue);    --tint-b: var(--c-cyan); }
+.contact      { --tint-a: var(--c-pink);    --tint-b: var(--c-purple); }
+
+.section,
+.numbers { position: relative; }
+.section::before,
+.numbers::before {
+  content: "";
+  position: absolute;
+  inset: -8rem 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 34rem at var(--tint-at, 88% 16rem), rgb(var(--tint-a) / var(--tint-a-alpha, 0.1)), transparent 70%),
+    radial-gradient(40rem 30rem at var(--tint-bt, 6% calc(100% - 16rem)), rgb(var(--tint-b) / var(--tint-b-alpha, 0.075)), transparent 70%);
+}
+/* Cyan and emerald are the brightest of the six, so the sections
+   that use them glow a little less and their small grey text stays
+   above 4.5 : 1. */
+.activity,
+.skills { --tint-a-alpha: 0.065; --tint-b-alpha: 0.05; }
+/* Alternate sides, so the light does not line up down the page. */
+.activity,
+.skills,
+.path { --tint-at: 10% 16rem; --tint-bt: 94% calc(100% - 16rem); }
+.numbers { --tint-at: 20% 50%; --tint-bt: 85% 50%; }
+.numbers::before { inset: -4rem 0; }
+/* The last section stops at its own edge, so the page gets no longer. */
+.contact::before { bottom: 0; }
+
+/* A soft light that follows the mouse (desktop, motion allowed),
+   tinted by the section in view. Made by motion.js. */
+@property --light-a {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(34 211 238 / 0.05);
+}
+@property --light-b {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(167 139 250 / 0.03);
+}
+.ambient-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 44rem;
+  height: 44rem;
+  margin: -22rem 0 0 -22rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--light-a), var(--light-b) 50%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  will-change: translate;
+  transition: opacity 0.8s, --light-a 1.6s, --light-b 1.6s;
+}
+.cursor-visible .ambient-light { opacity: 1; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -240,9 +325,11 @@ code {
   font-family: var(--mono);
   font-size: 0.8125rem;
   text-decoration: none;
-  transition: color 0.25s;
+  /* An underline that draws in from the left on hover. */
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat;
+  transition: color 0.25s, background-size 0.4s var(--ease);
 }
-.text-link:hover { color: var(--accent); }
+.text-link:hover { color: var(--accent); background-size: 100% 1px; }
 .text-link .icon { font-size: 1rem; }
 
 .scroll-progress {
@@ -284,17 +371,26 @@ code {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transform: translate(var(--mag-x), var(--mag-y));
-  transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s;
+  /* The magnetic pull (motion.js) uses `translate`, so it adds to any
+     transform; a press shrinks the button a little. */
+  translate: var(--mag-x) var(--mag-y);
+  transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, background-position 0.6s var(--ease), border-color 0.25s, color 0.25s, box-shadow 0.4s;
 }
+.button:active { scale: 0.97; }
 .button .icon { font-size: 1rem; transition: transform 0.3s var(--ease); }
 .button:hover .icon { transform: translateX(3px); }
 
+/* Teal into cyan, with violet waiting at the far end: the hover
+   slides the gradient so a little of it shows. Dark text stays above
+   10 : 1 on teal and cyan, 7 : 1 on violet. */
 .button--primary {
-  background: var(--accent);
+  background: var(--accent) linear-gradient(115deg, var(--accent) 0%, rgb(var(--c-cyan)) 55%, rgb(var(--c-purple)) 110%) 0 0 / 200% 100%;
   color: var(--on-accent);
 }
-.button--primary:hover { background: var(--accent-hi); }
+.button--primary:hover {
+  background-position: 45% 0;
+  box-shadow: 0 10px 30px -12px rgb(var(--c-cyan) / 0.45);
+}
 
 .button--ghost {
   border-color: var(--line-2);
@@ -538,8 +634,6 @@ code {
    07. HERO
    ========================================================= */
 .hero {
-  --mx: 72%;
-  --my: 30%;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -552,17 +646,43 @@ code {
   padding-top: calc(var(--header-h) + clamp(2rem, 6vh, 4rem));
   overflow: clip;
 }
-/* A faint grid and a soft light that follows the pointer. */
+/* A faint grid under balanced, multi-coloured light: teal-cyan
+   behind the portrait, violet below it, blue at the far left and a
+   trace of pink at the foot. The pointer light (see Ambient light)
+   moves over it on desktop. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(42rem 32rem at var(--mx) var(--my), rgb(66 232 197 / 0.09), transparent 70%),
-    radial-gradient(60rem 40rem at 85% 0%, rgb(66 232 197 / 0.05), transparent 70%);
-  transition: background-position 0.3s;
+    radial-gradient(40rem 30rem at 74% 30%, rgb(var(--c-cyan) / 0.09), transparent 70%),
+    radial-gradient(34rem 26rem at 96% 78%, rgb(var(--c-purple) / 0.09), transparent 70%),
+    radial-gradient(38rem 28rem at 4% 8%, rgb(var(--c-blue) / 0.08), transparent 70%),
+    radial-gradient(30rem 18rem at 42% 104%, rgb(var(--c-pink) / 0.05), transparent 70%);
 }
+/* Three large, soft orbs drift very slowly (paused off screen and
+   with reduced motion). Gradients, not filter: blur(), so they cost
+   no blur work, and only their transform changes. */
+.hero__aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__aurora span {
+  position: absolute;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--orb) / 0.12), rgb(var(--orb) / 0.04) 55%, transparent);
+  will-change: transform;
+  animation: drift-a 40s ease-in-out infinite alternate;
+}
+.hero__aurora span:nth-child(1) { --orb: var(--c-cyan); top: -16rem; right: -10rem; }
+.hero__aurora span:nth-child(2) { --orb: var(--c-purple); bottom: -20rem; right: 16%; width: 40rem; height: 40rem; animation-name: drift-b; animation-duration: 48s; }
+.hero__aurora span:nth-child(3) { --orb: var(--c-blue); top: 4%; left: -20rem; width: 42rem; height: 42rem; animation-name: drift-c; animation-duration: 56s; }
 .hero__grid {
   position: absolute;
   inset: 0;
@@ -929,6 +1049,7 @@ code {
 .ticker__item strong { color: var(--text); font-weight: 500; }
 
 /* Endless loops rest while their section is off screen. */
+.hero.is-offscreen .hero__aurora span,
 .hero.is-offscreen .orbit::before,
 .hero.is-offscreen .orbit__dot,
 .hero.is-offscreen .badge,
@@ -1401,9 +1522,11 @@ code {
   font-family: var(--mono);
   font-size: 0.8125rem;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: border-color 0.25s, color 0.25s, scale 0.15s var(--ease);
 }
 .project-filter:hover { border-color: var(--accent-line); color: var(--text); }
+.project-filter:active { scale: 0.96; }
+.project-filter.is-active,
 .project-filter[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
@@ -1488,6 +1611,15 @@ code {
   color: var(--text-2);
   font-family: var(--mono);
   font-size: 0.6875rem;
+  transition: border-color 0.3s, color 0.3s, background-color 0.3s, translate 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .project-card__tech:hover {
+    border-color: rgb(var(--c-cyan) / 0.35);
+    background-color: rgb(var(--c-cyan) / 0.06);
+    color: var(--text);
+    translate: 0 -2px;
+  }
 }
 .project-card__links {
   display: flex;
@@ -1509,8 +1641,10 @@ code {
   font-size: 0.8125rem;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, background-position 0.6s var(--ease), border-color 0.25s, color 0.25s;
 }
+.project-card__link:active { scale: 0.97; }
 .project-card__link::after {
   content: "\2197";
   transition: transform 0.3s var(--ease);
@@ -1520,11 +1654,11 @@ code {
 button.project-card__link::after { content: "\2193"; }
 .project-card__link:hover { border-color: var(--accent-line); color: var(--accent); }
 .project-card__link--live {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: transparent;
+  background: var(--accent) linear-gradient(115deg, var(--accent) 0%, rgb(var(--c-cyan)) 55%, rgb(var(--c-purple)) 110%) 0 0 / 200% 100%;
   color: var(--on-accent);
 }
-.project-card__link--live:hover { background: var(--accent-hi); color: var(--on-accent); }
+.project-card__link--live:hover { background-position: 45% 0; color: var(--on-accent); }
 .project-card__note {
   margin-top: 1.25rem;
   color: var(--muted);
@@ -1559,7 +1693,38 @@ button.project-card__link::after { content: "\2193"; }
   width: 100%;
   transition: transform 1.2s var(--ease);
 }
-.case:hover .project-card__lead-image { transform: scale(1.025); }
+.case:hover .project-card__lead-image { transform: scale(1.04); }
+
+/* Hover: a light runs along the border of the picture, cyan where
+   the pointer is (motion.js moves it), fading through violet and a
+   trace of pink; the picture lifts on a soft shadow. With motion
+   allowed it also tilts towards the pointer (see Reveals). */
+@media (hover: hover) {
+  .case__shot::after,
+  .case__art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(26rem 26rem at var(--gx, 50%) var(--gy, 0%), rgb(var(--c-cyan)), rgb(var(--c-purple) / 0.75) 35%, rgb(var(--c-pink) / 0.3) 62%, rgb(var(--c-blue) / 0.12) 85%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+  .case:hover > .case__shot::after,
+  .case:hover > .case__art::after { opacity: 1; }
+  .case:hover > .case__shot,
+  .case:hover > .case__art {
+    box-shadow:
+      calc(var(--sx, 0) * -18px) calc(40px - var(--sy, 0) * 12px) 80px -40px rgb(0 0 0 / 0.9),
+      0 0 70px -24px rgb(var(--c-blue) / 0.32);
+  }
+}
 .project-card__lead-caption {
   padding: 0.875rem 1rem;
   border-top: 1px solid var(--line);
@@ -2011,6 +2176,13 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   letter-spacing: -0.025em;
 }
 .award__text { max-width: 30rem; color: var(--text-2); font-size: 0.9375rem; }
+/* The outlined numeral runs behind the text. A soft halo in the
+   card's own colour keeps its teal line from touching the letters,
+   so the text keeps AA contrast (also when the numeral brightens
+   on hover); elsewhere the outline shows as before. */
+.award :is(.award__label, .award__title, .award__text, .award__link) {
+  text-shadow: 0 0 1px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface);
+}
 .award__link {
   display: inline-flex;
   align-items: center;
@@ -2336,12 +2508,19 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 
 
 /* Cursor (motion.js adds it for a mouse or trackpad, with motion
-   allowed): a teal dot and a trailing ring, like the orbits. The ring
-   opens over what can be clicked and becomes a caret over text. */
+   allowed): a glowing teal dot and a ring that trails it, like the
+   orbits round the portrait. The ring changes with what is under it:
+   - link: a teal ring, a little larger
+   - button: a wide, soft light disc
+   - project picture: a large violet ring with a cyan glow inside
+   - text: a caret, so selecting text still reads as text
+   A click sends out one faint ripple. None of it takes pointer
+   events, so clicks and selections go straight to the page. */
 .has-cursor,
 .has-cursor * { cursor: none !important; }
 .cursor-dot,
-.cursor-ring {
+.cursor-ring,
+.cursor-pulse {
   position: fixed;
   top: 0;
   left: 0;
@@ -2355,32 +2534,52 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   width: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
-  background: var(--accent);
-  transition: opacity 0.2s;
+  background: var(--accent-hi);
+  box-shadow: 0 0 6px 1px rgb(66 232 197 / 0.8), 0 0 16px 4px rgb(var(--c-cyan) / 0.25);
+  transition: opacity 0.2s, scale 0.2s var(--ease);
 }
 .cursor-ring {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border: 1px solid rgb(66 232 197 / 0.5);
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgb(66 232 197 / 0.45);
   transition:
     opacity 0.3s,
     scale 0.35s var(--ease),
-    width 0.3s var(--ease),
-    height 0.3s var(--ease),
-    margin 0.3s var(--ease),
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    margin 0.35s var(--ease),
     border-radius 0.3s var(--ease),
     border-color 0.3s,
     background-color 0.3s;
 }
+.cursor-pulse {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid var(--accent);
+}
 .cursor-visible .cursor-dot,
 .cursor-visible .cursor-ring { opacity: 1; }
-.cursor-visible[data-cursor="link"] .cursor-dot,
-.cursor-visible[data-cursor="text"] .cursor-dot { opacity: 0; }
+.cursor-visible:is([data-cursor="link"], [data-cursor="button"], [data-cursor="text"]) .cursor-dot { opacity: 0; }
 [data-cursor="link"] .cursor-ring {
   scale: 1.5;
   border-color: var(--accent);
   background-color: rgb(66 232 197 / 0.08);
+}
+[data-cursor="button"] .cursor-ring {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-color: rgb(242 244 246 / 0.4);
+  background-color: rgb(242 244 246 / 0.07);
+}
+[data-cursor="card"] .cursor-ring {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-color: rgb(var(--c-purple) / 0.5);
+  background-color: rgb(var(--c-cyan) / 0.06);
 }
 [data-cursor="text"] .cursor-ring {
   width: 2px;
@@ -2392,9 +2591,13 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 }
 .cursor-down .cursor-ring { scale: 0.8; }
 .cursor-down[data-cursor="link"] .cursor-ring { scale: 1.25; }
+.cursor-down:is([data-cursor="button"], [data-cursor="card"]) .cursor-ring { scale: 0.9; }
+.cursor-down .cursor-dot { scale: 0.6; }
 @media print {
   .cursor-dot,
-  .cursor-ring { display: none; }
+  .cursor-ring,
+  .cursor-pulse,
+  .ambient-light { display: none; }
 }
 
 
@@ -2475,8 +2678,8 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   .js .hero.is-ready .hero__actions { transition-delay: 0.5s; }
   .js .hero.is-ready .hero__links { transition-delay: 0.58s; }
   .js .hero.is-ready .ticker { transition-delay: 0.7s; }
-  /* Buttons keep their own transform for the magnetic pull. */
-  .js .hero__actions .button { transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s; }
+  /* Buttons keep their own transitions for the magnetic pull. */
+  .js .hero__actions .button { transition: translate 0.35s var(--ease), scale 0.15s var(--ease), background-color 0.25s, background-position 0.6s var(--ease), border-color 0.25s, color 0.25s, box-shadow 0.4s; }
 
   /* Elements rise in as they reach the screen. */
   .js [data-reveal],
@@ -2491,16 +2694,25 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   .js [data-reveal].is-in,
   .js .case.is-in { opacity: 1; transform: none; }
 
-  /* Project rows: the picture wipes open, the text follows. */
+  /* Project rows: the picture wipes open, the text follows. Rows that
+     arrive together are staggered (--d, set by motion.js). Once open,
+     the clip reaches past the picture so its hover shadow shows. */
   .js .case > .case__shot,
   .js .case > .case__art {
     clip-path: inset(0 0 100% 0 round var(--r-lg));
-    transition: clip-path 1.2s var(--ease-in-out) 0.1s;
+    transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      clip-path 1.2s var(--ease-in-out) calc(0.1s + var(--d, 0) * 90ms),
+      transform 0.8s var(--ease),
+      box-shadow 0.8s var(--ease);
   }
+  /* While the pointer is over the picture the tilt follows it
+     closely; when it leaves, the picture settles back slowly. */
+  .js .case > .is-tilting { transition-duration: 1.2s, 0.25s, 0.25s; }
   .js .case.is-in > .case__shot,
-  .js .case.is-in > .case__art { clip-path: inset(0 0 0 0 round var(--r-lg)); }
+  .js .case.is-in > .case__art { clip-path: inset(-6rem round var(--r-lg)); }
   .js .case { transform: none; }
-  .js .case > .case__body { transform: translateY(1.75rem); transition: transform 1s var(--ease) 0.2s; }
+  .js .case > .case__body { transform: translateY(1.75rem); transition: transform 1s var(--ease) calc(0.2s + var(--d, 0) * 90ms); }
   .js .case.is-in > .case__body { transform: none; }
 
   /* Contact headline: the same line masks as the hero. */
@@ -2587,6 +2799,9 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
   38%, 100% { opacity: 0; transform: translateY(-30%); }
 }
 @keyframes lift { 50% { transform: translateY(-6px); } }
+@keyframes drift-a { to { transform: translate(-7rem, 5rem) scale(1.1); } }
+@keyframes drift-b { to { transform: translate(6rem, -4rem) scale(0.92); } }
+@keyframes drift-c { to { transform: translate(5rem, 6rem) scale(1.06); } }
 @keyframes type-line {
   0% { clip-path: inset(0 100% 0 0); }
   35%, 90% { clip-path: inset(0 0 0 0); }
@@ -2607,6 +2822,7 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero__aurora span,
   .orbit::before,
   .orbit__dot,
   .badge,

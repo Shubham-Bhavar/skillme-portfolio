@@ -31,6 +31,49 @@ The automated suites ran at 375×812, 768×1024 and 1440×900, each with motion 
 - **Week 2 suite** (31 checks on phone and tablet, 22 on desktop, where the hamburger is hidden): the hamburger opens and closes with `aria-expanded`; the menu closes on a link, on Escape (focus returns to the button), on a tap outside and on a tap on its empty space; each filter shows the right count with `aria-pressed` and a status line; the empty state; escaping of data; no horizontal overflow; every touch target at least 44px; no console errors.
   - The overflow check now ignores decoration that is clipped inside its own box (the orbits, the ticker), because it cannot be seen or scrolled to.
   - This suite found two real defects, both fixed: a tap on a menu link could fall through to the page (Chrome hit-tested the circular clip of the full-screen menu against the header's box; the circle now sits on a layer behind the links), and the heatmap grew by about 150px when its data arrived, pushing the page down after a jump (its height is now held from the start and its totals are written into the HTML).
+- **Week 2 upgrade, 9 December 2026** (category filters, Live demo and GitHub buttons): the suite ran again at 375×812, 390×844, 768×1024, 1024×768 and 1440×900, with motion on and with reduced motion: 10 combinations, 580 checks, none failed. It now also checks:
+  - the four category filters and their counts (All 7, Java / Spring Boot 2, JavaScript / Frontend 2, Python / AI 3), each with exactly one button marked `is-active` and `aria-pressed`
+  - that the HTML holds no project cards
+  - that a category with no projects shows the message
+  - that a new object in the array adds a card that the right filter finds
+  - that GiftGenius shows its Live demo and GitHub buttons
+  - that a hostile `github` value is neutralised
+
+  The keyboard sweep found 63 stops at 375 and 71 at 1440 (one filter button fewer than before), all with no problems, and all 18 images load.
+- **Ambient light, cursor and hover effects, 9 December 2026:**
+  - **Week 2 suite:** ran again at 375×812, 768×1024, 1024×768 and 1440×900, with motion on and off: 456 checks, none failed. That covers overflow, menu, filters, rendering and console.
+  - **Effects suite:** 31 checks, all passed.
+    - *Desktop (19 checks):*
+      - The cursor states for buttons, links, project pictures and text are correct.
+      - Nothing in the cursor or light takes pointer events, so a real mouse click through the cursor still applies a filter.
+      - A click sends one ripple.
+      - Rows revealed together are staggered.
+      - Magnetic pull works on a project button re-rendered by a filter, stays at 10px or less, and returns to rest.
+      - Pictures tilt and the border light turns on; they settle flat when the pointer leaves.
+      - The pointer light takes each section's colours.
+      - One `pointermove` listener on the document, and no per-element pointer listeners.
+      - No console errors.
+    - *Reduced motion (6 checks):* no cursor or pointer light, the orbs are still, the still section light remains, and there is no tilt or magnetic movement.
+    - *Touch phone (6 checks):* no cursor after a tap, the tap applies a filter, no overflow, and no stuck hover lift.
+  - **Text contrast with the light:**
+    - *Method:* all 424 text runs at 1440 were measured against the captured background under them, with the text hidden.
+      - Every gallery is open and every image is loaded.
+      - The award numerals are at their brighter hover outline.
+      - In the hero the worst of six points of the orbs' drift was used.
+    - *Result:* all 424 runs meet AA; the lowest is 4.95 : 1 (muted grey on the heatmap card). Before this change one run failed: the Mahindra award line over its outlined "500", at 2.93 : 1 while the card is hovered. The award text now has a soft halo in the card's colour, which keeps the outline off the letters.
+    - *Corrected:* a first pass flagged seven runs, but six of them were artefacts of the method:
+      - text inside closed galleries kept stale positions;
+      - the SVG signature was compared with its own fill (it is teal on the page, 12.6 : 1).
+    - *Pointer light:* parked at full strength in its brightest colour, it changes 0 pixels under text on cards (it sits under them) and up to 14 levels on the bare page. With that added, every run on the bare page still meets AA.
+  - **Keyboard:** 71 stops at 1440, in the same order as before the change.
+  - **Lighthouse:** three paired runs, alternating before and after, on this noisy machine:
+    - *Mobile:* median 87 after, 73 before (runs 67/96/87 and 73/70/86).
+    - *Desktop:* 95 after, 97 before.
+    - *CLS:* 0.008 and 0.002, both far under 0.1.
+    - *Other scores:* Accessibility, Best Practices and SEO were 100 in every run.
+    - *Scripts:* 3.5 KB larger.
+
+  The differences are within this machine's run-to-run noise.
 - **Keyboard:** Tab through the whole page, with 64 stops at 375 and 768 and 72 at 1440 (with motion, and with reduced motion at 1440). Every stop has a visible focus ring, is not under the sticky header and is fully opaque when focused. The long jump from the hero to the heatmap scrolls smoothly, so the sweep waits 0.9 s per stop.
 - **Fallback:** with `motion.js` blocked, everything that waits for an entrance appears 2.5 seconds after the page has loaded, and scrolling is not locked by the opening sequence.
 - **Opening sequence:** plays once per visit (`sessionStorage`), never with reduced motion; tabbing during it skips straight to the page.

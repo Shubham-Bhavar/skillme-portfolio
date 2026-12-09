@@ -6,12 +6,14 @@
    2. Header: hides while scrolling down, returns on the way up;
       the link of the section on screen is marked
    3. Scroll progress bar (where CSS scroll timelines are missing)
-   4. Reveals: elements rise in as they reach the screen; content
-      reached with Tab shows at once
+   4. Reveals: elements rise in as they reach the screen (project
+      rows that arrive together are staggered); content reached
+      with Tab shows at once
    5. Count-ups for the numbers
    6. Pointer effects (mouse or trackpad only, motion allowed):
-      hero light, magnetic buttons, portrait tilt, panel light,
-      and the cursor
+      the cursor, a light that follows it in the colours of the
+      section in view, magnetic buttons, project picture and
+      portrait tilt, panel light
    7. Skill notes, copy email, ticker
    8. The contribution heatmap, loaded when its section is near
 
@@ -120,8 +122,12 @@ function reveal(element, instant = false) {
 
 const revealer = "IntersectionObserver" in window
   ? new IntersectionObserver((entries) => {
+    // Project rows that arrive together (after a filter, or on a tall
+    // screen) open one after another rather than all at once.
+    let row = 0;
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
+      if (entry.target.matches(".case")) entry.target.style.setProperty("--d", String(row++ * 1.6));
       reveal(entry.target);
       revealer.unobserve(entry.target);
     });
@@ -167,116 +173,195 @@ function countUp(element) {
 }
 
 
-/* ---------- 6. Pointer effects ---------- */
+/* ---------- 6. Pointer: cursor, light, magnetic buttons, tilt ----------
+   Mouse or trackpad only, with motion allowed: touch, keyboard and
+   reduced motion keep the system cursor and a still page. One
+   pointermove listener (delegated, so project cards re-rendered by the
+   filters need nothing new) and one animation-frame loop drive it all;
+   the loop stops as soon as nothing is moving. */
 function pointerEffects() {
   if (!finePointer.matches || reduceMotion.matches) return;
 
-  // The hero's light follows the pointer.
-  if (hero) {
-    let frame = 0;
-    hero.addEventListener("pointermove", (event) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const box = hero.getBoundingClientRect();
-        hero.style.setProperty("--mx", `${((event.clientX - box.left) / box.width) * 100}%`);
-        hero.style.setProperty("--my", `${((event.clientY - box.top) / box.height) * 100}%`);
-      });
-    });
+  // What the cursor turns into, checked in this order.
+  const BUTTON = ".button, button, .project-card__link, .project-filter, summary, [role='button']";
+  const LINK = "a, label, select, .heatmap__day[data-index]";
+  const CARD = ".case__shot, .case__art";
+  const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
+  const MAGNETIC = "[data-magnetic], .project-card__link";
+  const LIT = ".panel, .award";
+
+  let dot = null, ring = null, pulse = null, light = null;
+  let x = 0, y = 0, ringX = 0, ringY = 0, lightX = 0, lightY = 0, frame = 0;
+  let magnet = null, card = null, tilt = null;
+
+  const make = (className, parent) => {
+    const element = document.createElement("div");
+    element.className = className;
+    element.setAttribute("aria-hidden", "true");
+    parent.append(element);
+    return element;
+  };
+  // Made on the first mouse movement, so nothing is added without one.
+  function build() {
+    dot = make("cursor-dot", document.body);
+    ring = make("cursor-ring", document.body);
+    pulse = make("cursor-pulse", document.body);
+    // Inside main, so it sits under the content with the section light.
+    light = make("ambient-light", $("#main-content") || document.body);
+    ringX = lightX = x;
+    ringY = lightY = y;
+    root.classList.add("has-cursor");
+    watchZones();
   }
 
-  // Magnetic buttons lean a little towards the pointer.
-  $$("[data-magnetic]").forEach((button) => {
-    button.addEventListener("pointermove", (event) => {
-      const box = button.getBoundingClientRect();
-      button.style.setProperty("--mag-x", `${(event.clientX - (box.left + box.width / 2)) * 0.2}px`);
-      button.style.setProperty("--mag-y", `${(event.clientY - (box.top + box.height / 2)) * 0.2}px`);
-    });
-    button.addEventListener("pointerleave", () => {
-      button.style.setProperty("--mag-x", "0px");
-      button.style.setProperty("--mag-y", "0px");
-    });
-  });
-
-  // The portrait tilts towards the pointer; a soft sheen follows it.
-  $$("[data-tilt]").forEach((element) => {
-    const frame = $(".portrait__frame", element) || element;
-    element.addEventListener("pointermove", (event) => {
-      const box = element.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width;
-      const y = (event.clientY - box.top) / box.height;
-      frame.style.setProperty("--ry", `${(x - 0.5) * 10}deg`);
-      frame.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
-      frame.style.setProperty("--sx", `${x * 100}%`);
-      frame.style.setProperty("--sy", `${y * 100}%`);
-    });
-    element.addEventListener("pointerleave", () => {
-      frame.style.setProperty("--rx", "0deg");
-      frame.style.setProperty("--ry", "0deg");
-    });
-  });
-
-  // Skill panels and award cards: a light follows the pointer.
-  $$(".panel, .award").forEach((panel) => {
-    panel.addEventListener("pointermove", (event) => {
-      const box = panel.getBoundingClientRect();
-      panel.style.setProperty("--px", `${event.clientX - box.left}px`);
-      panel.style.setProperty("--py", `${event.clientY - box.top}px`);
-    });
-  });
-}
-pointerEffects();
-
-// The cursor: a teal dot, with a ring that trails it like the orbits
-// round the portrait. The ring opens over anything you can click and
-// becomes a caret over text. Mouse or trackpad only, motion allowed;
-// touch, keyboard and reduced motion keep the system cursor.
-function customCursor() {
-  if (!finePointer.matches || reduceMotion.matches) return;
-  let dot = null;
-  let ring = null;
-  const LINK = "a, button, summary, label, select, [role='button'], .heatmap__day[data-index]";
-  const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
+  // The ring trails the dot; the light trails further behind, slowly.
   // Position uses `translate`, which CSS applies after `scale`, so the
   // ring can grow or shrink without moving away from the pointer.
-  let x = 0, y = 0, ringX = 0, ringY = 0, frame = 0;
-
-  const follow = () => {
+  const loop = () => {
     ringX += (x - ringX) * 0.2;
     ringY += (y - ringY) * 0.2;
+    lightX += (x - lightX) * 0.07;
+    lightY += (y - lightY) * 0.07;
     ring.style.translate = `${ringX}px ${ringY}px`;
-    frame = Math.abs(x - ringX) + Math.abs(y - ringY) > 0.1 ? requestAnimationFrame(follow) : 0;
+    light.style.translate = `${lightX}px ${lightY}px`;
+    const left = Math.abs(x - ringX) + Math.abs(y - ringY) + Math.abs(x - lightX) + Math.abs(y - lightY);
+    frame = left > 0.3 ? requestAnimationFrame(loop) : 0;
   };
+
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  const setVars = (element, vars) => {
+    for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, value);
+  };
+
+  // Magnetic buttons lean a little towards the pointer, never far.
+  function pull(element, event) {
+    const box = element.getBoundingClientRect();
+    const limit = Math.min(10, box.height * 0.22);
+    setVars(element, {
+      "--mag-x": `${clamp((event.clientX - (box.left + box.width / 2)) * 0.22, limit)}px`,
+      "--mag-y": `${clamp((event.clientY - (box.top + box.height / 2)) * 0.3, limit)}px`,
+    });
+  }
+  const release = (element) => setVars(element, { "--mag-x": "0px", "--mag-y": "0px" });
+
+  // Where the pointer is over an element, from 0 to 1 each way.
+  function spot(element, event) {
+    const box = element.getBoundingClientRect();
+    return {
+      px: Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)),
+      py: Math.min(1, Math.max(0, (event.clientY - box.top) / box.height)),
+    };
+  }
+  const angles = ({ px, py }, degrees) => ({
+    "--ry": `${((px - 0.5) * degrees).toFixed(2)}deg`,
+    "--rx": `${((0.5 - py) * degrees).toFixed(2)}deg`,
+  });
+  // Project pictures tilt up to 5 degrees; the border light and the
+  // shadow follow the pointer. They settle back slowly when it leaves.
+  const settle = (element) => {
+    element.classList.remove("is-tilting");
+    setVars(element, { "--rx": "0deg", "--ry": "0deg", "--sx": "0", "--sy": "0" });
+  };
+  // The portrait keeps its own 10 degrees and a sheen that follows.
+  const portraitOf = (element) => $(".portrait__frame", element) || element;
+
   document.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     x = event.clientX;
     y = event.clientY;
-    // Made on the first movement, so nothing is added without a mouse.
-    if (!dot) {
-      dot = document.createElement("div");
-      ring = document.createElement("div");
-      dot.className = "cursor-dot";
-      ring.className = "cursor-ring";
-      for (const element of [dot, ring]) {
-        element.setAttribute("aria-hidden", "true");
-        document.body.append(element);
-      }
-      ringX = x;
-      ringY = y;
-      root.classList.add("has-cursor");
-    }
+    if (!dot) build();
     dot.style.translate = `${x}px ${y}px`;
     root.classList.add("cursor-visible");
-    if (!frame) frame = requestAnimationFrame(follow);
+    if (!frame) frame = requestAnimationFrame(loop);
+
+    const target = event.target instanceof Element ? event.target : null;
+
+    const nextMagnet = target?.closest(MAGNETIC) || null;
+    if (magnet && magnet !== nextMagnet) release(magnet);
+    magnet = nextMagnet;
+    if (magnet) pull(magnet, event);
+
+    const nextCard = target?.closest(CARD) || null;
+    if (card && card !== nextCard) settle(card);
+    card = nextCard;
+    if (card) {
+      card.classList.add("is-tilting");
+      const at = spot(card, event);
+      setVars(card, {
+        ...angles(at, 5),
+        "--gx": `${(at.px * 100).toFixed(1)}%`,
+        "--gy": `${(at.py * 100).toFixed(1)}%`,
+        "--sx": ((at.px - 0.5) * 2).toFixed(3),
+        "--sy": ((at.py - 0.5) * 2).toFixed(3),
+      });
+    }
+
+    const nextTilt = target?.closest("[data-tilt]") || null;
+    if (tilt && tilt !== nextTilt) setVars(portraitOf(tilt), { "--rx": "0deg", "--ry": "0deg" });
+    tilt = nextTilt;
+    if (tilt) {
+      const at = spot(tilt, event);
+      setVars(portraitOf(tilt), {
+        ...angles(at, 10),
+        "--sx": `${(at.px * 100).toFixed(1)}%`,
+        "--sy": `${(at.py * 100).toFixed(1)}%`,
+      });
+    }
+
+    // Skill panels and award cards: a light follows the pointer.
+    const lit = target?.closest(LIT);
+    if (lit) {
+      const box = lit.getBoundingClientRect();
+      setVars(lit, { "--px": `${event.clientX - box.left}px`, "--py": `${event.clientY - box.top}px` });
+    }
   }, { passive: true });
+
   document.addEventListener("pointerover", (event) => {
     const target = event.target instanceof Element ? event.target : null;
-    root.dataset.cursor = target?.closest(LINK) ? "link" : target?.closest(TEXT) ? "text" : "";
+    root.dataset.cursor = !target ? ""
+      : target.closest(BUTTON) ? "button"
+      : target.closest(LINK) ? "link"
+      : target.closest(CARD) ? "card"
+      : target.closest(TEXT) ? "text"
+      : "";
   });
-  root.addEventListener("mouseleave", () => root.classList.remove("cursor-visible"));
-  document.addEventListener("pointerdown", () => root.classList.add("cursor-down"));
+  root.addEventListener("mouseleave", () => {
+    root.classList.remove("cursor-visible");
+    if (magnet) release(magnet);
+    if (card) settle(card);
+    if (tilt) setVars(portraitOf(tilt), { "--rx": "0deg", "--ry": "0deg" });
+    magnet = card = tilt = null;
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || !pulse) return;
+    root.classList.add("cursor-down");
+    // One faint ripple from the click point.
+    pulse.style.translate = `${event.clientX}px ${event.clientY}px`;
+    pulse.animate(
+      [{ opacity: 0.55, scale: 0.4 }, { opacity: 0, scale: 2.2 }],
+      { duration: 520, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    );
+  });
   document.addEventListener("pointerup", () => root.classList.remove("cursor-down"));
+
+  // The pointer light takes the colours of the section in the middle
+  // of the screen; CSS fades between them.
+  function watchZones() {
+    if (!("IntersectionObserver" in window)) return;
+    const zones = new IntersectionObserver((entries) => {
+      const current = entries.find((entry) => entry.isIntersecting);
+      if (!current) return;
+      const style = getComputedStyle(current.target);
+      const a = style.getPropertyValue("--tint-a").trim();
+      const b = style.getPropertyValue("--tint-b").trim();
+      if (!a || !b) return;
+      light.style.setProperty("--light-a", `rgb(${a} / 0.06)`);
+      light.style.setProperty("--light-b", `rgb(${b} / 0.035)`);
+    }, { rootMargin: "-50% 0px -50% 0px" });
+    $$("[data-hero], .numbers, .section").forEach((zone) => zones.observe(zone));
+  }
 }
-customCursor();
+pointerEffects();
 
 
 /* ---------- 7. Skill notes, copy email, ticker ---------- */

@@ -4,7 +4,7 @@ How this portfolio looks, moves and behaves, and why. Every value below lives on
 
 ## Direction
 
-An editorial dark page set in a serif. Large light headlines, small mono details, hairlines and plenty of space. Colour and movement are saved for a few moments:
+An editorial dark page set in a serif. Large light headlines, small mono details, hairlines and plenty of space, under a soft, multi-coloured ambient light that changes from section to section. Bright colour and movement are saved for a few moments:
 
 1. **The portrait in an arch:** my photo in an arched frame, multiplied into a soft mint wash, inside three orbits that carry the stack I work in (Java, Spring, SQL, AI), with dots travelling round them. Two glass badges with my best hackathon results float beside it.
 2. **The name,** which rises out of line masks once the page opens.
@@ -29,11 +29,30 @@ The layout and the motion were inspired by Sushmita Dasari's portfolio. Its code
 | Warning | `--warn` | `#F08A7E` | only inside the project drawings (a low trust score, a safety floor) |
 | Lines | `--line`, `--line-2` | text at 8% and 14% | hairlines between and around things |
 
+### Ambient light
+
+Six colours are used only as light, at low opacity, behind the content, like an aurora on a dark sky. They are stored as RGB triplets so they can be used at any opacity (`rgb(var(--c-cyan) / 0.1)`).
+
+| Token | Value | Sections that use it |
+| --- | --- | --- |
+| `--c-cyan` | `#22D3EE` | hero, numbers, activity, skills, experience |
+| `--c-purple` | `#A78BFA` | hero, about, projects, contact |
+| `--c-blue` | `#3B82F6` | hero, about, projects, experience |
+| `--c-pink` | `#F472B6` | hero (a trace), recognition, contact |
+| `--c-emerald` | `#34D399` | activity, skills |
+| `--c-amber` | `#FBBF24` | numbers, recognition |
+
+- Each section has its own pair (`--tint-a`, `--tint-b`): two large radial glows at 5–10% opacity, on alternating sides. They reach 8rem past their section, so neighbours blend.
+- The hero has four still glows (cyan, violet, blue, a trace of pink) and three large orbs that drift over 40–56 seconds. Only their `transform` changes; they pause off screen and stay still with reduced motion.
+- On desktop a soft light follows the mouse, slowly, in the colours of the section in the middle of the screen.
+- **All of it sits under the content.** `main` is isolated, and the light layers have `z-index: -1` inside it, so text and cards are never tinted.
+- **Contrast is measured, not assumed:** with the text hidden, the background under every text run was captured and compared with its colour. Every text run meets AA (lowest 4.95 : 1), including the award text over its outlined numeral, which has a soft halo in the card's colour. The pointer light sits under the cards and cannot reach their text; on the bare page, text still meets AA with the light at full strength. Cyan and emerald are the brightest colours, so Activity and Skills glow a little less.
+
 Rules:
 
-- **One accent.** Teal marks the primary actions, the current filter, the current section in the navigation, the italic word in each headline and the key figures. It never fills a large area.
-- **Text on teal is dark** (`--on-accent`), because white on `#42E8C5` fails contrast.
-- **Depth comes from surface steps and hairlines.** The only glows are a faint teal light behind the hero, which follows the pointer, and the light that follows the pointer over skill panels and award cards.
+- **One accent for the interface.** Teal marks the primary actions, the current filter, the current section in the navigation, the italic word in each headline and the key figures. It never fills a large area. The six ambient colours never colour text or controls. They appear only in the light, in the hover glow on project pictures, and as a gradient on primary buttons: teal into cyan, sliding towards violet on hover.
+- **Text on teal is dark** (`--on-accent`), because white on `#42E8C5` fails contrast. Dark text stays above 7 : 1 across the whole button gradient.
+- **Depth comes from surface steps and hairlines,** with soft light behind; no neon, no rainbow gradients.
 
 ## Type
 
@@ -70,7 +89,15 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
 - **Award cards:** a large outlined numeral behind each result.
 - **Timeline and certificates:** experience and education on a line that draws itself, with the certificates in a sticky card beside it.
 - **Contact:** a three-line masked headline, the email as the primary button, a copy button, and three cards.
-- **Cursor:** with a mouse or trackpad (and motion allowed), a teal dot and a ring that trails it like the orbits. The ring opens over anything you can click and becomes a teal caret over text. Touch, keyboard and reduced-motion users keep the system cursor.
+- **Project pictures (hover):** a 1px light runs along the border, cyan where the pointer is, fading through violet and a trace of pink. The picture lifts on a soft shadow that shifts with the pointer, and its screenshot zooms to 104%. With a mouse and motion allowed, it also tilts up to 5° towards the pointer and settles back slowly when the pointer leaves. Only the picture tilts; the text beside it stays flat and readable.
+- **Small interactions:** text links draw an underline from the left on hover, technology tags lift 2px with a faint cyan edge, and buttons and filters shrink slightly when pressed. Project buttons, the contact buttons and the hero buttons are magnetic (at most 10px).
+- **Cursor:** with a mouse or trackpad (and motion allowed), a glowing teal dot and a ring that trails it like the orbits. The ring changes with what is under it:
+  - a teal ring over links
+  - a wide, soft disc over buttons
+  - a large violet ring with a cyan glow over project pictures
+  - a teal caret over text
+
+  A click sends out one faint ripple. None of the cursor takes pointer events, so clicks and text selection reach the page. Touch, keyboard and reduced-motion users keep the system cursor.
 
 ## Motion
 
@@ -79,7 +106,7 @@ One curve (`--ease`) and one owner for each movement:
 | Who | What |
 | --- | --- |
 | **CSS** (`style.css`) | every animation: the opening sequence, line masks, rises, wipes, orbits, ticker, badges, the drawings, hover and focus states |
-| **`motion.js`** | when things start: the once-per-visit opening, reveals (an IntersectionObserver), count-ups, the header, pointer effects, skill notes, the copy button, and loading the heatmap when its section comes near |
+| **`motion.js`** | when things start: the once-per-visit opening, reveals (an IntersectionObserver; project rows that arrive together are staggered), count-ups, the header, pointer effects, skill notes, the copy button, and loading the heatmap when its section comes near |
 | **`heatmap.js`** | drawing the heatmap; loaded only when its section is within 600px |
 
 No animation library is used.
@@ -90,7 +117,8 @@ Rules:
 - **Loops rest off screen.** The orbits, badges, ticker and project drawings pause while they are not visible (`.is-offscreen`).
 - **Reduced motion:** with `prefers-reduced-motion: reduce` there is no opening, nothing is hidden for an entrance, numbers do not count, nothing loops and the drawings show their final frame. The ticker becomes a still list.
 - **Never stuck hidden:** waiting elements are hidden only when JavaScript runs (`js` on `<html>`) and motion is allowed. Content reached with Tab before it has been scrolled to appears at once.
-- **Cheap properties:** the endless loops move only `transform` and `opacity` (the code drawing also `clip-path`); nothing that loops changes layout.
+- **Cheap properties:** the endless loops move only `transform` and `opacity` (the code drawing also `clip-path`); nothing that loops changes layout. The ambient orbs are gradients, not `filter: blur()`, so they cost no blur work.
+- **One pointer listener:** the cursor, the pointer light, magnetic buttons, picture and portrait tilt and the panel light all run from one delegated `pointermove` listener on the document, plus one animation-frame loop that stops when nothing is moving. Project cards re-rendered by the filters need no new listeners.
 
 ## Accessibility
 

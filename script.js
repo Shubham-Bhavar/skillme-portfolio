@@ -100,20 +100,22 @@ if (header && navToggle && nav) {
 
 /* =========================================================
    2. PROJECT DATA
-   Each project has the four fields the cards need:
+   Each project is one object with these fields:
      title        the project name
      description  one or two plain sentences
-     tags         technologies, shown on the card and used by
-                  the filters
-     link         the main link (live site, source code or an
-                  in-page anchor)
+     tags         technologies, shown on the card
+     category     "Java", "JavaScript" or "Python": the filter
+                  the project belongs to
+     link         the live demo (left out when there is none)
+     github       the source code on GitHub (left out when the
+                  code is private)
    Optional fields add more to a card:
-     id, linkText, live (true when `link` is a live website),
-     source (repository), moreLinks, note, stat,
-     lead (one large screenshot) and gallery (more screenshots),
-     kind (a short label above the title), stats (up to two
-     figures) and visual (a small animated drawing for projects
-     without a screenshot: trust, forecast, pricing, code, grid).
+     id (used for the card's anchor), githubText, moreLinks,
+     note, stat, lead (one large screenshot) and gallery (more
+     screenshots), kind (a short label above the title), stats
+     (up to two figures) and visual (a small animated drawing for
+     projects without a screenshot: trust, forecast, pricing,
+     code, grid).
 
    To add a project, add one more object to this array: a new
    card appears, and the filter counts update, with no HTML
@@ -136,10 +138,9 @@ const projects = [
     description:
       "A full-stack gift discovery website that helps users find suitable gifts based on occasions, recipients, budgets and categories.",
     tags: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "MySQL", "React", "Vite", "JavaScript"],
+    category: "Java",
     link: "https://giftgenius-sigma.vercel.app/",
-    linkText: "Visit the live website",
-    live: true,
-    source: `${GITHUB}/GiftGenius-AI-Powered-Gift-Website-for-All-`,
+    github: `${GITHUB}/GiftGenius-AI-Powered-Gift-Website-for-All-`,
     lead: {
       src: "images/projects/giftgenius/giftgenius-home-light.webp",
       small: "images/projects/giftgenius/giftgenius-home-light-720.webp",
@@ -218,8 +219,8 @@ const projects = [
     description:
       "A private, local-first AI study assistant for Windows that runs on my own laptop. Its browser dashboard has chat and study modes, a task and reminder tracker, approved apps and websites that open in one click, and a system health panel. It can run a small language model locally through Ollama. Actions that modify files or repositories need my approval, and conversations and notes are stored locally in SQLite.",
     tags: ["Python", "Flask", "SQLite", "Ollama", "HTML", "CSS", "JavaScript"],
-    link: "#geni-ai-screenshots",
-    linkText: "See the screenshots",
+    category: "Python",
+    moreLinks: [{ href: "#geni-ai-screenshots", text: "See the screenshots" }],
     note: "Personal project · Source code is currently private",
     lead: {
       src: "images/projects/geni-ai/geni-ai-dashboard.webp",
@@ -268,9 +269,9 @@ const projects = [
     description:
       "A real-time checker for ad links, ad text and SMS messages. It looks for phishing, brand impersonation and fake urgency, gives a trust score from 0 to 100 and drafts a cyber cell complaint.",
     tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "Anakin Wire & Search API"],
-    // The Railway demo was offline on 4 Dec 2026, so the card links to the code.
-    link: `${GITHUB}/Scamshield_AI`,
-    linkText: "View the source code",
+    category: "Python",
+    // The Railway demo was offline on 4 Dec 2026, so there is no live link.
+    github: `${GITHUB}/Scamshield_AI`,
   },
   {
     id: "buy-or-wait",
@@ -284,8 +285,8 @@ const projects = [
     description:
       "An AI financial decision agent built for HackerRank Orchestrate, September 2026. It decides whether a user can afford a purchase and how to pay: the language model only classifies messages and images, and plain Python rebuilds the balances and forecasts the next 90 days.",
     tags: ["Python", "Language model API"],
-    link: `${GITHUB}/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-`,
-    linkText: "View the source code",
+    category: "Python",
+    github: `${GITHUB}/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-`,
   },
   {
     id: "axon-ai",
@@ -295,10 +296,9 @@ const projects = [
     description:
       "A responsive landing page for an AI automation platform, built for Frontend Battle 2026 with reusable React components and multi-currency pricing.",
     tags: ["React", "Vite", "JavaScript", "HTML", "CSS"],
+    category: "JavaScript",
     link: "https://frontend-battle-2026-axon-ai.vercel.app",
-    linkText: "Visit the live website",
-    live: true,
-    source: `${GITHUB}/frontend-battle-2026-axon-ai`,
+    github: `${GITHUB}/frontend-battle-2026-axon-ai`,
   },
   {
     id: "portfolio",
@@ -308,8 +308,8 @@ const projects = [
     description:
       "My SkillMe internship portfolio. Week 1 built the page in semantic HTML and CSS; Week 2 added the phone menu and these project rows, rendered from a JavaScript array with filters. No frameworks: the animations are CSS and a little JavaScript.",
     tags: ["HTML", "CSS", "JavaScript"],
-    link: `${GITHUB}/skillme-portfolio`,
-    linkText: "View the source code",
+    category: "JavaScript",
+    github: `${GITHUB}/skillme-portfolio`,
   },
   {
     id: "dsa",
@@ -320,8 +320,9 @@ const projects = [
       "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
     tags: ["Java", "C++"],
     stat: { value: LEETCODE_SOLVED, label: "problems solved on LeetCode" },
-    link: `${GITHUB}/LeetCodeProblems-Java`,
-    linkText: "LeetCode solutions in Java",
+    category: "Java",
+    github: `${GITHUB}/LeetCodeProblems-Java`,
+    githubText: "LeetCode solutions in Java",
     moreLinks: [
       { href: `${GITHUB}/HackerRank_Java_Problems`, text: "HackerRank solutions in Java" },
       { href: `${GITHUB}/CPP-Practice-Program`, text: "C++ practice programs" },
@@ -364,10 +365,11 @@ function isExternal(url) {
 }
 
 // One link. External links open in a new tab and say so to
-// screen readers; `context` names the project in that hidden text.
-function linkHTML({ href, text, className, context }) {
+// screen readers; `context` (or `hidden`) names the project in
+// that hidden text, so "GitHub" alone still says whose code it is.
+function linkHTML({ href, text, className, context, hidden: label = ` of ${context}` }) {
   const external = isExternal(href);
-  const hidden = external ? ` of ${context} (opens in a new tab)` : ` of ${context}`;
+  const hidden = external ? `${label} (opens in a new tab)` : label;
   const target = external ? ' target="_blank" rel="noopener noreferrer"' : "";
   return `<a class="${className}" href="${safeUrl(href)}"${target}>${escapeHTML(text)}<span class="visually-hidden">${escapeHTML(hidden)}</span></a>`;
 }
@@ -375,21 +377,23 @@ function linkHTML({ href, text, className, context }) {
 function linksHTML(project) {
   const links = [];
 
+  // The live demo, when there is one: the filled button.
   if (project.link) {
     links.push(linkHTML({
       href: project.link,
-      text: project.linkText || "View the project",
-      className: `project-card__link ${project.live ? "project-card__link--live" : "project-card__link--code"}`,
+      text: "Live demo",
+      className: "project-card__link project-card__link--live",
       context: project.title,
     }));
   }
 
-  if (project.source) {
+  // The source code on GitHub: the outlined button.
+  if (project.github) {
     links.push(linkHTML({
-      href: project.source,
-      text: "View the source code",
+      href: project.github,
+      text: project.githubText || "GitHub",
       className: "project-card__link project-card__link--code",
-      context: project.title,
+      hidden: project.githubText ? ` of ${project.title}` : `: ${project.title} source code`,
     }));
   }
 
@@ -564,18 +568,18 @@ projectList?.addEventListener("click", (event) => {
 
 /* =========================================================
    4. FILTERS
-   Each filter lists the tags it matches. A project shows when
-   any of its tags is in that list; "All" shows every project.
-   All, HTML/CSS and JavaScript are always shown; any other
-   filter is only offered when at least one project matches it.
+   Each filter names one category; a project shows when its
+   `category` matches, and "All" shows every project. Clicking
+   a filter keeps only the matching projects with filter() and
+   draws them again with renderProjects(). A filter with no
+   projects shows a message instead of an empty space.
    ========================================================= */
 
 const filters = [
-  { label: "All", matches: null, always: true },
-  { label: "HTML/CSS", matches: ["HTML", "CSS"], always: true },
-  { label: "JavaScript", matches: ["JavaScript"], always: true },
-  { label: "Java", matches: ["Java"] },
-  { label: "Python", matches: ["Python"] },
+  { label: "All", category: null },
+  { label: "Java / Spring Boot", category: "Java" },
+  { label: "JavaScript / Frontend", category: "JavaScript" },
+  { label: "Python / AI", category: "Python" },
 ];
 
 const filterBar = document.querySelector(".project-filters");
@@ -585,15 +589,14 @@ const filterStatus = document.querySelector("#project-status");
 let activeFilter = "All";
 
 function projectsFor(filter) {
-  if (!filter || !filter.matches) return projects;
-  return projects.filter((project) => (project.tags ?? []).some((tag) => filter.matches.includes(tag)));
+  if (!filter || !filter.category) return projects;
+  return projects.filter((project) => project.category === filter.category);
 }
 
 function renderFilters() {
   if (!filterList) return;
 
   filterList.innerHTML = filters
-    .filter((filter) => filter.always || projectsFor(filter).length > 0)
     .map((filter) => `
       <li>
         <button class="project-filter" type="button" data-filter="${escapeHTML(filter.label)}" aria-pressed="${filter.label === activeFilter}">
@@ -611,13 +614,21 @@ function applyFilter(label) {
   const matching = projectsFor(filter);
   renderProjects(matching);
 
+  // The active filter is highlighted (class) and announced as
+  // pressed (aria-pressed); every other filter loses both.
   filterList?.querySelectorAll(".project-filter").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.filter === activeFilter));
+    const isActive = button.dataset.filter === activeFilter;
+    button.setAttribute("aria-pressed", String(isActive));
+    if (isActive) {
+      button.classList.add("is-active");
+    } else {
+      button.classList.remove("is-active");
+    }
   });
 
   if (filterStatus) {
     const noun = matching.length === 1 ? "project" : "projects";
-    filterStatus.textContent = filter.matches
+    filterStatus.textContent = filter.category
       ? `Showing ${matching.length} of ${projects.length} projects: ${filter.label}`
       : `Showing all ${projects.length} ${noun}`;
   }
