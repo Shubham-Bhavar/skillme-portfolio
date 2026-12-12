@@ -5,6 +5,8 @@
    2. Project data: the `projects` array
    3. Rendering: renderProjects() builds one case row per project
    4. Filters: re-render only the matching projects
+   5. Theme: Dark Calm Teal (default) or Light, saved in localStorage
+   6. GitHub repos: loaded live from the GitHub REST API
 
    The animations (opening sequence, reveals, pointer effects,
    the contribution heatmap) live in motion.js.
@@ -124,7 +126,7 @@ if (header && navToggle && nav) {
 
 const GITHUB = "https://github.com/Shubham-Bhavar";
 // The LeetCode count is written once, into index.html, by tools/sync-profile-data.mjs.
-const LEETCODE_SOLVED = document.querySelector('[data-sync="leetcode-solved"]')?.textContent.trim() ?? "";
+const LEETCODE_SOLVED = `${document.querySelector('[data-sync="leetcode-solved"]')?.textContent.trim() ?? ""}+`;
 
 const projects = [
   {
@@ -421,28 +423,40 @@ function imageHTML(image, className, sizes) {
   return `<img class="${className}" src="${safeUrl(image.src)}"${srcset} width="${width}" height="${Number(image.height) || ""}" loading="lazy" decoding="async" alt="${escapeHTML(image.alt)}">`;
 }
 
-// The gallery folds into a <details> panel, so phones are not
-// handed a long column of screenshots unless they ask for it.
-function galleryHTML(project) {
-  const images = project.gallery ?? [];
-  if (!images.length) return "";
+// Every screenshot of a project in one viewer: the large picture,
+// then a row of thumbnails. A thumbnail puts its screenshot on the
+// stage; the stage opens it full size. Only the chosen thumbnail is a
+// Tab stop; the arrow keys move between them.
+function shotsOf(project) {
+  return [project.lead, ...(project.gallery ?? [])].filter(Boolean);
+}
 
-  const items = images.map((image) => `
-    <li class="project-gallery__item${image.phone ? " project-gallery__item--phone" : ""}">
-      <figure class="project-gallery__figure">
-        ${imageHTML(image, "project-gallery__image", "(min-width: 64rem) 260px, (min-width: 40rem) 45vw, 90vw")}
-        <figcaption class="project-gallery__caption">${escapeHTML(image.caption)}</figcaption>
-      </figure>
-    </li>`).join("");
+function viewerHTML(project) {
+  const shots = shotsOf(project);
+  const first = shots[0];
+  const id = escapeHTML(project.id);
+  const title = escapeHTML(project.title);
+  const many = shots.length > 1;
+  const thumbs = shots.map((shot, index) => `
+      <li><button class="viewer__thumb" type="button" data-viewer-index="${index}" aria-pressed="${index === 0}" tabindex="${index === 0 ? 0 : -1}" aria-label="Screenshot ${index + 1} of ${shots.length}: ${escapeHTML(shot.caption)}">
+        <img src="${safeUrl(shot.small || shot.src)}" width="${Number(shot.width) || ""}" height="${Number(shot.height) || ""}" alt="" loading="lazy" decoding="async">
+      </button></li>`).join("");
 
   return `
-    <details class="project-gallery project-gallery--${escapeHTML(project.id)}" id="${escapeHTML(project.id)}-screenshots">
-      <summary class="project-gallery__toggle">
-        <span class="project-gallery__title">${escapeHTML(project.title)} screenshots</span>
-        <span class="project-gallery__count">${images.length} more</span>
-      </summary>
-      <ul class="project-gallery__grid">${items}</ul>
-    </details>`;
+    <figure class="case__shot viewer" id="${id}-screenshots" data-viewer="${id}">
+      <div class="case__browser"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>${many ? `<span class="viewer__count" aria-hidden="true">1 / ${shots.length}</span>` : ""}</div>
+      <button class="viewer__stage" type="button" data-viewer-open aria-label="Open ${title} screenshot full size">
+        ${imageHTML(first, "project-card__lead-image viewer__image", "(min-width: 64rem) 560px, 92vw")}
+        <span class="viewer__zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </button>
+      <figcaption class="project-card__lead-caption viewer__caption" aria-live="polite">${escapeHTML(first.caption)}</figcaption>
+      ${many ? `
+      <div class="viewer__rail">
+        <button class="viewer__nav viewer__nav--prev" type="button" data-viewer-step="-1" aria-label="Previous ${title} screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <ul class="viewer__thumbs" aria-label="${title} screenshots">${thumbs}</ul>
+        <button class="viewer__nav" type="button" data-viewer-step="1" aria-label="Next ${title} screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>` : ""}
+    </figure>`;
 }
 
 // Small animated drawings for projects without a screenshot.
@@ -485,14 +499,7 @@ const VISUALS = {
 };
 
 function visualHTML(project) {
-  if (project.lead) {
-    return `
-      <figure class="case__shot">
-        <div class="case__browser" aria-hidden="true"><i></i><i></i><i></i></div>
-        ${imageHTML(project.lead, "project-card__lead-image", "(min-width: 64rem) 560px, 92vw")}
-        <figcaption class="project-card__lead-caption">${escapeHTML(project.lead.caption)}</figcaption>
-      </figure>`;
-  }
+  if (project.lead) return viewerHTML(project);
   const draw = VISUALS[project.visual];
   return draw ? `<div class="case__art" aria-hidden="true">${draw()}</div>` : "";
 }
@@ -524,7 +531,6 @@ function projectCardHTML(project, index) {
           <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
         ${linksHTML(project)}
         ${project.note ? `<p class="project-card__note">${escapeHTML(project.note)}</p>` : ""}
-        ${galleryHTML(project)}
       </div>
     </article>`;
 }
@@ -553,16 +559,128 @@ function renderProjects(list) {
   document.dispatchEvent(new CustomEvent("projects:rendered"));
 }
 
-// In-page links to a gallery (GENI AI's "See the screenshots")
-// open the folded panel they point at.
-projectList?.addEventListener("click", (event) => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
+// The viewer: choosing a screenshot, stepping through them, and the
+// full-size view (one <dialog>, shared by every project).
+const projectById = (id) => projects.find((project) => project.id === id);
+let lightbox = null;
+let lightboxAt = { id: "", index: 0 };
 
-  const target = document.getElementById(link.getAttribute("href").slice(1));
-  if (target instanceof HTMLDetailsElement) {
-    target.open = true;
+function viewerIndex(viewer) {
+  return Number(viewer.querySelector('.viewer__thumb[aria-pressed="true"]')?.dataset.viewerIndex || 0);
+}
+
+function showShot(viewer, index, { focus = false } = {}) {
+  const shots = shotsOf(projectById(viewer.dataset.viewer) ?? {});
+  if (!shots.length) return;
+  const at = (index + shots.length) % shots.length;
+  const shot = shots[at];
+  const stage = viewer.querySelector(".viewer__stage");
+  const image = viewer.querySelector(".viewer__image");
+
+  viewer.querySelectorAll(".viewer__thumb").forEach((thumb, i) => {
+    thumb.setAttribute("aria-pressed", String(i === at));
+    thumb.tabIndex = i === at ? 0 : -1;
+  });
+  const thumb = viewer.querySelector(`[data-viewer-index="${at}"]`);
+  if (focus) thumb?.focus({ preventScroll: true });
+  const row = viewer.querySelector(".viewer__thumbs");
+  if (row && thumb) row.scrollTo({ left: thumb.parentElement.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2, behavior: "smooth" });
+  const count = viewer.querySelector(".viewer__count");
+  if (count) count.textContent = `${at + 1} / ${shots.length}`;
+  viewer.querySelector(".viewer__caption").textContent = shot.caption;
+
+  // The new picture is decoded first, so the stage never flashes empty.
+  stage.classList.add("is-loading");
+  const next = new Image();
+  if (shot.small) { next.srcset = `${shot.small} 720w, ${shot.src} ${shot.width}w`; next.sizes = image.sizes; }
+  next.src = shot.src;
+  next.decode().catch(() => {}).finally(() => {
+    if (viewerIndex(viewer) !== at) return;
+    if (shot.small) { image.srcset = next.srcset; } else { image.removeAttribute("srcset"); }
+    image.src = shot.src;
+    image.width = shot.width;
+    image.height = shot.height;
+    image.alt = shot.alt;
+    stage.classList.remove("is-loading");
+  });
+}
+
+function lightboxShow() {
+  const shots = shotsOf(projectById(lightboxAt.id) ?? {});
+  const shot = shots[lightboxAt.index];
+  if (!shot || !lightbox) return;
+  const image = lightbox.querySelector(".lightbox__image");
+  image.src = shot.src;
+  image.width = shot.width;
+  image.height = shot.height;
+  image.alt = shot.alt;
+  lightbox.querySelector(".lightbox__caption").textContent = shot.caption;
+  lightbox.querySelector(".lightbox__count").textContent = `${lightboxAt.index + 1} / ${shots.length}`;
+  lightbox.querySelectorAll("[data-lightbox-step]").forEach((button) => { button.hidden = shots.length < 2; });
+}
+
+function lightboxStep(step) {
+  const shots = shotsOf(projectById(lightboxAt.id) ?? {});
+  lightboxAt.index = (lightboxAt.index + step + shots.length) % shots.length;
+  lightboxShow();
+  const viewer = document.querySelector(`[data-viewer="${lightboxAt.id}"]`);
+  if (viewer) showShot(viewer, lightboxAt.index);
+}
+
+function openLightbox(viewer) {
+  if (!lightbox) {
+    lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("aria-label", "Screenshot, full size");
+    lightbox.innerHTML = `
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" src="" alt="">
+        <figcaption class="lightbox__bar">
+          <span class="lightbox__caption"></span>
+          <span class="lightbox__count"></span>
+          <button class="viewer__nav viewer__nav--prev" type="button" data-lightbox-step="-1" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="viewer__nav" type="button" data-lightbox-step="1" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="viewer__nav" type="button" data-lightbox-close aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </figcaption>
+      </figure>`;
+    document.body.append(lightbox);
+    lightbox.addEventListener("click", (event) => {
+      const step = event.target.closest("[data-lightbox-step]");
+      if (step) lightboxStep(Number(step.dataset.lightboxStep));
+      else if (event.target.closest("[data-lightbox-close]") || event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") lightboxStep(1);
+      else if (event.key === "ArrowLeft") lightboxStep(-1);
+    });
+    lightbox.addEventListener("close", () => {
+      document.querySelector(`[data-viewer="${lightboxAt.id}"] .viewer__stage`)?.focus({ preventScroll: true });
+    });
   }
+  lightboxAt = { id: viewer.dataset.viewer, index: viewerIndex(viewer) };
+  lightboxShow();
+  lightbox.showModal();
+}
+
+projectList?.addEventListener("click", (event) => {
+  const viewer = event.target.closest("[data-viewer]");
+  if (!viewer) return;
+  const thumb = event.target.closest("[data-viewer-index]");
+  const step = event.target.closest("[data-viewer-step]");
+  if (thumb) showShot(viewer, Number(thumb.dataset.viewerIndex));
+  else if (step) showShot(viewer, viewerIndex(viewer) + Number(step.dataset.viewerStep));
+  else if (event.target.closest("[data-viewer-open]")) openLightbox(viewer);
+});
+
+projectList?.addEventListener("keydown", (event) => {
+  const thumb = event.target.closest?.(".viewer__thumb");
+  if (!thumb) return;
+  const viewer = thumb.closest("[data-viewer]");
+  const last = viewer.querySelectorAll(".viewer__thumb").length - 1;
+  const moves = { ArrowRight: viewerIndex(viewer) + 1, ArrowLeft: viewerIndex(viewer) - 1, Home: 0, End: last };
+  if (!(event.key in moves)) return;
+  event.preventDefault();
+  showShot(viewer, moves[event.key], { focus: true });
 });
 
 
@@ -645,3 +763,306 @@ document.addEventListener("click", (event) => {
 renderFilters();
 applyFilter("All");
 if (filterBar) filterBar.hidden = false;
+
+
+/* =========================================================
+   5. THEME: DARK CALM TEAL OR LIGHT
+   Dark is the default: the HTML ships with <body class="dark">,
+   and the CSS colour variables for dark are set on body.dark
+   (light ones on :root). An inline script right after <body>
+   removes the class before the first paint when localStorage
+   holds "light", so a returning visitor never sees a flash.
+   The toggle switches the class and saves "dark" or "light".
+   ========================================================= */
+
+const THEME_KEY = "theme";
+const THEME_COLORS = { dark: "#080B10", light: "#F6F8FA" };
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function readSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null; // storage blocked: stay on the default
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Storage blocked: the choice lasts until the page closes.
+  }
+}
+
+function applyTheme(theme) {
+  const isDark = theme !== "light";
+  document.body.classList.toggle("dark", isDark);
+  themeToggle?.setAttribute("aria-pressed", String(!isDark));
+  themeColorMeta?.setAttribute("content", isDark ? THEME_COLORS.dark : THEME_COLORS.light);
+}
+
+// Apply the saved theme on load (the inline script already did,
+// this keeps the button state in step).
+applyTheme(readSavedTheme() === "light" ? "light" : "dark");
+
+themeToggle?.addEventListener("click", () => {
+  const next = document.body.classList.contains("dark") ? "light" : "dark";
+  applyTheme(next);
+  saveTheme(next);
+});
+
+// Another tab changed the theme: follow it.
+window.addEventListener("storage", (event) => {
+  if (event.key === THEME_KEY) applyTheme(event.newValue === "light" ? "light" : "dark");
+});
+
+
+/* =========================================================
+   6. GITHUB REPOS
+   loadRepos() fetches my public repositories from the GitHub
+   REST API with fetch and async/await, checks response.ok and
+   reads the JSON. Then:
+     - the profile README repository and forks are left out;
+     - repositories are sorted by stars, then by last update;
+     - the first six are shown, with a button for the rest;
+     - a language filter is built from the unique languages.
+   While loading, "Loading..." is shown; if the request fails,
+   a readable message with a "Try again" button replaces it.
+   Every value from the API goes through escapeHTML() or
+   safeUrl() before it reaches the page.
+   GitHub allows about 60 requests an hour per visitor without
+   a token, which is plenty for one request per page view.
+   ========================================================= */
+
+const GITHUB_USER = "Shubham-Bhavar";
+const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`;
+const REPOS_PAGE = `https://github.com/${GITHUB_USER}?tab=repositories`;
+const REPOS_TIMEOUT = 10000;
+const NO_LANGUAGE = "Other";
+
+const repoSection = document.querySelector("#repos");
+const repoList = document.querySelector("#repo-list");
+const repoStatus = document.querySelector("#repo-status");
+const repoBar = document.querySelector(".repos__bar");
+const repoLanguage = document.querySelector("#repo-language");
+const repoCount = document.querySelector("#repo-count");
+
+let allRepos = [];
+let repoFilter = "all";
+
+const repoDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+// A failed request, with what kind of failure it was.
+class RepoError extends Error {
+  constructor(kind, detail = {}) {
+    super(kind);
+    this.kind = kind; // "rate", "http", "network", "timeout" or "data"
+    this.detail = detail;
+  }
+}
+
+function plural(count, one, many) {
+  return `${count} ${count === 1 ? one : many}`;
+}
+
+function setRepoStatus(html) {
+  if (repoStatus) repoStatus.innerHTML = html;
+}
+
+function repoCardHTML(repo) {
+  const name = escapeHTML(repo.name);
+  const description = repo.description
+    ? `<p class="repo-card__desc">${escapeHTML(repo.description)}</p>`
+    : `<p class="repo-card__desc repo-card__desc--none">No description yet</p>`;
+  const language = repo.language || NO_LANGUAGE;
+  const updated = new Date(repo.updated_at);
+  const hasDate = !Number.isNaN(updated.getTime());
+  const stars = Number(repo.stargazers_count) || 0;
+
+  return `
+    <li class="repo-card">
+      <h3 class="repo-card__name">
+        <a class="repo-card__link" href="${safeUrl(repo.html_url)}" target="_blank" rel="noopener noreferrer">${name}<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </h3>
+      <svg class="icon repo-card__out" aria-hidden="true"><use href="#i-out"/></svg>
+      ${description}
+      <dl class="repo-card__meta">
+        <div class="repo-card__lang${repo.language ? "" : " repo-card__lang--none"}"><dt class="visually-hidden">Language</dt><dd>${escapeHTML(language)}</dd></div>
+        <div><dt class="visually-hidden">Stars</dt><dd><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>${stars}<span class="visually-hidden"> ${stars === 1 ? "star" : "stars"}</span></dd></div>
+        ${hasDate ? `<div><dt class="visually-hidden">Last updated</dt><dd>Updated <time datetime="${escapeHTML(repo.updated_at)}">${repoDate.format(updated)}</time></dd></div>` : ""}
+      </dl>
+    </li>`;
+}
+
+function reposForFilter() {
+  if (repoFilter === "all") return allRepos;
+  return allRepos.filter((repo) => (repo.language || NO_LANGUAGE) === repoFilter);
+}
+
+// Builds the language dropdown from the unique language values.
+function renderLanguageFilter() {
+  if (!repoLanguage) return;
+  const counts = new Map();
+  allRepos.forEach((repo) => {
+    const language = repo.language || NO_LANGUAGE;
+    counts.set(language, (counts.get(language) || 0) + 1);
+  });
+  const languages = [...counts.keys()].sort((a, b) => {
+    if (a === NO_LANGUAGE) return 1;
+    if (b === NO_LANGUAGE) return -1;
+    return counts.get(b) - counts.get(a) || a.localeCompare(b);
+  });
+  repoLanguage.innerHTML = [
+    `<option value="all">All languages (${allRepos.length})</option>`,
+    ...languages.map((language) => `<option value="${escapeHTML(language)}">${escapeHTML(language)} (${counts.get(language)})</option>`),
+  ].join("");
+  repoLanguage.value = repoFilter;
+}
+
+function renderRepos() {
+  if (!repoList) return;
+  const matching = reposForFilter();
+
+  // Every public repository is shown; the dropdown narrows by language.
+  repoList.innerHTML = matching.map(repoCardHTML).join("");
+  repoList.setAttribute("aria-busy", "false");
+
+  if (repoCount) {
+    repoCount.textContent = repoFilter === "all"
+      ? `Showing all ${plural(matching.length, "repository", "repositories")}`
+      : `Showing ${matching.length} of ${plural(allRepos.length, "repository", "repositories")} in ${repoFilter}`;
+  }
+}
+
+function showRepoError(error) {
+  let title = "My repositories could not be loaded right now";
+  let text = "The connection to GitHub failed. Check your connection and try again.";
+
+  if (error.kind === "rate") {
+    title = "GitHub's hourly limit has been reached";
+    const reset = Number(error.detail.reset) * 1000;
+    const when = reset ? ` after ${new Date(reset).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : " in a little while";
+    text = `GitHub allows about 60 requests an hour from one network without signing in. Try again${when}.`;
+  } else if (error.kind === "timeout") {
+    text = "GitHub took too long to answer. Try again in a moment.";
+  } else if (error.kind === "http") {
+    text = `GitHub answered with an error (${escapeHTML(error.detail.status)}). Try again in a moment.`;
+  } else if (error.kind === "data") {
+    text = "GitHub sent something this page did not expect. Try again in a moment.";
+  }
+
+  setRepoStatus(`
+    <div class="repos__message">
+      <p class="repos__message-title">${title}</p>
+      <p>${text}</p>
+      <p class="repos__actions">
+        <button class="button button--ghost" type="button" data-repos-retry>Try again</button>
+        <a class="text-link" href="${REPOS_PAGE}" target="_blank" rel="noopener noreferrer">See them on GitHub<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </p>
+    </div>`);
+}
+
+function showReposEmpty() {
+  setRepoStatus(`
+    <div class="repos__message">
+      <p class="repos__message-title">No public repositories to show yet</p>
+      <p>New work will appear here as soon as it is public on GitHub.</p>
+      <a class="text-link" href="${REPOS_PAGE}" target="_blank" rel="noopener noreferrer">My GitHub profile<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>`);
+}
+
+async function loadRepos({ fromRetry = false } = {}) {
+  if (!repoList || !repoStatus) return;
+
+  // Loading state: the message is shown until the data arrives.
+  setRepoStatus(`<p class="repos__loading">Loading...</p>`);
+  repoList.innerHTML = "";
+  repoList.setAttribute("aria-busy", "true");
+  if (repoBar) repoBar.hidden = true;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REPOS_TIMEOUT);
+
+  try {
+    let response;
+    try {
+      response = await fetch(REPOS_URL, { signal: controller.signal });
+    } catch (error) {
+      throw new RepoError(error.name === "AbortError" ? "timeout" : "network");
+    }
+
+    if (!response.ok) {
+      const limited = (response.status === 403 || response.status === 429) && response.headers.get("x-ratelimit-remaining") === "0";
+      throw new RepoError(limited ? "rate" : "http", {
+        status: response.status,
+        reset: response.headers.get("x-ratelimit-reset"),
+      });
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new RepoError("data");
+    }
+    if (!Array.isArray(data)) throw new RepoError("data");
+
+    allRepos = data
+      .filter((repo) => repo && typeof repo.name === "string")
+      .filter((repo) => !repo.fork && repo.name.toLowerCase() !== GITHUB_USER.toLowerCase())
+      .sort((a, b) =>
+        (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0) ||
+        String(b.updated_at).localeCompare(String(a.updated_at)));
+
+    // Done loading: the message is removed.
+    setRepoStatus("");
+
+    if (!allRepos.length) {
+      repoList.setAttribute("aria-busy", "false");
+      showReposEmpty();
+      return;
+    }
+
+    repoFilter = "all";
+    renderLanguageFilter();
+    if (repoBar) repoBar.hidden = false;
+    renderRepos();
+    if (fromRetry) repoList.querySelector(".repo-card__link")?.focus();
+  } catch (error) {
+    repoList.setAttribute("aria-busy", "false");
+    showRepoError(error instanceof RepoError ? error : new RepoError("network"));
+    if (fromRetry) repoStatus.querySelector("[data-repos-retry]")?.focus();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+repoLanguage?.addEventListener("change", () => {
+  repoFilter = repoLanguage.value;
+  renderRepos();
+});
+
+repoSection?.addEventListener("click", (event) => {
+  if (event.target.closest("[data-repos-retry]")) loadRepos({ fromRetry: true });
+});
+
+loadRepos();
+
+
+/* =========================================================
+   RESULTS BAND
+   The list is copied once (hidden from screen readers) so the row
+   can loop without a gap; with reduced motion it stays still.
+   ========================================================= */
+const marqueeList = document.querySelector(".marquee__list");
+if (marqueeList && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const track = document.createElement("div");
+  track.className = "marquee__track";
+  const copy = marqueeList.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  copy.querySelectorAll("[data-sync]").forEach((element) => element.removeAttribute("data-sync"));
+  marqueeList.replaceWith(track);
+  track.append(marqueeList, copy);
+}

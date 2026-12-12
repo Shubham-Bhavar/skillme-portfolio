@@ -1,8 +1,8 @@
 /* =========================================================
    Shubham Bhavar — motion and small interactions
 
-   1. Opening sequence: once per visit (the class "intro" is set
-      in index.html before the first paint)
+   1. Studio entrance: once per visit (the class "intro" is set
+      in index.html before the first paint); skippable
    2. Header: hides while scrolling down, returns on the way up;
       the link of the section on screen is marked
    3. Scroll progress bar (where CSS scroll timelines are missing)
@@ -12,8 +12,8 @@
    5. Count-ups for the numbers
    6. Pointer effects (mouse or trackpad only, motion allowed):
       the cursor, magnetic buttons, project picture and
-      portrait tilt, panel light
-   7. Skill notes, copy email, ticker
+      portrait and desk tilt
+   7. Skill notes, copy email, drawings
    8. The contribution heatmap, loaded when its section is near
 
    Every effect respects prefers-reduced-motion: with it, content
@@ -29,20 +29,39 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 
-/* ---------- 1. Opening sequence ---------- */
+/* ---------- 1. Studio entrance ----------
+   The text appears at once; on the first page of a visit the studio
+   beside it assembles itself (CSS animations under html.intro).
+   Taking "intro" away ends them in their final state, so Skip intro,
+   Escape, scrolling and the end of the build all do the same thing. */
 const hero = $("[data-hero]");
-const INTRO_MS = 1700;
+const STUDIO_MS = 2600;
 
 function startHero() {
-  root.classList.remove("intro");
   hero?.classList.add("is-ready");
 }
-if (root.classList.contains("intro")) setTimeout(startHero, INTRO_MS);
-else requestAnimationFrame(startHero);
+requestAnimationFrame(startHero);
 
-// Tabbing into the hero before it has appeared skips the rest of
-// the opening, so the focused link is never hidden.
-// (Focus anywhere counts: the opening covers the whole screen.)
+function endIntro() {
+  root.classList.remove("intro");
+}
+if (root.classList.contains("intro")) {
+  // The boot screen plays first; the build starts when it is gone.
+  const boot = Math.max(0, Number(root.dataset.bootEnd || 0) - performance.now());
+  const timer = setTimeout(endIntro, STUDIO_MS + (root.classList.contains("booting") ? boot : 0));
+  const skip = () => {
+    clearTimeout(timer);
+    endIntro();
+    window.removeEventListener("wheel", skip);
+    window.removeEventListener("touchmove", skip);
+  };
+  $("[data-studio-skip]")?.addEventListener("click", skip);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") skip(); });
+  window.addEventListener("wheel", skip, { passive: true, once: true });
+  window.addEventListener("touchmove", skip, { passive: true, once: true });
+}
+
+// Content reached with Tab before the hero has appeared shows at once.
 document.addEventListener("focusin", () => {
   if (!hero || hero.classList.contains("is-ready")) return;
   hero.classList.add("is-instant");
@@ -184,10 +203,10 @@ function pointerEffects() {
   // What the cursor turns into, checked in this order.
   const BUTTON = ".button, button, .project-card__link, .project-filter, summary, [role='button']";
   const LINK = "a, label, select, .heatmap__day[data-index]";
-  const CARD = ".case__shot, .case__art";
+  // The screenshot viewer has controls in it, so it does not tilt.
+  const CARD = ".case__shot:not(.viewer), .case__art";
   const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
   const MAGNETIC = "[data-magnetic], .project-card__link";
-  const LIT = ".panel, .award";
 
   let dot = null, ring = null, pulse = null;
   let x = 0, y = 0, ringX = 0, ringY = 0, frame = 0;
@@ -249,13 +268,14 @@ function pointerEffects() {
     "--ry": `${((px - 0.5) * degrees).toFixed(2)}deg`,
     "--rx": `${((0.5 - py) * degrees).toFixed(2)}deg`,
   });
-  // Project pictures tilt up to 2 degrees and their shadow leans away
+  // Project pictures tilt up to 3 degrees and their shadow leans away
   // from the pointer. They settle back slowly when it leaves.
   const settle = (element) => {
     element.classList.remove("is-tilting");
     setVars(element, { "--rx": "0deg", "--ry": "0deg", "--sx": "0", "--sy": "0" });
   };
-  // The portrait tilts up to 4 degrees, with a sheen that follows.
+  // The studio and the portrait tilt up to 4 degrees; a light (the
+  // portrait's sheen, the studio's desk lamp) follows the pointer.
   const portraitOf = (element) => $(".portrait__frame", element) || element;
 
   document.addEventListener("pointermove", (event) => {
@@ -281,7 +301,7 @@ function pointerEffects() {
       card.classList.add("is-tilting");
       const at = spot(card, event);
       setVars(card, {
-        ...angles(at, 2),
+        ...angles(at, 3),
         "--sx": ((at.px - 0.5) * 2).toFixed(3),
         "--sy": ((at.py - 0.5) * 2).toFixed(3),
       });
@@ -292,19 +312,9 @@ function pointerEffects() {
     tilt = nextTilt;
     if (tilt) {
       const at = spot(tilt, event);
-      setVars(portraitOf(tilt), {
-        ...angles(at, 4),
-        "--sx": `${(at.px * 100).toFixed(1)}%`,
-        "--sy": `${(at.py * 100).toFixed(1)}%`,
-      });
+      setVars(portraitOf(tilt), angles(at, 4));
     }
 
-    // Skill panels and award cards: a light follows the pointer.
-    const lit = target?.closest(LIT);
-    if (lit) {
-      const box = lit.getBoundingClientRect();
-      setVars(lit, { "--px": `${event.clientX - box.left}px`, "--py": `${event.clientY - box.top}px` });
-    }
   }, { passive: true });
 
   document.addEventListener("pointerover", (event) => {
@@ -338,7 +348,7 @@ function pointerEffects() {
 pointerEffects();
 
 
-/* ---------- 7. Skill notes, copy email, ticker ---------- */
+/* ---------- 7. Skill notes, copy email, drawings ---------- */
 $$(".panel").forEach((panel) => {
   const note = $(".panel__note", panel);
   if (!note) return;
@@ -398,18 +408,8 @@ if (copyButton) {
   });
 }
 
-// The ticker's items are repeated once so the loop is seamless.
-const track = $(".ticker__track");
-if (track && !reduceMotion.matches) {
-  [...track.children].forEach((item) => {
-    const copy = item.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    track.append(copy);
-  });
-}
-
-// Endless decorations (orbits, ticker, project drawings) pause
-// while they are off screen.
+// The project drawings play once, when they first come into view;
+// until then they wait, paused.
 const pauser = new IntersectionObserver((entries) => {
   entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
 });

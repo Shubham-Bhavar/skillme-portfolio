@@ -4,8 +4,8 @@
     "note": "Fetched every day by .github/workflows/refresh-data.yml through GitHub's GraphQL API."
   },
   "leetcode": {
-    "solved": 739,
-    "checked": "2026-12-06",
+    "solved": 750,
+    "checked": "2026-12-11",
     "source": "https://leetcode.com/u/Shubham-Bhavar/",
     "note": "Checked by hand: LeetCode has no public API, and its terms and robots.txt forbid scraping."
   },

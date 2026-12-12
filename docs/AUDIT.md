@@ -103,9 +103,127 @@ The automated suites ran at 375×812, 768×1024 and 1440×900, each with motion 
     - 418 text runs at 1440, lowest 5.00 : 1;
     - 468 at 375, lowest 4.97 : 1;
     - none below AA.
+- **Week 3: live GitHub repos and dark mode, 9 December 2026:**
+  - *What changed:*
+    - a "My GitHub repos" section between Projects and Skills, loaded from the GitHub REST API with `fetch` and `async`/`await`, with loading, error, rate-limit, empty and retry states and a language filter;
+    - a light theme and a toggle that saves the choice in `localStorage`;
+    - the 42 colours that were written into `style.css` became variables, so the theme can switch.
+  - *Dark theme unchanged:* full-page captures at 1440, 1024, 768 and 375 (reduced motion, repos section hidden) were compared with the page before Week 3:
+    - 0 pixels differ below the header at 1440 and 1024;
+    - at 768 and 375 the only difference is the header itself, which a full-page capture draws twice;
+    - the header differs because the toggle now ends it.
+    - Captures of the same build sometimes differ at 1440 when the italic and bold fonts arrive late; this happened to the old build too, so each comparison was repeated until a clean run.
+  - *Header room:* at 1152px there were 134px between the logo and the links. The toggle takes 56px; a "Repos" link would need about 70px more, so it was not added.
+  - *Interaction tests:* 41 checks, all passed:
+    - dark on a first visit, and already dark in the first frame;
+    - the toggle switching to light and saving it;
+    - light kept after a refresh, already light in the first frame (no flash);
+    - back to dark;
+    - Enter and Space on the toggle;
+    - blocked storage;
+    - one API request per page view;
+    - 6 of 19 repositories with the loading message removed;
+    - the profile README repository left out;
+    - sorting by stars, then last update;
+    - the card fields;
+    - the language filter (Python, "Not set", options built from unique values);
+    - Show all and Show fewer;
+    - Tab reaching the cards, with a focus ring;
+    - "Loading..." before the data and gone after;
+    - four failures (no connection, the hourly limit, HTTP 500, a reply that is not JSON), each with a readable message, Try again and a GitHub link;
+    - Try again while still failing, then after recovery;
+    - the empty state;
+    - escaping of names, descriptions, languages and an unsafe URL;
+    - on a phone, the toggle beside the open menu;
+    - no console errors.
+  - *GitHub API:* the tests answered it from a saved copy of its real reply, so they would not spend the 60-an-hour limit; one load against the live API showed the same 19 repositories with no console errors.
+  - *Week 2 suite:* 375, 390, 768, 1024 and 1440, with motion on and reduced, all passed. The first run found the repository name links 25px tall on phones (the whole card was clickable, but the link itself was small); they are now 44px.
+  - *Effects suite:* desktop, reduced motion and touch, all passed, including the exact dark palette.
+  - *Keyboard:*
+    - 80 stops at 1440, 72 at 768 and 375 (9 new: the toggle, the language dropdown, six cards and Show all);
+    - the first sweep found no focus ring on the card links, so the ring is now drawn on the link's own overlay around the card;
+    - the sweep sometimes reports the heatmap's "Full year" button as off screen; the build before Week 3 shows the same on this machine, and a repeat run at 1440 showed no problems.
+  - *Images:* all 18 load at 1440 and 375 (one run where the local server refused the logo was repeated).
+  - *Contrast:*
+
+    | Theme | Width | Text runs | Lowest |
+    | --- | --- | --- | --- |
+    | Dark | 1440 | 483 | 5.00 : 1 |
+    | Dark | 375 | 540 | 4.97 : 1 |
+    | Light | 1440 | 483 | 4.60 : 1, the teal timeline chips |
+    | Light | 375 | 540 | 4.60 : 1 |
+    | Error state, dark | 1440 | 428 | 5.00 : 1 |
+    | Error state, light | 1440 | 428 | 4.60 : 1 |
+
+    None is below AA.
+  - *Not run for Week 3:* Lighthouse.
 - **Keyboard:** Tab through the whole page, with 64 stops at 375 and 768 and 72 at 1440 (with motion, and with reduced motion at 1440). Every stop has a visible focus ring, is not under the sticky header and is fully opaque when focused. The long jump from the hero to the heatmap scrolls smoothly, so the sweep waits 0.9 s per stop.
 - **Fallback:** with `motion.js` blocked, everything that waits for an entrance appears 2.5 seconds after the page has loaded, and scrolling is not locked by the opening sequence.
 - **Opening sequence:** plays once per visit (`sessionStorage`), never with reduced motion; tabbing during it skips straight to the page.
+
+## Isometric studio, 10–11 December 2026
+
+The hero became an isometric desk (monitor, laptop, terminal, two result panels), and every section moved to the same box language. No library was added: CSS 3D transforms and the existing `motion.js`. Tested against a copy of the Week 3 working tree (served on another port) as "before".
+
+### Lighthouse (paired, alternating, 13.7.0, simulated throttling)
+
+This machine was slow and uneven: the CPU benchmark index ranged from 154 to 318 (about 1000 is normal). Two rounds were run. Between them the hero's first-screen entrance was moved from script to CSS animations that start at first paint.
+
+| Round | Preset | Build | Performance (each run) | LCP (median) | TBT (each run) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Mobile | before | 71/66/75 | 2.35 s | median 1.41 s |
+| 1 | Mobile | studio | 49/52/62 | 4.22 s | median 1.69 s |
+| 1 | Desktop | before | 72/95/97 | 0.70 s | median 142 ms |
+| 1 | Desktop | studio | 94/82/89 | 1.23 s | median 232 ms |
+| 2 | Mobile | before | 43/66/52 | 5.00 s | 1.47/0.87/1.29 s |
+| 2 | Mobile | studio | 59/58/71 | 2.75 s | 3.70/3.39/1.54 s |
+| 2 | Desktop | before | 94/92/96 | 0.82 s | 87/119/135 ms |
+| 2 | Desktop | studio | 71/81 (third run failed to start) | 0.65 s | 869/392 ms |
+
+Every run scored 100 for Accessibility, Best Practices and SEO. CSS and JS grew from 139 KB to 154 KB (uncompressed, local server).
+
+- **LCP** is now the hero name. Round 2 moved it from the hero paragraph (4.22 s) to the name (2.75 s on mobile).
+- **TBT is higher for the studio in both rounds**, mostly in Lighthouse's "other" main-thread category (about 2.9 s before, 5.6 s for the studio, on the 4× slower phone). Traces of throttled phone loads also showed multi-second layout tasks in the *before* build on some runs, so the size of the gap is uncertain on this machine; the direction is not. The cause was not isolated. A PageSpeed Insights run on the live site after the push would settle it.
+
+### Behaviour tests
+
+- *Week 2 suite:* 375, 390, 768, 1024 and 1440, motion on and reduced, 10 of 10 passed with no console errors (final run, after the last change).
+- *Week 3 interactions* (GitHub API mocked with the saved real reply): 41 passed, 0 failed.
+- *Effects:* desktop, reduced motion and touch all passed. The card tilt limit in the test was raised from 2° to 3°, as designed. The first final run found keys rising 2px on hover with reduced motion; the hover lift now needs `prefers-reduced-motion: no-preference`, and the rerun passed.
+- *Studio checks:* the entrance plays once per visit with a Skip intro button; Skip, Escape, scrolling and the 2.6 s timer each end it; later pages of the visit skip it; reduced motion shows the finished desk with the terminal fully typed; the terminal's LeetCode count is filled by `data-sync` (the data tool updated all four counts in a test copy); studio tilt stays within 4°; no horizontal overflow at 1440, 1024, 768, 390 and 375 in both themes; all 18 images load; scrolling frames median 33.3 ms, p95 33.5 ms (headless runs at about 30 fps).
+- *Keyboard:* the only flag at 1440, 768 and 375 is a heatmap range button reported "off screen", the sweep timing quirk seen on earlier builds.
+- *Contrast* (marquee and floating panels paused during capture, so text is not sampled against a moving background):
+
+  | Theme | Width | Text runs | Lowest |
+  | --- | --- | --- | --- |
+  | Dark | 1440 | 487 | 5.00 : 1 |
+  | Dark | 768 | 495 | 5.16 : 1 |
+  | Dark | 375 | 549 | 5.03 : 1 |
+  | Light | 1440 | 488 | 4.82 : 1 |
+  | Light | 375 | 549 | 4.76 : 1 |
+  | Error state, dark | 1440 | 432 | 5.00 : 1 |
+  | Error state, light | 1440 | 433 | 4.82 : 1 |
+
+  None is below AA. The terminal and monitor text measure 9.5 : 1 (text), 5.4 : 1 (muted) and 9.2 : 1 (teal) on `#0B1016`.
+
+## Unslop polish, 11 December 2026
+
+A polish pass with the unslop checklist (by Damir Sokolovsky, CC BY 4.0) on top of the studio:
+
+- **Desk scene rebuilt** as a lit, furnished desk (walnut top, steel legs, lamp, editor on the monitor, keyboard, mouse, laptop, books, mug, notebook, sticky note, cable). The two floating award cards, the floor grid, the hero grid and the scroll-driven sink are gone; the terminal is the one window.
+- **No loops:** the result panels' drift, the scroll cue, the marquee (now a still row) and the seven project-drawing loops (each now plays once when first seen and stops on a meaningful frame). Only the repos loading indicator repeats, while loading.
+- **No glows or washes:** the teal wash behind the hero and the heatmap, the pointer lights on skill panels and award cards, the portrait sheen and the outlined ghost numbers on the award cards.
+- **Type:** section and contact headlines in one colour, no italic (italic stays on the surname in the hero); one label row above the name; heatmap month and weekday labels raised from 10px to 11px; the portrait caption shortened to one line.
+
+Results (final run after every change):
+
+- *Week 2 suite:* 10 of 10 passed (375, 390, 768, 1024, 1440; motion on and reduced), no console errors.
+- *Week 3 interactions:* 41 passed, 0 failed.
+- *Effects:* desktop, reduced motion and touch all passed.
+- *Studio checks:* all passed. The reduced-motion check now looks for any repeating animation in the studio and the results row instead of the removed panels. Scroll frames median 16.7 ms, p95 17.0 ms.
+- *Keyboard:* the only flag at 1440, 768 and 375 is a heatmap range button reported "off screen", the known sweep timing quirk.
+- *Contrast:* dark 1440, 491 runs, lowest 5.38 : 1; dark 375, 557 runs, lowest 5.16 : 1; light 1440, 491 runs, lowest 4.82 : 1; light 375, 557 runs, lowest 4.86 : 1. None below AA.
+- *Not run for this pass:* Lighthouse.
 
 ## Static audit (1440, with every gallery and certificate open)
 
@@ -119,6 +237,65 @@ The automated suites ran at 375×812, 768×1024 and 1440×900, each with motion 
 
 - Real phones and tablets: all mobile results come from Chrome's device emulation.
 - Screen readers: the accessibility tree was checked, but no screen reader was run.
-- Safari and Firefox. The orbit sizes use container query units, supported in Safari 16+ and Firefox 110+.
+- Safari and Firefox, including the studio's 3D. It uses `transform-style: preserve-3d`, the individual `translate`/`rotate`/`scale` properties (Safari 14.1+, Firefox 72+) and `@property` for the key edges (Safari 16.4+, Firefox 128+). The desk sinking on scroll uses `animation-timeline: view()`, which only Chromium supports today; elsewhere the desk simply stays put.
 - External links were not re-checked in this audit (they are unchanged from the previous one).
 - The live site is checked after the push.
+- Light theme and the repos section in Safari and Firefox. The theme itself needs no new CSS feature; `:has()` (Safari 15.4+, Firefox 121+) only keeps the page edges in step with the theme.
+- Lighthouse on the live site after the studio redesign; the local runs above are noisy.
+
+## Professional QA audit, 11 December 2026
+
+A full-page audit at 1440 and 390 (dark and light), with DOM checks for duplicate ids, broken images, unnamed controls, dead anchors, clipped text, overlaps and horizontal overflow.
+
+Found and fixed:
+
+- **Footer signature invisible.** The unslop pass deleted the `fade-in`, `sign`, `sign-fill`, `cell-in` and `scan` keyframes together with the marquee; the signature stayed at its hidden stroke offset and the heatmap cells lost their entrance. Restored. A script now checks that every animation name has keyframes: none missing.
+- **Double lines on every card and button.** The slab and key edges were drawn with two stacked box-shadows (`--e`), the header had a second line when scrolled, the portrait and project pictures had extra rings. All removed: cards have one hairline border and one soft shadow; buttons are flat. `@property --e` is gone.
+- **Results row wrapping messily, with the scroll cue on top of it.** Both removed; the numbers row under the hero already shows the same results.
+- **Principle titles out of line, numerals in two colours.** The cards are now one column each with the numeral, title and text in the same order, in a 2-column grid at 48rem and 4 at 72rem.
+- **Contact:** the 8.5rem headline (three lines, a full screen on phones) is now at most 5.5rem; the email button no longer breaks mid-address on phones; the console box was removed; LeetCode and HackerRank were added to the profile cards and the CV moved into the action row, so the four cards fill one row.
+- **Skills not matching the CV.** Rebuilt from the CV and public repositories: Spring Security, Spring Data JPA, JUnit, Maven, Docker, GitHub Actions, Vercel, Railway and GitHub Pages added; "Currently learning" now says Microservices and the wider Spring ecosystem, as the CV does. Eight equal panels replace the uneven grid.
+- **Only 6 of 19 repositories shown.** Every public repository now shows; the language filter stays; the show-more toggle was removed.
+- **Unneeded code removed:** the results row and scroll cue (HTML and CSS), the unused hero eyebrow styles, the pointer-light code on skill panels and award cards (and its `--px/--py/--sx/--sy` variables), the plinth and console styles, `.repos__more`, the slab and key edge system, and the unused `fade-in` keyframes.
+- **Checked and not a bug:** the overlap flagged at 390 between gallery items and project text is the closed `<details>` gallery, whose items keep a layout box but are never drawn; the keyboard sweep's "off screen" note on "Full year" is the sweep measuring before the smooth scroll ends (none with a 1.2 s settle).
+
+Results (final run after every change):
+
+- *Week 2 suite:* 375, 390, 768, 1024 and 1440, motion on and reduced: 64 checks at 375, 390 and 768, 62 at 1024, 46 at 1440 (the hamburger checks do not apply there), none failed.
+- *Week 3 interactions:* 40 passed, 0 failed (updated for every repository shown).
+- *Effects:* desktop, reduced motion and touch all passed.
+- *Studio checks:* all passed; no horizontal overflow at 1440, 1024, 768, 390 or 375 in either theme; 18 of 18 images load; scroll frames median 16.7 ms, p95 17 ms.
+- *Keyboard:* 111 stops at 1440, 104 at 768 and 390, none with a problem.
+- *Contrast:* every visible text run passes AA. Lowest: dark 5.16 : 1, light 4.82 : 1. The analyser also listed three runs under 4.5 : 1 in the dark 375 capture; they are lines 4 and 5 of repository descriptions that the card cuts off at three lines, so they are never drawn.
+- *DOM audit:* no console errors, no duplicate ids, no broken images, no dead anchors, no overflow.
+- *Not run for this pass:* Lighthouse.
+
+## Studio, part two, 11 December 2026
+
+Added: the isometric room around the desk, a boot screen (once per visit), the results band and scroll cue (rebuilt on one line, pausing under the pointer, on focus, off screen and with reduced motion), principles as taped notes, education as a student ID card, weighted interests, a core-stack row, and a screenshot viewer with a full-size dialog in place of the folded galleries.
+
+Found and fixed while building it:
+
+- On phones a new studio rule fixed the studio's height and overrode the rule that places the terminal below the desk, so the terminal overlapped the room. Fixed: the room sits above, the terminal below.
+- On phones the results band came before the room (an older rule reorders the picture). The band is now always last in the hero.
+- The boot screen's percentage stayed at 0%: the registered counter property did not inherit into `::after`. Fixed with `inherits: true`.
+- On desktop the hero ran 39px past a 900px screen and then stopped 72px short of it. The old bottom padding (kept for the removed scroll cue) was trimmed, and the hero fills the screen, so the band sits on the bottom edge.
+
+Results (final run after every change):
+
+- *Week 2 suite:* 375, 390 and 768: 66 checks; 1024: 64; 1440: 48 with motion, 46 reduced; none failed. The gallery checks were replaced by viewer checks: the GENI AI link targets its viewer; a thumbnail and the arrow keys choose a screenshot with roving focus; the full-size view opens with focus on Close and returns it to the picture; no overflow. One run at 1440 reduced failed on a font request (`ERR_NO_BUFFER_SPACE`, a local socket error) and passed on rerun.
+- *Week 3 interactions:* 40 passed, 0 failed.
+- *Effects:* desktop, reduced motion and touch all passed. The tilt and cursor checks now use the drawn project pictures, because the screenshot viewer has controls and does not tilt.
+- *Studio checks:* all passed; 21 of 21 images load; scroll frames median 16.7 ms, p95 17.1 ms; the entrance (boot screen, then the build) ends by itself within 5 s. The overflow check ignores the band and the thumbnail row, which are clipped inside their own boxes (the page's scroll width equals the screen at every width).
+- *Keyboard:* 118 stops at 1440, 110 at 768 and 390, none with a problem.
+- *Contrast:* light 1440 and 375, lowest 4.82 : 1, none below AA. Dark: every visible run passes; the analyser listed band items (the row moves between measuring and capturing, so it sampled the teal markers) and the clipped fourth and fifth lines of repository descriptions.
+- *Not run for this pass:* Lighthouse. The boot screen adds 1.6 s on the first page of a visit only; check PageSpeed Insights after it is live.
+
+## Certificate, badges and contact cards, 11 December 2026
+
+- Added the HackerRank Java (Basic) skill certificate (earned 27 May 2026, ID 144BCD62A35F) to Certificates, with the image and a Verify link; the link was checked and resolves to the HackerRank skill-certificate page.
+- Added the HackerRank skill badges (Java, 5 stars, gold; SQL, 3 stars, silver) to the HackerRank profile card, the results band and the core keys.
+- LeetCode now reads 750+ (from the owner, 11 December 2026) everywhere; `data/profile.json` holds 750 and the sync writes it.
+- Contact cards: the LeetCode handle wrapped onto two lines and its card was taller than the others. Every card now fills its row, handles never break, and with four in a row the icon sits above the label.
+- The ID card was redesigned: accent header band, labelled programme and board, results, barcode.
+- The CV (`files/Shubham-Bhavar-Resume.pdf`) was rebuilt from its source with 750+, the certificate and both badges; still one page.
