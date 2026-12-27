@@ -1,8 +1,8 @@
 /* =========================================================
    Shubham Bhavar — motion and small interactions
 
-   1. Studio entrance: once per visit (the class "intro" is set
-      in index.html before the first paint); skippable
+   1. The opening: once per visit (the class "intro" is set in
+      index.html before the first paint); skippable
    2. Header: hides while scrolling down, returns on the way up;
       the link of the section on screen is marked
    3. Scroll progress bar (where CSS scroll timelines are missing)
@@ -29,37 +29,48 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 
-/* ---------- 1. Studio entrance ----------
-   The text appears at once; on the first page of a visit the studio
-   beside it assembles itself (CSS animations under html.intro).
-   Taking "intro" away ends them in their final state, so Skip intro,
-   Escape, scrolling and the end of the build all do the same thing. */
+/* ---------- 1. The opening ----------
+   On the first page of a visit the studio waits in the dark until its
+   lamp comes on (timed in index.html); then it moves to its place
+   while the text rises (CSS animations under html.intro). Taking
+   "intro" away leaves everything in its final place. */
 const hero = $("[data-hero]");
-const STUDIO_MS = 2600;
+const ARRIVE_MS = 1800;
 
 function startHero() {
   hero?.classList.add("is-ready");
 }
 requestAnimationFrame(startHero);
 
-function endIntro() {
-  root.classList.remove("intro");
-}
 if (root.classList.contains("intro")) {
-  // The boot screen plays first; the build starts when it is gone.
-  const boot = Math.max(0, Number(root.dataset.bootEnd || 0) - performance.now());
-  const timer = setTimeout(endIntro, STUDIO_MS + (root.classList.contains("booting") ? boot : 0));
-  const skip = () => {
+  let timer = 0;
+  const skipOn = ["keydown", "pointerdown", "wheel", "touchmove"];
+  const endIntro = () => {
     clearTimeout(timer);
-    endIntro();
-    window.removeEventListener("wheel", skip);
-    window.removeEventListener("touchmove", skip);
+    root.classList.remove("intro", "booting", "lights-off");
+    skipOn.forEach((type) => window.removeEventListener(type, endIntro));
   };
-  $("[data-studio-skip]")?.addEventListener("click", skip);
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") skip(); });
-  window.addEventListener("wheel", skip, { passive: true, once: true });
-  window.addEventListener("touchmove", skip, { passive: true, once: true });
+  const arrive = () => { timer = setTimeout(endIntro, ARRIVE_MS); };
+  if (root.classList.contains("booting")) window.addEventListener("lamp-on", arrive, { once: true });
+  else arrive();
+  skipOn.forEach((type) => window.addEventListener(type, endIntro, { passive: true }));
 }
+
+// The sections below are laid out one by one while the browser is free
+// (see "content-visibility" in style.css), or together when a link
+// inside the page needs their exact places.
+const waiting = $$("main > section:not(.hero)");
+const readyAll = () => waiting.splice(0).forEach((section) => section.classList.add("is-ready"));
+const readyNext = () => {
+  waiting.shift()?.classList.add("is-ready");
+  if (waiting.length) whenFree(readyNext);
+};
+const whenFree = (task) => ("requestIdleCallback" in window ? requestIdleCallback(task, { timeout: 600 }) : setTimeout(task, 60));
+if (location.hash) readyAll();
+else setTimeout(readyNext, root.classList.contains("intro") ? 3000 : 300);
+document.addEventListener("click", (event) => { if (event.target.closest('a[href^="#"], button')) readyAll(); }, true);
+window.addEventListener("wheel", readyAll, { once: true, passive: true });
+window.addEventListener("touchmove", readyAll, { once: true, passive: true });
 
 // Content reached with Tab before the hero has appeared shows at once.
 document.addEventListener("focusin", () => {
@@ -191,6 +202,144 @@ function countUp(element) {
 }
 
 
+/* ---------- 5b. The section objects turn ----------
+   Each picture is a strip of thirteen angles of one 3D object. The
+   higher the object stands on the screen, the further it has turned. */
+const objects = $$("[data-object]");
+if (objects.length && !reduceMotion.matches && "IntersectionObserver" in window) {
+  const FRAMES = 13;
+  const seen = new Set();
+  let ticking = false;
+  const turn = () => {
+    ticking = false;
+    seen.forEach((object) => {
+      const box = object.getBoundingClientRect();
+      const way = 1 - (box.top + box.height / 2) / window.innerHeight;
+      const frame = Math.max(0, Math.min(FRAMES - 1, Math.round(way * FRAMES * 1.1 - 0.5)));
+      if (object.dataset.frame === String(frame)) return;
+      object.dataset.frame = String(frame);
+      object.style.setProperty("--f", String(frame));
+    });
+  };
+  const watchObject = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => seen[entry.isIntersecting ? "add" : "delete"](entry.target));
+    turn();
+  });
+  objects.forEach((object) => watchObject.observe(object));
+  window.addEventListener("scroll", () => {
+    if (ticking || !seen.size) return;
+    ticking = true;
+    requestAnimationFrame(turn);
+  }, { passive: true });
+}
+
+
+/* ---------- 5c. Depth in the desk picture ----------
+   A small grey picture says how near each part is. With the pointer,
+   near parts (mug, laptop) shift more than far ones (the chair), so the
+   flat render behaves like a real scene. Drawn only while something
+   moves; without a mouse, WebGL or with reduced motion the plain
+   picture stays. */
+const scene = $("[data-scene]");
+if (scene && finePointer.matches && !reduceMotion.matches && window.matchMedia("(min-width: 64rem)").matches) {
+  const load = (source) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = source;
+  });
+  const VERTEX = "attribute vec2 p; varying vec2 uv; void main() { uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
+  const FRAGMENT = `precision mediump float;
+    varying vec2 uv; uniform sampler2D picture, depth; uniform vec2 move;
+    void main() {
+      vec2 at = uv - move * (texture2D(depth, uv).r - 0.4);
+      at = uv - move * (texture2D(depth, at).r - 0.4);
+      gl_FragColor = texture2D(picture, at);
+    }`;
+  const start = async () => {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return;
+    const program = gl.createProgram();
+    [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].forEach(([type, source]) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    });
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.bindAttribLocation(program, 0, "p");
+    gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const upload = (unit, image) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
+        .forEach(([name, value]) => gl.texParameteri(gl.TEXTURE_2D, name, value));
+    };
+    gl.uniform1i(gl.getUniformLocation(program, "picture"), 0);
+    gl.uniform1i(gl.getUniformLocation(program, "depth"), 1);
+    const move = gl.getUniformLocation(program, "move");
+    upload(1, await load("images/studio/scene-depth.webp"));
+
+    const now = [0, 0];
+    const goal = [0, 0];
+    let frame = 0;
+    const draw = () => {
+      gl.uniform2f(move, now[0], now[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const step = () => {
+      let far = 0;
+      [0, 1].forEach((axis) => {
+        const gap = goal[axis] - now[axis];
+        now[axis] += gap * 0.09;
+        far = Math.max(far, Math.abs(gap));
+      });
+      draw();
+      frame = far > 0.0002 ? requestAnimationFrame(step) : 0;
+    };
+    const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
+    // The picture of the theme on screen, at the size it is shown.
+    const show = async () => {
+      const image = $$(".studio__img", scene).find((img) => getComputedStyle(img).display !== "none");
+      const picture = await load(image.currentSrc || image.src);
+      canvas.width = picture.naturalWidth;
+      canvas.height = picture.naturalHeight;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      upload(0, picture);
+      draw();
+    };
+    await show();
+    canvas.className = "studio__depth";
+    canvas.setAttribute("aria-hidden", "true");
+    scene.append(canvas);
+    scene.classList.add("has-depth");
+    canvas.addEventListener("webglcontextlost", () => { canvas.remove(); scene.classList.remove("has-depth"); });
+    new MutationObserver(show).observe(document.body, { attributeFilter: ["class"] });
+
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      goal[0] = (event.clientX / window.innerWidth - 0.5) * 0.034;
+      goal[1] = (0.5 - event.clientY / window.innerHeight) * 0.026;
+      wake();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { goal[0] = goal[1] = 0; wake(); });
+  };
+  // After the opening, when the browser is free.
+  const later = () => whenFree(() => start().catch(() => {}));
+  if (document.readyState === "complete") setTimeout(later, 2500);
+  else window.addEventListener("load", () => setTimeout(later, 2500));
+}
+
+
 /* ---------- 6. Pointer: cursor, magnetic buttons, tilt ----------
    Mouse or trackpad only, with motion allowed: touch, keyboard and
    reduced motion keep the system cursor and a still page. One
@@ -204,7 +353,7 @@ function pointerEffects() {
   const BUTTON = ".button, button, .project-card__link, .project-filter, summary, [role='button']";
   const LINK = "a, label, select, .heatmap__day[data-index]";
   // The screenshot viewer has controls in it, so it does not tilt.
-  const CARD = ".case__shot:not(.viewer), .case__art";
+  const CARD = ".case__shot:not(.viewer), .numbers__item, .award, .repo-card, .certs";
   const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
   const MAGNETIC = "[data-magnetic], .project-card__link";
 
@@ -274,8 +423,8 @@ function pointerEffects() {
     element.classList.remove("is-tilting");
     setVars(element, { "--rx": "0deg", "--ry": "0deg", "--sx": "0", "--sy": "0" });
   };
-  // The studio and the portrait tilt up to 4 degrees; a light (the
-  // portrait's sheen, the studio's desk lamp) follows the pointer.
+  // The studio and the portrait tilt up to 4 degrees; the portrait's
+  // sheen follows the pointer.
   const portraitOf = (element) => $(".portrait__frame", element) || element;
 
   document.addEventListener("pointermove", (event) => {
@@ -414,7 +563,7 @@ const pauser = new IntersectionObserver((entries) => {
   entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
 });
 function watchLoops() {
-  $$("[data-hero], .case__art").forEach((element) => pauser.observe(element));
+  $$("[data-hero]").forEach((element) => pauser.observe(element));
 }
 watchLoops();
 document.addEventListener("projects:rendered", watchLoops);

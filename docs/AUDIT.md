@@ -299,3 +299,120 @@ Results (final run after every change):
 - Contact cards: the LeetCode handle wrapped onto two lines and its card was taller than the others. Every card now fills its row, handles never break, and with four in a row the icon sits above the label.
 - The ID card was redesigned: accent header band, labelled programme and board, results, barcode.
 - The CV (`files/Shubham-Bhavar-Resume.pdf`) was rebuilt from its source with 750+, the certificate and both badges; still one page.
+
+## Week 4: contact form, accessibility and interactive parts, 25 December 2026
+
+Added: the contact form, the role check, the live terminal, the controls on the studio's objects and the pause button for the highlights.
+
+Found and fixed while testing:
+
+- "Spring Boot" in a job description also counted as "Spring Framework", which made a match look one skill better than it was.
+- "C" matched in "Series C" and "Vitamin C". It now needs the shape of a list or the word "language" or "programming" beside it, and "20 years ago" no longer counts as experience.
+- The role check's project links pointed at the wrong anchors, and the terminal's `open` command fell back to the Projects heading.
+- The controls on the studio sat up to 15px from their objects, because they were measured while the hero was still growing into place.
+- The taller terminal covered the desk; the room now sits higher. The terminal's drawn bottom edge read as a double line and is gone.
+
+Results (headless Chrome, on a local server):
+
+- *Contact form:* all passed: empty form, five wrong email formats, 19 and 20 characters, a message of spaces, errors clearing as they are corrected, text kept after an error, the reset after success, and Formspree success and failure **with a stand-in for its server**. The real Formspree service was not tested: no form ID is set.
+- *Role check:* all passed: every skill has a pattern, and every link has a target; 19 matching cases, among them Java and JavaScript, React and React Native, SQL and MySQL, C and C++; pasted HTML stays text.
+- *Terminal and studio:* all passed: 16 commands, history, theme, every object's destination, the lamp and the pause button.
+- *Keyboard only, both themes:* every control is reached, there is no trap, every stop shows its focus, and the form can be sent without a mouse.
+- *axe-core, form errors showing:* 53 rules passed and no violations, at 1440 and 390, in both themes.
+- *Layout:* no sideways scrolling at 320, 390, 768, 1024 and 1440. Field edges are at least 3.4 : 1. The smallest gap between two studio controls is 27px, at 320.
+- *Lighthouse 12.8.2:* Accessibility, Best Practices and SEO are 100 on mobile and desktop. Performance on mobile is 86, 86 and 92, against 88, 94 and 91 for the version before (three alternating runs each); desktop is 96. The new parts cost about 0.3 s of the largest paint and some layout time, although their setup now waits until the browser is idle. The computer was short of memory, so check PageSpeed Insights once this is live.
+- *Not tested:* a real phone, a real screen reader, Safari and Firefox.
+
+## Landing page, 25 December 2026
+
+Changed: the opening is now the studio itself (dark, then its lamp comes on) in place of a loading screen; the room is larger and lit in the dark theme; the portrait and "Looking for a software development internship" lead the hero; on phones the studio is on the first screen, with both buttons at 390 x 844; sharing the link shows a card.
+
+Found and fixed while testing:
+
+- At 1024 "Shubham" lost its last letter, because the name was wider than its column.
+- At 320 the student ID card was 8px wider than the screen. The earlier overflow check missed it: it compared with `innerWidth`, which grows with the content on phones. It now compares with the real width.
+- The opening's dark moment was counted from the start of loading; it now starts with the first frame.
+- Links to a section could stop about 678px short: the role check fills in its sample 0.8 s after loading and the live repositories arrive later still, and both make the page taller above the target. The sample is now filled in before a jump, and a jump is repeated if the page grows within 5 seconds and nobody has scrolled.
+- The whole page was laid out before the opening could start. Sections below the first screen now wait (`content-visibility`), then are laid out one at a time.
+- The dark room is one brightness filter; changing every colour redrew the whole room at each flicker.
+- At 375px the two buttons did not fit on one row.
+
+Results:
+
+- *Opening:* plays once per visit; a key and scrolling both end it at once with everything in place; the second page view and reduced motion have none.
+- *Form, role check, terminal, keyboard (both themes):* all passed again.
+- *axe-core:* no violations at 390 and 1440 in both themes.
+- *Overflow:* 0px at 320, 360, 390, 768, 820, 1024, 1180, 1280, 1440 and 1920, and the name fits at each.
+- *Links:* all seven menu links, and opening `#about`, `#skills` and `#contact` directly, land in place at 390 and 1440, also when GitHub answers 1.5 s late.
+- *Lighthouse:* Accessibility, Best Practices and SEO 100 on mobile and desktop. (Later runs show Best Practices 96, only because the tests had used up GitHub's hourly limit for this address.)
+- *Speed:* the page's own processor time on a phone-size screen, old and new in turns: about 1,268 ms before and 685 ms after in the first 1.6 s; 2,252 ms and 1,876 ms after 5.2 s.
+- *Not settled:* the Lighthouse performance score. On this computer it was lower than before on desktop (66 to 80, before 94 to 97) and mixed on mobile. Lighthouse starts a new browser each time, and the first 3D drawing in a new browser includes a one-time graphics setup, which now falls in the first second. In a browser already running, the new page blocked less than the old one (median 80 ms, before 180 ms). Another program was also using most of the processor during the last runs. Check PageSpeed Insights once it is live.
+
+## 3D desk and section objects, 26 December 2026
+
+Changed: the drawn isometric room is replaced by a 3D illustration of me at my desk, cut out of its wall so it stands on the page colour in both themes; five 3D tiles and four rings on the desk are its controls; the terminal opens from its tile; each section has one 3D object that turns as the page scrolls; cards swing up once and lean to the mouse. About 500 lines of CSS for the old room are gone.
+
+Found and fixed while testing:
+
+- The desk ran behind the introduction. It now starts where the text ends, at every width from 1024.
+- Tile labels lay on the laptop, and the left tiles were cut off on phones.
+- On tablets the scene collapsed to nothing (it had no width of its own there).
+- Cards waiting to swing in were tilted towards the viewer and reached up to 140px past the screen. They now lie back.
+- On laptops 768px tall the desk was cut by the fold; the whole first screen now fits.
+- The envelope in Contact was invisible (`display: inline`).
+- Between 390 and 767px the tiles or their names touched each other or the name. A new check compares every tile with the text and with the other tiles at 22 widths from 320 to 2560; it finds nothing now.
+
+Results:
+
+- *Opening, terminal and desk controls, form, role check, keyboard (both themes), menu links, direct links (desktop and phone, also with a slow GitHub):* all passed.
+- *axe-core:* no violations at 390 and 1440 in both themes. *Overflow:* 0px at ten widths from 320 to 1920.
+- *Lighthouse (one local run each):* Accessibility and SEO 100; Best Practices 96, only because the tests had used up GitHub's hourly limit; performance 82 on desktop and 70 on mobile. Largest paint 0.6 s and 2.9 s, layout shift 0.039 and 0.
+- *Speed:* processor time, old and new in turns: medians 682 ms before and 821 ms after in the first 1.6 s; 2,001 ms and 1,776 ms after 5.2 s.
+- *Not tested:* a real phone, a real screen reader, Safari and Firefox.
+
+## New opening and a cleaner first screen, 27 December 2026
+
+Changed: the opening builds the desk from real GitHub contributions (`opening.js`); the photo and the longer role text left the hero; the scroll cue is vertical; the pause button is gone; eight main repositories are shown, with a button for the rest.
+
+- *Found and fixed:* the terminal's `whoami` read its answer from the removed line and failed.
+- *Opening:* plays once; a key, a scroll and a tap in mid-flight end it at once. Without WebGL, without the data file and with the script blocked, the desk still appears.
+- *Terminal, form, role check, keyboard (both themes), menu and direct links:* all passed. *axe-core:* no violations at 390 and 1440 in both themes. *Overflow:* 0px at ten widths; tiles clear of the text at 22 widths.
+- *Known limit:* the highlights row has no visible pause control any more. Mouse and keyboard users can stop it; on a touch screen it stops only with reduced motion.
+
+## Real project pictures, 27 December 2026
+
+The five simple drawings after GENI AI are gone. ScamShield AI, Axon AI and this portfolio have real screenshots in the viewer; Buy or Wait and DSA show real output.
+
+- *Source of the figures:* the forecast is request_44 of the contest data run through the published code; the answer matches the published `output.csv`. The Java file and the counts (318, 269, 62) come from the public repository.
+- *Screenshots:* all 23 open in the viewer and full size, each with its own caption and alt text, at 1440 and 360.
+- *axe-core:* no violations at 390 and 1440 in both themes. *Overflow:* 0px at ten widths. The other suites passed again.
+
+## The SB logo opening, 27 December 2026
+
+The cubes are gone. The opening is now the SB logo: written, turned in 3D and landed on the laptop.
+
+- *Opening:* plays once per visit and starts about 0.5 s after the page opens (local server). A key, a scroll and a tap in mid-flight end it at once. With the script blocked, and in a window too short to show the laptop, the desk still appears.
+- *Terminal, form, keyboard, links, fit, screenshots, axe-core and overflow:* all passed again.
+
+## Final polish, 27 December 2026
+
+- *About:* the ID card was tilted, its barcode was decoration and its text was slightly soft. It is now a sharp 3D card with a real barcode and a QR code on the back. The cloud of interest pills became three points with proof.
+- *Skills:* eight boxes with empty bottoms became one table.
+- *Achievements:* rendered silver and bronze medals; HackerRank now says 1 silver and 2 bronze.
+- *Repositories:* when the GitHub API fails, the last saved list is shown under the message.
+- *Contact:* my profile links fill the column beside the form. *Certificates* show a small picture.
+- *Phones:* core stack in two columns, five proofs first in the role check, less padding.
+- *Data:* the GitHub snapshot is from 27 December 2026.
+
+## Full audit, 27 December 2026
+
+- *Phone speed:* the opening drew 20 stacked logos and the role check result was built during it. Phones now stack 10 (it looks the same), and the result is built one screen before it is reached.
+- *Phone desk:* the tiles stood at uneven heights and "Role check" touched the character's hair. They are now two straight rows, checked at 360, 390 and 430px.
+- *Activity:* the calendar filled only part of its card; its squares now grow with the space. "Hover or focus a day" became "Pick a day", which is also true on a touch screen.
+- *Projects:* the intro said all code can be opened, but GENI AI's is private; corrected. The bands around its dark screenshot now have the colour of the app.
+- *Contact:* on phones the envelope stands above the label, like the objects of all other sections.
+- *Code:* two unused icons removed; early connection to the GitHub API; the medium weight of IBM Plex Mono is preloaded, because the desk moved slightly (layout shift 0.037, one run in several) when it arrived late.
+- *Checked:* every link answered, no duplicate ids, no missing files; opening, fallback, terminal, form, role check, keyboard (both themes), menu and direct links, screenshots, axe-core and overflow all passed.
+- *Lighthouse:* local server without compression. Phone performance 49 before (one run), 79 to 82 after (three runs); blocking time 1,710 ms before, 360 to 390 ms after; largest paint 5.7 s before, 3.3 to 3.5 s after. Desktop performance 97 before, 91 to 99 after (four runs). Accessibility and SEO 100; Best Practices 100 in the first run, 96 in the last because the tests had used up GitHub's hourly limit.
+- *Unused files, kept:* `images/profile.jpg` and the full-size TechVerse certificate picture.
+- *Not tested:* a real phone, a real screen reader, Safari and Firefox.

@@ -10,10 +10,11 @@
     "note": "Checked by hand: LeetCode has no public API, and its terms and robots.txt forbid scraping."
   },
   "hackerrank": {
-    "medals": 2,
-    "checked": "2026-12-06",
+    "silver": 1,
+    "bronze": 2,
+    "checked": "2026-12-27",
     "source": "https://www.hackerrank.com/profile/Shubham_Bhavar",
-    "note": "Orchestrate medals, checked by hand: HackerRank has no public profile API and its robots.txt disallows /profile/ and /rest/."
+    "note": "Medals, entered by hand: HackerRank has no public profile API and its robots.txt disallows /profile/ and /rest/."
   },
   "linkedin": {
     "source": "https://www.linkedin.com/in/shubhambhavar-/",

@@ -7,8 +7,10 @@
    4. Filters: re-render only the matching projects
    5. Theme: Dark Calm Teal (default) or Light, saved in localStorage
    6. GitHub repos: loaded live from the GitHub REST API
+   7. Contact form: checked here, with an error beside each field
 
-   The animations (opening sequence, reveals, pointer effects,
+   The studio controls, the terminal and the role-fit tool live in
+   interactive.js. The animations (opening sequence, reveals, pointer effects,
    the contribution heatmap) live in motion.js.
 
    Loaded with `defer`, so the HTML is parsed before it runs.
@@ -115,9 +117,8 @@ if (header && navToggle && nav) {
      id (used for the card's anchor), githubText, moreLinks,
      note, stat, lead (one large screenshot) and gallery (more
      screenshots), kind (a short label above the title), stats
-     (up to two figures) and visual (a small animated drawing for
-     projects without a screenshot: trust, forecast, pricing,
-     code, grid).
+     (up to two figures) and panel (for projects that have no
+     screen of their own: balance or solution, see PANELS).
 
    To add a project, add one more object to this array: a new
    card appears, and the filter counts update, with no HTML
@@ -224,6 +225,7 @@ const projects = [
     category: "Python",
     moreLinks: [{ href: "#geni-ai-screenshots", text: "See the screenshots" }],
     note: "Personal project · Source code is currently private",
+    stage: "#0f0f10",
     lead: {
       src: "images/projects/geni-ai/geni-ai-dashboard.webp",
       width: 1912,
@@ -266,7 +268,6 @@ const projects = [
     id: "scamshield-ai",
     title: "ScamShield AI",
     kind: "AI · Security",
-    visual: "trust",
     stats: [{ value: "0–100", label: "trust score for every link or message" }],
     description:
       "A real-time checker for ad links, ad text and SMS messages. It looks for phishing, brand impersonation and fake urgency, gives a trust score from 0 to 100 and drafts a cyber cell complaint.",
@@ -274,12 +275,46 @@ const projects = [
     category: "Python",
     // The Railway demo was offline on 4 Dec 2026, so there is no live link.
     github: `${GITHUB}/Scamshield_AI`,
+    lead: {
+      src: "images/projects/scamshield-ai/scamshield-scam-message.webp",
+      small: "images/projects/scamshield-ai/scamshield-scam-message-720.webp",
+      width: 1440,
+      height: 900,
+      alt: "ScamShield AI result for a message that says an account is blocked and must be verified within 24 hours: safety score 20, high threat, with the reasons listed, such as a hidden link destination, fake urgency and scam phrases.",
+      caption: "A scam message scores 20 out of 100, with the reasons",
+    },
+    gallery: [
+      {
+        src: "images/projects/scamshield-ai/scamshield-complaint-draft.webp",
+        small: "images/projects/scamshield-ai/scamshield-complaint-draft-720.webp",
+        width: 1440,
+        height: 900,
+        alt: "ScamShield AI showing a complaint to the Cyber Crime Cell, written from the scan result, with a Copy Complaint Draft button.",
+        caption: "The complaint it drafts for the cyber cell",
+      },
+      {
+        src: "images/projects/scamshield-ai/scamshield-suspicious-link.webp",
+        small: "images/projects/scamshield-ai/scamshield-suspicious-link-720.webp",
+        width: 1440,
+        height: 900,
+        alt: "ScamShield AI in its light theme, checking a link that uses an IP address and no HTTPS: safety score 50, proceed with caution.",
+        caption: "A suspicious link, in the light theme",
+      },
+      {
+        src: "images/projects/scamshield-ai/scamshield-mobile.webp",
+        width: 780,
+        height: 1688,
+        alt: "ScamShield AI result on a phone screen.",
+        caption: "The result on a phone",
+        phone: true,
+      },
+    ],
   },
   {
     id: "buy-or-wait",
     title: "Buy or Wait?",
     kind: "Hackathon · HackerRank Orchestrate",
-    visual: "forecast",
+    panel: "balance",
     stats: [
       { value: "90", label: "day cash-flow forecast" },
       { value: "Bronze", label: "Rank 272 of 3,062" },
@@ -294,30 +329,86 @@ const projects = [
     id: "axon-ai",
     title: "Axon AI landing page",
     kind: "Frontend · Frontend Battle 2026",
-    visual: "pricing",
     description:
       "A responsive landing page for an AI automation platform, built for Frontend Battle 2026 with reusable React components and multi-currency pricing.",
     tags: ["React", "Vite", "JavaScript", "HTML", "CSS"],
     category: "JavaScript",
     link: "https://frontend-battle-2026-axon-ai.vercel.app",
     github: `${GITHUB}/frontend-battle-2026-axon-ai`,
+    lead: {
+      src: "images/projects/axon-ai/axon-hero.webp",
+      small: "images/projects/axon-ai/axon-hero-720.webp",
+      width: 1440,
+      height: 900,
+      alt: "Axon AI landing page: the headline “Automate every workflow with AI precision” beside a dashboard preview, on a dark blue background with yellow accents.",
+      caption: "First screen with the product preview",
+    },
+    gallery: [
+      {
+        src: "images/projects/axon-ai/axon-pricing-inr.webp",
+        small: "images/projects/axon-ai/axon-pricing-inr-720.webp",
+        width: 1440,
+        height: 900,
+        alt: "Axon AI pricing section in Indian rupees, with three plans, a monthly or annual switch and a currency menu.",
+        caption: "Pricing that switches currency and billing period",
+      },
+      {
+        src: "images/projects/axon-ai/axon-features.webp",
+        small: "images/projects/axon-ai/axon-features-720.webp",
+        width: 1440,
+        height: 900,
+        alt: "Axon AI features section, a grid of cards in different sizes.",
+        caption: "Features in a bento grid",
+      },
+      {
+        src: "images/projects/axon-ai/axon-mobile.webp",
+        width: 780,
+        height: 1688,
+        alt: "Axon AI pricing plans stacked on a phone screen.",
+        caption: "The plans on a phone",
+        phone: true,
+      },
+    ],
   },
   {
     id: "portfolio",
     title: "This portfolio",
     kind: "Frontend · SkillMe",
-    visual: "code",
     description:
-      "My SkillMe internship portfolio. Week 1 built the page in semantic HTML and CSS; Week 2 added the phone menu and these project rows, rendered from a JavaScript array with filters. No frameworks: the animations are CSS and a little JavaScript.",
+      "My SkillMe internship portfolio, built in four weekly tasks and still in plain HTML, CSS and JavaScript, without a framework.",
+    steps: [
+      ["Week 1", "Semantic HTML page, styled with CSS"],
+      ["Week 2", "Responsive layout, project cards and filters from JavaScript data"],
+      ["Week 3", "Live GitHub repos through the API, light and dark themes"],
+      ["Week 4", "Validated contact form, accessibility, a terminal and a role check"],
+    ],
     tags: ["HTML", "CSS", "JavaScript"],
     category: "JavaScript",
     github: `${GITHUB}/skillme-portfolio`,
+    lead: {
+      src: "images/projects/portfolio/portfolio-first-screen-dark.webp",
+      small: "images/projects/portfolio/portfolio-first-screen-dark-720.webp",
+      width: 1440,
+      height: 900,
+      alt: "The first screen of this portfolio in the dark theme, with my name on the left and the 3D desk, its lamp on, on the right.",
+      caption: "The first screen, with the lamp on",
+    },
+    gallery: [
+      {
+        src: "images/projects/portfolio/portfolio-first-screen-light.webp",
+        small: "images/projects/portfolio/portfolio-first-screen-light-720.webp",
+        width: 1440,
+        height: 900,
+        alt: "The first screen of this portfolio in the light theme, with my name on the left and the 3D desk on the right.",
+        caption: "The first screen in the light theme",
+      },
+    ],
   },
   {
     id: "dsa",
     title: "DSA Journey",
     kind: "Practice · Ongoing",
-    visual: "grid",
+    panel: "solution",
     description:
       "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
     tags: ["Java", "C++"],
@@ -445,7 +536,7 @@ function viewerHTML(project) {
   return `
     <figure class="case__shot viewer" id="${id}-screenshots" data-viewer="${id}">
       <div class="case__browser"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>${many ? `<span class="viewer__count" aria-hidden="true">1 / ${shots.length}</span>` : ""}</div>
-      <button class="viewer__stage" type="button" data-viewer-open aria-label="Open ${title} screenshot full size">
+      <button class="viewer__stage" type="button"${project.stage ? ` style="background: ${escapeHTML(project.stage)}"` : ""} data-viewer-open aria-label="Open ${title} screenshot full size">
         ${imageHTML(first, "project-card__lead-image viewer__image", "(min-width: 64rem) 560px, 92vw")}
         <span class="viewer__zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
       </button>
@@ -459,49 +550,116 @@ function viewerHTML(project) {
     </figure>`;
 }
 
-// Small animated drawings for projects without a screenshot.
-// They are decoration (aria-hidden): the description says it all.
-const VISUALS = {
-  trust: () => `
-    <div class="vis vis--trust">
-      <p class="vis__msg">&ldquo;URGENT: your account is blocked. Verify now at bit.ly/&hellip;&rdquo;</p>
-      <span class="vis__scan"></span>
-      <div class="vis__meter"><span class="vis__meter-fill"></span></div>
-      <p class="vis__verdict"><span>Trust score</span><b>12 / 100</b><em>Likely a scam</em></p>
-    </div>`,
-  forecast: () => `
-    <div class="vis vis--forecast">
-      <p class="vis__head">Balance &middot; next 90 days</p>
-      <svg class="vis__chart" viewBox="0 0 300 140" preserveAspectRatio="none">
-        <path class="vis__floor" d="M0 104 H300"/>
-        <path class="vis__line" pathLength="1" d="M0 40 C30 46 45 60 70 58 S110 70 130 84 S170 112 190 108 S230 96 250 72 S285 50 300 44"/>
-      </svg>
-      <p class="vis__verdict vis__verdict--row"><span>Safety floor</span><b>Wait</b><em>until the dip passes</em></p>
-    </div>`,
-  pricing: () => `
-    <div class="vis vis--pricing">
-      <p class="vis__currency"><span>&#8377;</span><span>$</span><span>&euro;</span></p>
-      <div class="vis__plans"><i></i><i class="is-pick"></i><i></i></div>
-    </div>`,
-  code: () => `
-    <div class="vis vis--code">
-      <p><span class="k">const</span> projects = [ &hellip; ];</p>
-      <p><span class="k">function</span> <span class="f">renderProjects</span>(list) {</p>
-      <p class="i">list.map(projectCardHTML);</p>
-      <p>}</p>
-      <p><span class="f">applyFilter</span>(<span class="s">"All"</span>);</p>
-    </div>`,
-  grid: () => `
-    <div class="vis vis--grid">
-      <div class="vis__squares">${"<i></i>".repeat(60)}</div>
-      <p class="vis__verdict vis__verdict--row"><span>LeetCode</span><b>${LEETCODE_SOLVED}</b><em>problems solved</em></p>
-    </div>`,
+// Two projects have no screen of their own, so they show real output.
+//
+// Buy or Wait: request 44 of the contest's data, run through my code.
+// The balance for each of the 91 days if nothing is bought, in rupees;
+// a course fee of 95,800 is wanted and 82,900 must always stay.
+const BALANCE = [
+  162290, 154377, 154377, 145617, 145617, 145617, 131417, 126587, 122392, 122392, 122392, 237392, 237392,
+  237392, 228362, 228362, 228362, 228362, 225526, 225526, 223372, 218439, 218439, 218439, 216473, 180928,
+  180928, 180928, 180928, 173015, 173015, 164255, 164255, 164255, 150055, 150055, 145861, 145861, 145861,
+  260861, 260861, 260861, 251830, 251830, 251830, 251830, 248995, 248995, 246840, 241907, 241907, 241907,
+  241907, 239942, 239942, 239942, 204397, 204397, 204397, 204397, 196484, 196484, 187724, 187724, 187724,
+  173524, 173524, 169329, 169329, 169329, 284329, 284329, 284329, 275299, 275299, 275299, 275299, 272463,
+  272463, 270309, 265376, 265376, 265376, 265376, 263410, 263410, 227865, 227865, 227865, 227865, 219952,
+];
+const FEE = 95800;
+const FLOOR = 82900;
+const PAY_DAY = 70; // 15 April 2025, the answer of the program
+
+// A step line over the 91 days; `from` is the day the fee is paid.
+function balancePath(from) {
+  const y = (value) => 200 - (value / 300000) * 200;
+  return BALANCE.map((value, day) => {
+    const top = y(day >= from ? value - FEE : value).toFixed(1);
+    const x = ((day / 90) * 600).toFixed(1);
+    return day ? `H${x}V${top}` : `M0 ${top}`;
+  }).join("");
+}
+
+// The code is from my repository: Hard/First Missing Positive.java.
+const SOLUTION = `int i = 0;
+while (i < n) {
+  int correctIndex = nums[i] - 1;
+  if (nums[i] > 0 && nums[i] <= n &&
+      nums[i] != nums[correctIndex]) {
+    int temp = nums[i];
+    nums[i] = nums[correctIndex];
+    nums[correctIndex] = temp;
+  } else {
+    i++;
+  }
+}`;
+// What it does to 3, 4, -1, 1: the row after each swap, and the two
+// places that changed.
+const STEPS = [
+  { row: [3, 4, -1, 1], moved: [] },
+  { row: [-1, 4, 3, 1], moved: [0, 2] },
+  { row: [-1, 1, 3, 4], moved: [1, 3] },
+  { row: [1, -1, 3, 4], moved: [0, 1] },
+];
+// Java files in the repository, counted on 27 December 2026.
+const SOLVED = [["Easy", 318], ["Medium", 269], ["Hard", 62]];
+
+function javaHTML(code) {
+  return escapeHTML(code)
+    .replace(/\b(int|while|if|else)\b/g, "<b>$1</b>")
+    .replace(/\b(\d+)\b/g, "<i>$1</i>");
+}
+
+const PANELS = {
+  balance: {
+    bar: "request_44",
+    caption: "A real run of my code on the contest data: one of 250 requests",
+    html: () => `
+      <p class="sheet__ask">A course fee of &#8377;95,800. Pay today, or wait?</p>
+      <div class="sheet__chart" role="img" aria-label="Forecast of the bank balance for 90 days. Paying today takes it down to 26,592 rupees, below the 82,900 that must stay. Paying on 15 April keeps it above that line.">
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="sheet__floor" d="M0 ${200 - (FLOOR / 300000) * 200}H600"/>
+          <g class="sheet__lines">
+            <path class="sheet__line sheet__line--now" d="${balancePath(0)}"/>
+            <path class="sheet__line" d="${balancePath(PAY_DAY)}"/>
+          </g>
+        </svg>
+        <span class="sheet__tag sheet__tag--wait">Wait</span>
+        <span class="sheet__tag sheet__tag--now">Pay today</span>
+        <span class="sheet__tag sheet__tag--floor">&#8377;82,900 must stay</span>
+      </div>
+      <p class="sheet__days"><span>4 Feb</span><span>15 Apr: pay</span><span>5 May</span></p>
+      <p class="sheet__answer"><strong>Wait until 15 April</strong> Paying today leaves only &#8377;26,592 ten days later.</p>`,
+  },
+  solution: {
+    bar: "First Missing Positive.java",
+    caption: "LeetCode 41, Hard: my solution, and what it does to one row of numbers",
+    html: () => `
+      <pre class="sheet__code"><code>${javaHTML(SOLUTION)}</code></pre>
+      <div class="sheet__split">
+        <div>
+          <p class="visually-hidden">The numbers 3, 4, -1, 1 become 1, -1, 3, 4 after three swaps, so the first missing positive number is 2.</p>
+          <div class="sheet__steps" aria-hidden="true">${STEPS.map(({ row, moved }) => row.map((value, place) => `<span${moved.includes(place) ? ' class="is-moved"' : ""}>${String(value).replace("-", "&minus;")}</span>`).join("")).join("")}</div>
+          <p class="sheet__note">2 is missing</p>
+        </div>
+        <dl class="sheet__solved">${SOLVED.map(([level, count]) => `
+          <div style="--share: ${(count / SOLVED[0][1]).toFixed(3)}"><dt>${level}</dt><dd>${count}</dd></div>`).join("")}
+        </dl>
+      </div>`,
+  },
 };
+
+function panelHTML({ bar, caption, html }) {
+  return `
+    <figure class="case__shot sheet">
+      <div class="case__browser"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="viewer__count">${escapeHTML(bar)}</span></div>
+      <div class="sheet__body">${html()}</div>
+      <figcaption class="project-card__lead-caption">${escapeHTML(caption)}</figcaption>
+    </figure>`;
+}
 
 function visualHTML(project) {
   if (project.lead) return viewerHTML(project);
-  const draw = VISUALS[project.visual];
-  return draw ? `<div class="case__art" aria-hidden="true">${draw()}</div>` : "";
+  const panel = PANELS[project.panel];
+  return panel ? panelHTML(panel) : "";
 }
 
 function statsHTML(project) {
@@ -526,6 +684,7 @@ function projectCardHTML(project, index) {
         <h3 class="project-card__title case__title" id="${id}-title">${escapeHTML(project.title)}</h3>
         <p class="project-card__description case__desc">${escapeHTML(project.description)}</p>
         ${statsHTML(project)}
+        ${project.steps ? `<ol class="case__steps">${project.steps.map(([when, what]) => `<li><span>${escapeHTML(when)}</span> ${escapeHTML(what)}</li>`).join("")}</ol>` : ""}
         ${tags.length ? `
           <h4 class="visually-hidden">Technologies</h4>
           <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
@@ -825,8 +984,9 @@ window.addEventListener("storage", (event) => {
    REST API with fetch and async/await, checks response.ok and
    reads the JSON. Then:
      - the profile README repository and forks are left out;
-     - repositories are sorted by stars, then by last update;
-     - the first six are shown, with a button for the rest;
+     - my eight most important ones come first (KEY_REPOS), the
+       others follow by stars, then by last update;
+     - those eight are shown, with a button for the rest;
      - a language filter is built from the unique languages.
    While loading, "Loading..." is shown; if the request fails,
    a readable message with a "Try again" button replaces it.
@@ -841,6 +1001,17 @@ const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=10
 const REPOS_PAGE = `https://github.com/${GITHUB_USER}?tab=repositories`;
 const REPOS_TIMEOUT = 10000;
 const NO_LANGUAGE = "Other";
+const KEY_REPOS = [
+  "GiftGenius-AI-Powered-Gift-Website-for-All-",
+  "veritas-ai",
+  "Hackerrank-Orchestrate-sept26-Buy-Or-Wait-",
+  "Scamshield_AI",
+  "frontend-battle-2026-axon-ai",
+  "SpringAndSpringBoot-Projects",
+  "LeetCodeProblems-Java",
+  "MySql_PracticalsAndSolutions",
+];
+const REPOS_SHOWN = 8;
 
 const repoSection = document.querySelector("#repos");
 const repoList = document.querySelector("#repo-list");
@@ -851,6 +1022,7 @@ const repoCount = document.querySelector("#repo-count");
 
 let allRepos = [];
 let repoFilter = "all";
+let reposOpen = false; // the rest is shown too
 
 const repoDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -874,7 +1046,7 @@ function setRepoStatus(html) {
 function repoCardHTML(repo) {
   const name = escapeHTML(repo.name);
   const description = repo.description
-    ? `<p class="repo-card__desc">${escapeHTML(repo.description)}</p>`
+    ? `<p class="repo-card__desc">${escapeHTML(repo.description.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, ""))}</p>`
     : `<p class="repo-card__desc repo-card__desc--none">No description yet</p>`;
   const language = repo.language || NO_LANGUAGE;
   const updated = new Date(repo.updated_at);
@@ -894,6 +1066,11 @@ function repoCardHTML(repo) {
         ${hasDate ? `<div><dt class="visually-hidden">Last updated</dt><dd>Updated <time datetime="${escapeHTML(repo.updated_at)}">${repoDate.format(updated)}</time></dd></div>` : ""}
       </dl>
     </li>`;
+}
+
+function keyRank(repo) {
+  const place = KEY_REPOS.indexOf(repo.name);
+  return place < 0 ? KEY_REPOS.length : place;
 }
 
 function reposForFilter() {
@@ -925,18 +1102,53 @@ function renderRepos() {
   if (!repoList) return;
   const matching = reposForFilter();
 
-  // Every public repository is shown; the dropdown narrows by language.
-  repoList.innerHTML = matching.map(repoCardHTML).join("");
+  const rest = matching.length - REPOS_SHOWN;
+  const shown = reposOpen ? matching : matching.slice(0, REPOS_SHOWN);
+
+  repoList.innerHTML = shown.map(repoCardHTML).join("") + (rest > 0 ? repoMoreHTML(rest) : "");
   repoList.setAttribute("aria-busy", "false");
 
   if (repoCount) {
+    const of = plural(allRepos.length, "repository", "repositories");
     repoCount.textContent = repoFilter === "all"
-      ? `Showing all ${plural(matching.length, "repository", "repositories")}`
-      : `Showing ${matching.length} of ${plural(allRepos.length, "repository", "repositories")} in ${repoFilter}`;
+      ? (shown.length < matching.length ? `My ${shown.length} main repositories of ${matching.length}` : `Showing all ${of}`)
+      : `Showing ${shown.length} of ${of} in ${repoFilter}`;
   }
 }
 
-function showRepoError(error) {
+// The last cell of the grid: opens the rest, or closes it again.
+function repoMoreHTML(rest) {
+  return `
+    <li class="repo-more${reposOpen ? " repo-more--open" : ""}">
+      <button class="repo-more__button" type="button" aria-expanded="${reposOpen}" data-repos-more>
+        ${reposOpen ? "Show fewer repos" : `<strong>+${rest}</strong> More repos`}
+      </button>
+    </li>`;
+}
+
+function toggleRepos() {
+  reposOpen = !reposOpen;
+  renderRepos();
+  // Focus goes to the first new repository, or back to the button.
+  const next = reposOpen
+    ? repoList.querySelectorAll(".repo-card__link")[REPOS_SHOWN]
+    : repoList.querySelector("[data-repos-more]");
+  next?.focus({ preventScroll: reposOpen });
+}
+
+// The list saved every day by tools/sync-profile-data.mjs, for when the
+// API cannot be reached. Null if that fails too.
+async function savedRepos() {
+  try {
+    const response = await fetch("data/repos.json");
+    const data = response.ok ? await response.json() : null;
+    return Array.isArray(data?.repos) && data.repos.length ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+function showRepoError(error, saved = null) {
   let title = "My repositories could not be loaded right now";
   let text = "The connection to GitHub failed. Check your connection and try again.";
 
@@ -953,10 +1165,11 @@ function showRepoError(error) {
     text = "GitHub sent something this page did not expect. Try again in a moment.";
   }
 
+  const savedOn = saved ? new Date(saved.saved) : null;
   setRepoStatus(`
-    <div class="repos__message">
+    <div class="repos__message${saved ? " repos__message--saved" : ""}">
       <p class="repos__message-title">${title}</p>
-      <p>${text}</p>
+      <p>${text}${saved ? ` Below is the list saved on ${repoDate.format(savedOn)}.` : ""}</p>
       <p class="repos__actions">
         <button class="button button--ghost" type="button" data-repos-retry>Try again</button>
         <a class="text-link" href="${REPOS_PAGE}" target="_blank" rel="noopener noreferrer">See them on GitHub<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -971,6 +1184,24 @@ function showReposEmpty() {
       <p>New work will appear here as soon as it is public on GitHub.</p>
       <a class="text-link" href="${REPOS_PAGE}" target="_blank" rel="noopener noreferrer">My GitHub profile<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>`);
+}
+
+// My own repositories (no forks, not the profile page), the main ones first.
+function sortRepos(list) {
+  return list
+    .filter((repo) => repo && typeof repo.name === "string")
+    .filter((repo) => !repo.fork && repo.name.toLowerCase() !== GITHUB_USER.toLowerCase())
+    .sort((a, b) =>
+      keyRank(a) - keyRank(b) ||
+      (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0) ||
+      String(b.updated_at).localeCompare(String(a.updated_at)));
+}
+
+function showRepos() {
+  repoFilter = "all";
+  renderLanguageFilter();
+  if (repoBar) repoBar.hidden = false;
+  renderRepos();
 }
 
 async function loadRepos({ fromRetry = false } = {}) {
@@ -1009,12 +1240,7 @@ async function loadRepos({ fromRetry = false } = {}) {
     }
     if (!Array.isArray(data)) throw new RepoError("data");
 
-    allRepos = data
-      .filter((repo) => repo && typeof repo.name === "string")
-      .filter((repo) => !repo.fork && repo.name.toLowerCase() !== GITHUB_USER.toLowerCase())
-      .sort((a, b) =>
-        (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0) ||
-        String(b.updated_at).localeCompare(String(a.updated_at)));
+    allRepos = sortRepos(data);
 
     // Done loading: the message is removed.
     setRepoStatus("");
@@ -1025,14 +1251,17 @@ async function loadRepos({ fromRetry = false } = {}) {
       return;
     }
 
-    repoFilter = "all";
-    renderLanguageFilter();
-    if (repoBar) repoBar.hidden = false;
-    renderRepos();
+    showRepos();
     if (fromRetry) repoList.querySelector(".repo-card__link")?.focus();
   } catch (error) {
+    // Say what went wrong, and still show the list saved earlier.
+    const saved = await savedRepos();
+    if (saved) {
+      allRepos = sortRepos(saved.repos);
+      showRepos();
+    }
     repoList.setAttribute("aria-busy", "false");
-    showRepoError(error instanceof RepoError ? error : new RepoError("network"));
+    showRepoError(error instanceof RepoError ? error : new RepoError("network"), saved);
     if (fromRetry) repoStatus.querySelector("[data-repos-retry]")?.focus();
   } finally {
     clearTimeout(timer);
@@ -1041,14 +1270,35 @@ async function loadRepos({ fromRetry = false } = {}) {
 
 repoLanguage?.addEventListener("change", () => {
   repoFilter = repoLanguage.value;
+  reposOpen = false;
   renderRepos();
 });
 
 repoSection?.addEventListener("click", (event) => {
   if (event.target.closest("[data-repos-retry]")) loadRepos({ fromRetry: true });
+  if (event.target.closest("[data-repos-more]")) toggleRepos();
 });
 
 loadRepos();
+
+
+/* =========================================================
+   ID CARD
+   The button turns the card over. Only the side that faces the
+   visitor can be read or reached; the other one is inert.
+   ========================================================= */
+const idCard = document.querySelector("[data-idcard]");
+const idFlip = document.querySelector("[data-idcard-flip]");
+if (idCard && idFlip) {
+  const [front, back] = idCard.querySelectorAll(".idcard__face");
+  idFlip.hidden = false;
+  idFlip.addEventListener("click", () => {
+    const over = idCard.classList.toggle("is-over");
+    front.inert = over;
+    back.inert = !over;
+    idFlip.querySelector("span").textContent = over ? "Turn it back" : "Turn the card over";
+  });
+}
 
 
 /* =========================================================
@@ -1065,4 +1315,123 @@ if (marqueeList && !window.matchMedia("(prefers-reduced-motion: reduce)").matche
   copy.querySelectorAll("[data-sync]").forEach((element) => element.removeAttribute("data-sync"));
   marqueeList.replaceWith(track);
   track.append(marqueeList, copy);
+}
+
+
+/* =========================================================
+   7. CONTACT FORM
+   The browser's own bubbles are off (`novalidate`), so every
+   message is ours: it sits beside its field, is tied to it with
+   aria-describedby and says how to fix the problem. A field is
+   checked on submit, and again as it is corrected. An invalid
+   form is never reset.
+
+   A static page cannot send email by itself. With a Formspree form
+   ID in the form's data-formspree the message is posted there;
+   without one the visitor sends it from their own email app, and
+   the message on screen says so.
+   ========================================================= */
+const contactForm = document.querySelector("#contact-form");
+
+const MESSAGE_MIN = 20;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const fieldChecks = {
+  name: (value) => (value ? "" : "Enter your name."),
+  email: (value) => {
+    if (!value) return "Enter your email address, so I can reply.";
+    return EMAIL_PATTERN.test(value) ? "" : "Enter a full email address, like name@example.com.";
+  },
+  message: (value) => {
+    if (!value) return "Write a message.";
+    const missing = MESSAGE_MIN - value.length;
+    return missing > 0 ? `Write ${plural(missing, "more character", "more characters")}. The minimum is ${MESSAGE_MIN}.` : "";
+  },
+};
+
+if (contactForm) {
+  const fields = Object.keys(fieldChecks).map((name) => contactForm.elements.namedItem(name));
+  const messageHint = document.querySelector("#cf-message-hint");
+  const submitButton = contactForm.querySelector("[data-cf-submit]");
+  const formStatus = contactForm.querySelector("[data-cf-status]");
+
+  // Shows or clears one field's error. Returns true when it is valid.
+  const checkField = (field) => {
+    const error = fieldChecks[field.name](field.value.trim());
+    document.querySelector(`#${field.id}-error`).textContent = error;
+    if (error) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+    return !error;
+  };
+
+  const showCount = () => {
+    const { length } = contactForm.elements.namedItem("message").value.trim();
+    messageHint.textContent = length ? `${length} of at least ${MESSAGE_MIN} characters` : `At least ${MESSAGE_MIN} characters`;
+  };
+
+  const showStatus = (kind, text, link) => {
+    formStatus.className = `contact-form__status is-${kind}`;
+    formStatus.textContent = text;
+    if (!link) return;
+    const anchor = document.createElement("a");
+    anchor.className = "button button--ghost";
+    anchor.href = link.href;
+    anchor.textContent = link.text;
+    formStatus.append(anchor);
+  };
+
+  const mailLink = ({ name, email, message }) =>
+    `mailto:shubhambhavar108@gmail.com?subject=${encodeURIComponent(`Message from ${name}, through your portfolio`)}`
+    + `&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
+
+  const clearForm = () => {
+    contactForm.reset();
+    fields.forEach((field) => field.removeAttribute("aria-invalid"));
+    showCount();
+  };
+
+  fields.forEach((field) => {
+    field.addEventListener("input", () => {
+      if (field.name === "message") showCount();
+      if (field.hasAttribute("aria-invalid")) checkField(field);
+    });
+  });
+
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const invalid = fields.filter((field) => !checkField(field));
+    if (invalid.length) {
+      showStatus("error", invalid.length === 1 ? "One field needs a change." : `${invalid.length} fields need a change.`);
+      invalid[0].focus();
+      return;
+    }
+
+    const values = Object.fromEntries(fields.map((field) => [field.name, field.value.trim()]));
+    const formId = contactForm.dataset.formspree;
+
+    if (!formId) {
+      showStatus("success", `Thanks, ${values.name}. Your message is ready. Open it in your email app to send it.`, { href: mailLink(values), text: "Open in email app" });
+      clearForm();
+      return;
+    }
+
+    submitButton.disabled = true;
+    showStatus("busy", "Sending...");
+    try {
+      const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error(`Formspree answered ${response.status}`);
+      showStatus("success", `Thanks, ${values.name}. Your message is sent. I will reply to ${values.email}.`);
+      clearForm();
+    } catch {
+      // Nothing is lost: the form keeps its text and email still works.
+      showStatus("error", "The message could not be sent. Your text is still here. Try again, or send it by email.", { href: mailLink(values), text: "Open in email app" });
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 }

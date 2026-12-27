@@ -10,7 +10,7 @@
 // data/profile.json, with the date they were checked, which the page shows.
 // LinkedIn's profile API is only for approved partners; the page only links to it.
 //
-// Both are then written into the HTML (elements marked data-sync or
+// The figures are then written into the HTML (elements marked data-sync or
 // data-stat), so the page shows current figures before any script runs.
 //
 // usage: node tools/sync-profile-data.mjs            fetch GitHub, then write
@@ -60,9 +60,29 @@ async function fromProfilePage() {
   return [...days.values()];
 }
 
+// The repository list the page falls back to when GitHub's API cannot be
+// reached from the browser (data/repos.json). Only the fields a card shows.
+// Not essential: if it fails, the last saved list stays.
+async function fetchRepos(token) {
+  try {
+    const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`, {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "portfolio-data-sync", ...(token && { Authorization: `bearer ${token}` }) },
+      signal: AbortSignal.timeout(30_000),
+    });
+    const list = await res.json();
+    if (!res.ok || !Array.isArray(list) || !list.length) throw new Error(`GitHub answered ${res.status}`);
+    return list.filter((repo) => !repo.private).map(({ name, description, language, stargazers_count, html_url, updated_at, fork }) =>
+      ({ name, description, language, stargazers_count, html_url, updated_at, fork }));
+  } catch (error) {
+    console.log(`::warning::repository list not refreshed: ${error.message}`);
+    return null;
+  }
+}
+
 // Nothing is written until every step has succeeded (see the end), so a
 // failed fetch or a bad figure leaves the data and the page as they were.
 let fetched = null;
+let repos = null;
 if (!process.argv.includes("--no-fetch")) {
   const token = process.env.GITHUB_TOKEN;
   const list = (token ? await fromApi(token) : await fromProfilePage()).sort((a, b) => a.date.localeCompare(b.date));
@@ -70,6 +90,7 @@ if (!process.argv.includes("--no-fetch")) {
   const bad = list.find((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d.date) || !Number.isInteger(d.count) || d.count < 0 || !(d.level >= 0 && d.level <= 4));
   if (bad) throw new Error(`unexpected day in GitHub's answer: ${JSON.stringify(bad)}`);
   fetched = { user, snapshot: new Date().toISOString().slice(0, 10), days: list.map((d) => [d.date, d.count, d.level]) };
+  repos = await fetchRepos(token);
 }
 
 // The same totals heatmap.js draws for its default range (the last 365 days).
@@ -102,7 +123,8 @@ function checked(name, field) {
   return value;
 }
 const solved = checked("leetcode", "solved");
-const medals = checked("hackerrank", "medals");
+const silver = checked("hackerrank", "silver");
+const bronze = checked("hackerrank", "bronze");
 
 // Replaces the text of every element carrying `marker`, and its data-count
 // or datetime if it has one.
@@ -131,7 +153,9 @@ html = setText(html, 'data-stat="busiest-date"', short(busiest.date));
 html = setText(html, "data-heatmap-snapshot", short(data.snapshot));
 html = setText(html, 'data-sync="github-updated"', short(data.snapshot), undefined, data.snapshot);
 html = setText(html, 'data-sync="leetcode-checked"', short(profile.leetcode.checked), undefined, profile.leetcode.checked);
-html = setText(html, 'data-sync="hackerrank-medals"', number(medals));
+html = setText(html, 'data-sync="hackerrank-medals"', number(silver + bronze));
+html = setText(html, 'data-sync="hackerrank-silver"', number(silver));
+html = setText(html, 'data-sync="hackerrank-bronze"', number(bronze));
 html = setText(html, 'data-sync="hackerrank-checked"', short(profile.hackerrank.checked), undefined, profile.hackerrank.checked);
 html = html.replace(/(data-note="[^"]*?)[\d,]+( LeetCode problems)/, `$1${number(solved)}$2`);
 
@@ -140,7 +164,8 @@ const readme = read("README.md").replace(
   `(${number(solved)} LeetCode problems solved by ${new Date(`${profile.leetcode.checked}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })})`,
 );
 if (fetched) fs.writeFileSync(file("data/contributions.json"), JSON.stringify(fetched) + "\n");
+if (repos) fs.writeFileSync(file("data/repos.json"), JSON.stringify({ saved: fetched.snapshot, repos }) + "\n");
 fs.writeFileSync(file("index.html"), html);
 fs.writeFileSync(file("README.md"), readme);
 
-console.log(`GitHub: ${number(total)} contributions, ${shown[0].date} to ${shown.at(-1).date}; LeetCode: ${number(solved)} (checked ${profile.leetcode.checked}); HackerRank: ${number(medals)} medals (checked ${profile.hackerrank.checked})`);
+console.log(`GitHub: ${number(total)} contributions, ${shown[0].date} to ${shown.at(-1).date}; LeetCode: ${number(solved)} (checked ${profile.leetcode.checked}); HackerRank: ${silver} silver, ${bronze} bronze (checked ${profile.hackerrank.checked})`);

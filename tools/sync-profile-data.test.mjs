@@ -7,8 +7,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root = new URL("..", import.meta.url);
-const FILES = ["index.html", "README.md", "data/profile.json", "data/contributions.json", "tools/sync-profile-data.mjs"];
-const WATCHED = ["index.html", "README.md", "data/contributions.json"];
+const FILES = ["index.html", "README.md", "data/profile.json", "data/contributions.json", "data/repos.json", "tools/sync-profile-data.mjs"];
+const WATCHED = ["index.html", "README.md", "data/contributions.json", "data/repos.json"];
 
 // A GitHub answer built from the stored days, plus one new day.
 const MOCK = `
@@ -29,7 +29,10 @@ const answers = {
   tooFew: () => calendar(days.slice(0, 20)),
   badDay: () => calendar(days.map((d, i) => (i === 5 ? { ...d, contributionCount: -1 } : d))),
 };
-globalThis.fetch = async () => answers[process.env.SCENARIO]();
+const repo = { name: "mock-repo", description: null, language: "Java", stargazers_count: 1, html_url: "https://github.com/x/mock-repo", updated_at: "2099-01-01T00:00:00Z", fork: false, private: false, id: 1 };
+globalThis.fetch = async (url) => (String(url).includes("/repos?")
+  ? (process.env.SCENARIO === "reposDown" ? json(500, { message: "down" }) : json(200, [repo, { ...repo, name: "secret", private: true }]))
+  : (answers[process.env.SCENARIO] ?? answers.ok)());
 `;
 
 function run(scenario, change = () => {}) {
@@ -46,8 +49,9 @@ function run(scenario, change = () => {}) {
   });
   const changed = WATCHED.filter((f) => fs.readFileSync(path.join(dir, f), "utf8") !== before[f]);
   const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  const repos = fs.readFileSync(path.join(dir, "data/repos.json"), "utf8");
   fs.rmSync(dir, { recursive: true, force: true });
-  return { code: res.status, out: res.stdout + res.stderr, changed, html };
+  return { code: res.status, out: res.stdout + res.stderr, changed, html, repos };
 }
 
 const editProfile = (edit) => (dir) => {
@@ -86,5 +90,14 @@ for (const [name, edit] of [
   check("good answer: data and page updated", r.code === 0 && r.changed.includes("data/contributions.json") && r.changed.includes("index.html"), r.out);
   check("good answer: new count and date on the page", r.html.includes('data-sync="leetcode-solved">800<') && r.html.includes('datetime="2020-01-01"'));
   check("old check date: warning shown", /::warning::leetcode was last checked on 2020-01-01/.test(r.out), r.out);
+}
+{
+  const r = run("ok", editProfile((p) => { p.hackerrank.silver = 2; p.hackerrank.bronze = 3; }));
+  check("medals: total, silver and bronze on the page", /hackerrank-medals">5</.test(r.html) && /hackerrank-silver">2</.test(r.html) && /hackerrank-bronze">3</.test(r.html), r.out);
+  check("repository list saved, without private ones", r.repos.includes("mock-repo") && !r.repos.includes("secret"), r.repos.slice(0, 200));
+}
+{
+  const r = run("reposDown");
+  check("repository list down: the old one stays, the rest is updated", r.code === 0 && !r.changed.includes("data/repos.json") && r.changed.includes("data/contributions.json") && /::warning::repository list/.test(r.out), r.out);
 }
 process.exitCode = failed ? 1 : 0;

@@ -2,21 +2,59 @@
 
 A single-page personal portfolio built with **HTML5, CSS3 and plain JavaScript**, with no frameworks, no libraries and no build step. The Inria Serif and IBM Plex Mono fonts are served from the site itself (`fonts/`, SIL Open Font License), so nothing is loaded from another server.
 
-It is my project for the SkillMe web development internship:
+It is my project for the four-week SkillMe full stack development internship, now completed:
 
 - **Week 1:** "Your First Portfolio Page with HTML & CSS"
 - **Week 2:** "Responsive Layout & Project Cards with JavaScript"
 - **Week 3:** "Live GitHub Repos & Dark Mode"
+- **Week 4:** "Contact Form, Accessibility & Going Live"
+
+**Live site:** https://shubham-bhavar.github.io/skillme-portfolio/
 
 ![The portfolio's hero on a desktop screen](docs/screenshots/portfolio-desktop.webp)
 
 ## Sections
 
-Home · Numbers · About · Activity (GitHub heatmap) · Projects · My GitHub repos (live) · Skills · Achievements & coding profiles · Experience & education · Contact
+Home · Numbers · Check a role · About · Activity (GitHub heatmap) · Projects · My GitHub repos (live) · Skills · Achievements & coding profiles · Experience & education · Contact
 
-Every link in the navigation jumps to its section, with smooth scrolling. A Download CV button in the hero and in Contact downloads my one-page CV as a PDF. Achievements are split into hackathon rankings, a scholarship, coding profiles (with my HackerRank skill badges: Java, 5 stars, gold; SQL, 3 stars, silver) and certificates, including the HackerRank Java (Basic) skill certificate with a link to verify it.
+Every link in the navigation jumps to its section, with smooth scrolling. A Download CV button in the hero and in Contact downloads my one-page CV as a PDF. Achievements are split into hackathon rankings, a scholarship, coding profiles (with my HackerRank medals: 1 silver, 2 bronze; and skill badges: Java, 5 stars, gold; SQL, 3 stars, silver) and certificates, including the HackerRank Java (Basic) skill certificate with a link to verify it.
 
-**Live site:** https://shubham-bhavar.github.io/skillme-portfolio/
+## Week 4: contact form, accessibility and going live
+
+Week 4 finishes the site: a validated contact form, an accessibility pass, and controls that make the page something to use, not only to read. The form is section 7 of [`script.js`](script.js); the rest is in [`interactive.js`](interactive.js).
+
+| Role check | Contact form |
+| --- | --- |
+| ![The role check: a sample Java backend role on the left, and on the right "11 of 13 skills are here" with a project beside each skill](docs/screenshots/portfolio-role-check.webp) | ![The contact form showing an error beside each invalid field](docs/screenshots/portfolio-contact.webp) |
+
+### Contact form
+
+- Name, email and message, each with its own `<label>`.
+- On submit the page does not reload (`event.preventDefault()`). It checks that nothing is empty, that the email has a valid format and that the message has at least 20 characters (spaces around it do not count).
+- Each error sits beside its field, says how to fix it, and is tied to the field with `aria-describedby` and `aria-invalid`. Focus moves to the first invalid field, and the text you typed stays.
+- An error clears as soon as the field is corrected.
+- A valid form shows a success message in an `aria-live="polite"` area and resets.
+- **What happens to the message:** a static page cannot send email by itself. Without a Formspree form ID, the success message offers a button that opens the message in your email app, and says so. To receive messages directly, create a form on [Formspree](https://formspree.io) and put its ID in `data-formspree` on the form in `index.html`; the page then posts to it, and keeps your text if sending fails.
+
+### Interactive features
+
+- **Check a role, for recruiters:** paste a job description, or try a sample role. It lists the skills the role asks for that are on this page, each with the project that shows it, then the ones I know without a project here, the ones I am learning, and the ones I have not shown yet. It runs in the browser: nothing pasted is sent or stored.
+- **The desk is a menu:** five 3D tiles open Activity, Projects, Skills, the role check and the terminal. Rings on the desk open my repositories (laptop), experience (notebook) and Contact (coffee), and switch the lamp.
+- **A working terminal:** open it with its tile, then type `help`, `projects`, `open giftgenius`, `skills docker` or `theme`. The up arrow recalls earlier commands; Escape closes it.
+- The moving row of highlights stops under the mouse and when it is reached with Tab.
+
+### Accessibility
+
+- Everything works with Tab and Enter alone, and every stop shows its focus.
+- Form fields have at least 3 : 1 contrast at their edges, and all text meets WCAG AA.
+- Lighthouse, on a local server on 25 December 2026: **Accessibility 100, Best Practices 100, SEO 100**, on mobile and desktop.
+
+### What I learned
+
+- Turning off the browser's own form bubbles (`novalidate`) means taking on their job: naming the problem, moving the focus and telling screen readers.
+- An error message has to say what to do next, not only that something is wrong.
+- Matching words in a job description is harder than it looks: "Java" is inside "JavaScript", and "C" is also a vitamin. Each skill needed its own pattern and a test.
+- A picture can be decoration and a menu at the same time: the drawing stays hidden from screen readers, and real links and buttons sit on top of it.
 
 ## Week 3: live GitHub repos and dark mode
 
@@ -24,17 +62,18 @@ Week 3 connects the page to real data and adds a second theme. Both are in [`scr
 
 | My GitHub repos, Dark Calm Teal | My GitHub repos, Light |
 | --- | --- |
-| ![The My GitHub repos section in the dark theme: a language dropdown, "Showing all 19 repositories" and the first repository cards](docs/screenshots/portfolio-repos-dark.webp) | ![The same section in the light theme](docs/screenshots/portfolio-repos-light.webp) |
+| ![The My GitHub repos section in the dark theme: a language dropdown, my eight main repositories and a "+11 More repos" button](docs/screenshots/portfolio-repos-dark.webp) | ![The same section in the light theme](docs/screenshots/portfolio-repos-light.webp) |
 
 ### Features
 
-- **My GitHub repos:** a section between Projects and Skills that loads my public repositories from the GitHub REST API each time the page opens. It shows all of my public repositories (19 today, forks and the profile README left out), with a language dropdown to narrow them.
+- **My GitHub repos:** a section between Projects and Skills that loads my public repositories from the GitHub REST API each time the page opens. It shows my eight most important ones; "More repos" opens the rest (19 in all today, forks and the profile README left out), and a language dropdown narrows them.
 - **Repository cards:** name, description (or "No description yet"), main language (or "Not set"), star count, last update and a link to the repository. The whole card is the link.
-- **Sorting:** most starred first, then the most recently updated. My profile README repository and forks are left out.
+- **Sorting:** my eight main repositories first (`KEY_REPOS` in `script.js`), then the most starred, then the most recently updated.
 - **States:**
   - "Loading..." until the data arrives, then removed;
   - a readable error message with a "Try again" button and a link to my GitHub if the request fails;
   - its own message when GitHub's hourly limit is reached;
+  - under any of these messages, my list as last saved (`data/repos.json`, refreshed daily), with its date, so a visitor never meets an empty section;
   - a message when there are no public repositories.
 - **Language filter (stretch goal):** a dropdown built from the unique `language` values, with a count for each ("Java (6)").
 - **Dark mode toggle:** Dark Calm Teal is the default. The round button at the end of the header switches to a light theme and back, and the choice is saved in `localStorage`, so it survives a refresh.
@@ -89,7 +128,7 @@ Both themes meet WCAG AA: the lowest text contrast measured is 5.00 : 1 in dark 
   - Enter and Space on the toggle, and blocked storage;
   - "Loading...", and four kinds of failure;
   - Try again, the empty state and the language filter;
-  - every repository shown, the language filter, escaping, keyboard focus, and the toggle beside the open phone menu.
+  - the first eight and the rest, the language filter, escaping, keyboard focus, and the toggle beside the open phone menu.
 - **Week 2 suite:** still passes at 375px, 390px, 768px, 1024px and 1440px, with and without reduced motion.
 - **Dark theme:** pixel-compared with the page before Week 3; nothing changed outside the header.
 
@@ -150,20 +189,23 @@ HTML5, CSS3 (custom properties, Flexbox, Grid, media queries) and plain JavaScri
 
 The full design system (colour roles, type, layout, components and motion rules) is in [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md). The layout and motion were inspired by Sushmita Dasari's portfolio; the code is written for this site, in its own colours and with its own content.
 
-- **An isometric developer studio:** the whole page is one room seen from one fixed angle.
-  - The hero is a desk built from CSS 3D boxes, with no images and no library: a walnut desk lit by a lamp, a monitor showing real code from this site (`loadRepos()`) in an editor, a keyboard and mouse, a laptop showing a commit grid, books, a mug, a notebook and a terminal window in front.
-  - The terminal types real commands once (`whoami`, `ls projects/`, `grep solved data/profile.json`, whose count is the synced LeetCode figure), then rests.
-  - The desk turns up to 4° towards the mouse.
-  - Only the desk is 3D. Everything people read sits on flat cards with one hairline border and one soft shadow; text is never on a tilted plane.
-  - The signature square is now a small teal **cube**: on the role line, "Real data", every section number, the current navigation link and the timeline milestones.
-- **The room:** the desk stands in the corner of a small isometric studio built from the same CSS 3D planes: a wood floor and rug, two walls with a night window (a day sky in the light theme), a framed silver medal, a shelf of books and a framed commit grid, and a plant in the corner.
-- **Boot screen, once per visit (about 1.6 s):** a teal cube assembles, `./run shubham-bhavar` types, my name and role rise, a row of commit squares fills to 100%, then the screen switches off into a teal line and the studio is behind it. A key or a tap ends it; reduced motion skips it.
-- **Results band:** a slow, looping row of my results along the bottom of the hero, with a scroll cue beside it. It pauses under the pointer, on focus and off screen, and stays still with reduced motion.
-- **Studio entrance, once per visit:** after the boot screen, the text appears while the floor appears, the legs rise, the desk settles, the monitor stands up and the laptop opens (about 2.6 s). Skip intro, Escape or scrolling ends it at once; later pages of the visit skip it.
-- **Portrait on the studio wall:** my photo in an arched frame, in About, beside the introduction. It tilts slightly under the mouse.
-- **About, pinned:** the four principles are notes taped to the wall at slightly different angles and heights; my education is a student ID card on a lanyard (photo, aggregate, graduation year, SSC result); interests are weighted, the main ones larger.
+- **A 3D desk that stands on the page:** the hero shows a 3D illustration of me at my desk. Its wall is cut away, so there is no box around it, and it has its own light for day and for night. The illustration was made with an AI image tool; my real photo is in About and on the ID card.
+  - A small depth map (1 KB) and a few lines of WebGL shift near things more than far ones as the mouse moves. No library. Without a mouse, WebGL or motion it is a plain picture.
+- **One 3D object per section:** a clipboard, a commit skyline, a parcel, a folder, keycaps, a trophy, a graduation cap and an envelope, always in the same place beside the heading. Each is a strip of 13 rendered angles, so it turns as the page scrolls. I render them from code in the colours of the desk.
+- **Cards with depth:** they swing up once as they arrive and lean up to 3° towards the mouse. One hairline border and one soft shadow each.
+- **The signature:** a small teal cube on the role line, "Real data", every section number, the current navigation link and the timeline milestones.
+- **The opening, once per visit (about 2.5 s):** my SB logo writes itself stroke by stroke, gains depth and turns in 3D, then flies down and lands exactly on the SB of the laptop in the desk picture. The lamp comes on and my name rises. A key, a tap or scrolling ends it at once; later pages of the visit and reduced motion skip it. It is SVG and transforms in `opening.js`, with no library.
+- **Results band:** a slow, looping row of my results along the bottom of the hero, with a vertical scroll cue beside it. It pauses under the pointer, on focus and off screen, and stays still with reduced motion.
+- **The first screen:** my role and "Open to internships" in one short line, then my name, one sentence and two buttons. On phones the desk comes straight after the name, so the first screen shows it.
+- **Link preview:** sharing the address shows a card with my name and desk (`images/social-card.jpg`).
+- **Portrait:** my photo in an arched frame, in About, beside the introduction. It tilts slightly under the mouse.
+- **About, pinned:** the four principles are notes taped to the wall. Beside "What I want to work on", with a project as proof for each point, hangs my student ID card: a real solid with a readable barcode of my name. A button turns it over; the back has a QR code that opens this page on a phone.
+
+  ![My student ID card on its lanyard, beside three points I want to work on, each with a link to a project](docs/screenshots/portfolio-about.webp)
+
 - **Core stack first:** Java, Spring Boot, MySQL, React and Python as five large keys, each with where it is proven, above the full skill panels.
 - **Screenshot viewer:** every screenshot of a project in one viewer: the large picture, a row of thumbnails (arrow keys move between them) and previous and next buttons. The picture opens full size in a dialog, with the arrow keys and Escape.
+- **Real pictures for every project:** ScamShield AI, Axon AI and this portfolio have screenshots of the running apps (ScamShield ran on my computer with its built-in rules, without the paid API). Buy or Wait and DSA have no screen, so they show real output: one balance forecast from the contest data, and one of my Java solutions with the number of files in the repository.
 - **On scroll:** sections rise in, numbers count up once, project screenshots wipe open, the experience line draws itself and the footer signature writes itself. The header hides while you scroll down and returns on the way up.
 - **Dark Calm Teal:** a near-black charcoal page (`#080B10`) with darker cards and quiet borders, and one teal accent (`#35C9AC`) kept for buttons, links, active states and small highlights. The background is still: no grids, no coloured glows and no light that follows the mouse. Section headlines are in one colour.
 - **Light theme:** the same page on off-white (`#F6F8FA`) with white cards and a deeper teal (`#0A7563`) that reads as text on light surfaces. Layout, type and motion are the same in both themes.
@@ -174,7 +216,7 @@ The full design system (colour roles, type, layout, components and motion rules)
   - underlines that draw in
 - **Small touches:** skills that tell you which project used them, and every coding profile (GitHub, LeetCode, HackerRank, LinkedIn) one click from the hero and the contact section.
 - **Commit log:** my real GitHub contributions for the last year as a heatmap ([`heatmap.js`](heatmap.js), data in `data/contributions.json`), with the arrow keys to move between days.
-- **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once: no entrance, the terminal fully typed, the drawings on their final frame. On touch screens and with reduced motion there is no custom cursor, tilt or magnetic pull. On phones the terminal sits below the desk. Nothing loops: the terminal types once and each project drawing plays once when it comes into view. All pointer effects share one listener and one animation loop that stops when nothing moves. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
+- **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once: no entrance, the terminal fully typed, the forecast fully drawn. On touch screens and with reduced motion there is no custom cursor, tilt or magnetic pull. On phones the terminal sits below the desk. Nothing loops: the terminal types once and the forecast draws once when it comes into view. All pointer effects share one listener and one animation loop that stops when nothing moves. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
 
 ## What it uses
 
@@ -182,9 +224,9 @@ The full design system (colour roles, type, layout, components and motion rules)
 - **CSS variables:** fonts, spacing, radius and transitions are defined once in `:root`. Colours are defined twice, the light values on `:root` and the dark values on `body.dark`, and everything else reads them, so one class switches the theme.
 - **Flexbox:** the navigation bar, the filter buttons, buttons and tag lists.
 - **Hover states:** skills, contact cards and links rise or shift slightly with `transform` and a `transition`.
-- **CSS Grid:** the hero, the project rows, the heatmap, the skill panels, the award cards and the ID card.
+- **CSS Grid:** the hero, the project rows, the heatmap, the skills table, the award cards and the ID card.
 - **Responsive layout:** mobile first, with media queries at 40rem, 48rem, 64rem and 72rem.
-- **Modern CSS:** 3D transforms with `preserve-3d` for the desk, `clip-path` wipes, cubes and the circular menu, scroll-driven animation for the progress bar and the desk, and `mix-blend-mode` for the portrait.
+- **Modern CSS:** 3D transforms with `preserve-3d` for the tiles and rings in front of the desk, `clip-path` wipes, cubes and the circular menu, scroll-driven animation for the progress bar and the desk, and `mix-blend-mode` for the portrait.
 - **Accessibility:**
   - a skip link
   - visible keyboard focus
@@ -199,12 +241,15 @@ skillme-portfolio/
 ├── index.html
 ├── style.css                # tokens, layout, components, all animations
 ├── script.js                # menu, projects array, renderProjects(), filters (Week 2);
-│                            # theme toggle, loadRepos() (Week 3)
-├── motion.js                # opening, reveals, count-ups, header, pointer effects
+│                            # theme toggle, loadRepos() (Week 3); contact form (Week 4)
+├── interactive.js           # the lamp, the terminal, the role check (Week 4)
+├── opening.js               # the opening: the SB logo lands on the laptop
+├── motion.js                # reveals, count-ups, header, pointer effects
 ├── heatmap.js               # the GitHub contribution heatmap (loaded when near)
 ├── data/
 │   ├── contributions.json   # snapshot of my public GitHub calendar
-│   └── profile.json         # LeetCode and HackerRank figures, checked by hand
+│   ├── repos.json           # my public repositories, shown when the GitHub API fails
+│   └── profile.json         # LeetCode and HackerRank figures, entered by hand
 ├── tools/
 │   ├── sync-profile-data.mjs   # refreshes the data and the figures in index.html
 │   └── sync-profile-data.test.mjs   # failure tests: node tools/sync-profile-data.test.mjs
@@ -222,22 +267,28 @@ skillme-portfolio/
     ├── logo-sb.webp         # SB monogram in the header
     ├── favicon-48.png       # browser tab icon
     ├── apple-touch-icon.png # home-screen icon
-    ├── profile.webp         # the portrait in the hero (profile.jpg is the original)
+    ├── profile.webp         # the portrait (profile.jpg is the original)
+    ├── studio/              # the desk (day, night, depth map) and its tiles
+    ├── objects/             # the section objects, 13 angles each
+    ├── social-card.jpg      # the picture shown when the link is shared
     ├── certifications/      # hackathon and skill certificates
     └── projects/
         ├── giftgenius/      # GiftGenius screenshots
-        └── geni-ai/         # GENI AI screenshots
+        ├── geni-ai/         # GENI AI screenshots
+        ├── scamshield-ai/   # ScamShield AI screenshots
+        ├── axon-ai/         # Axon AI screenshots
+        └── portfolio/       # screenshots of this site
 ```
 
 ## Screenshots
 
 | Projects | Phones |
 | --- | --- |
-| ![The Projects section on desktop with the JavaScript / Frontend filter active, showing 2 of 7 projects, with Live demo and GitHub buttons](docs/screenshots/portfolio-projects.webp) | ![Three phone screens: the hero, the open hamburger menu and the projects filtered to Python / AI](docs/screenshots/portfolio-mobile.webp) |
+| ![The Projects section on desktop with the JavaScript / Frontend filter active, showing 2 of 7 projects, with Live demo and GitHub buttons](docs/screenshots/portfolio-projects.webp) | ![Three phone screens: the first screen with the name and 3D desk, the role check and the contact form](docs/screenshots/portfolio-mobile.webp) |
 
 | Light theme | Light theme on phones |
 | --- | --- |
-| ![The hero in the light theme on a desktop screen](docs/screenshots/portfolio-light.webp) | ![Three phone screens in the light theme: the hero, the My GitHub repos section and the open menu](docs/screenshots/portfolio-mobile-light.webp) |
+| ![The hero in the light theme on a desktop screen](docs/screenshots/portfolio-light.webp) | ![Three phone screens in the light theme: the hero, the skills section and the open menu](docs/screenshots/portfolio-mobile-light.webp) |
 
 ## Run it
 
@@ -245,7 +296,7 @@ No build step is needed. Open `index.html` in any modern browser, or serve the f
 
 ## Profile data
 
-The GitHub figures (the heatmap and its totals) refresh every day: the `Refresh profile data` workflow reads the contribution calendar through GitHub's GraphQL API and commits any change. It can also be run by hand from the Actions tab.
+The GitHub figures (the heatmap and its totals) refresh every day: the `Refresh profile data` workflow reads the contribution calendar and my repository list through GitHub's official API and commits any change. It can also be run by hand from the Actions tab.
 
 LeetCode and HackerRank have no public profile API, and their terms and robots.txt rule out scraping; LinkedIn's profile API is only for approved partners. So the LeetCode count and the HackerRank medals are checked by hand, and the page shows the date they were checked. To update one, edit the figure and its `checked` date in `data/profile.json`: on GitHub the workflow writes it into the page; locally, run `node tools/sync-profile-data.mjs --no-fetch`. If a hand-checked figure is more than 30 days old, the daily run shows a warning. LinkedIn is linked, with no figures.
 
