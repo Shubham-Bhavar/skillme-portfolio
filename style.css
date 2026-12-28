@@ -1122,9 +1122,7 @@ body:not(.dark) .theme-toggle__icon--sun { display: none; }
   .heatmap__grid { --cell: clamp(11px, round(down, (100cqi - 3.5rem) / var(--weeks, 53) - var(--gap), 1px), 17px); }
 }
 .heatmap__row { display: contents; }
-.heatmap__day {
-  width: var(--cell);
-  height: var(--cell);
+.heatmap__day { /* its size comes from the grid */
   border-radius: 3px;
   background: rgb(var(--text-rgb) / 0.05);
   transition: transform 0.2s var(--ease);
@@ -1177,6 +1175,7 @@ body:not(.dark) .theme-toggle__icon--sun { display: none; }
     animation: cell-in 0.5s var(--ease) backwards;
     animation-delay: calc(var(--c) * 14ms);
   }
+  .heatmap.is-in .is-still .heatmap__day:not(.heatmap__day--empty) { animation: none; }
 }
 
 
@@ -2325,14 +2324,14 @@ button.skill[aria-pressed="true"] { border-color: var(--accent); background: var
 
   /* Cards swing up from a lying position, and lean a little towards the
      pointer (--rx, --ry, set by motion.js). */
-  .js :is(.numbers__item, .award, .panel, .certs, .timeline__item, .fit__result, .heatmap, .keycap)[data-reveal] {
+  .js :is(.numbers__item, .award, .flip, .panel, .certs, .timeline__item, .fit__result, .heatmap, .keycap)[data-reveal] {
     transform: perspective(1100px) translateY(2.5rem) rotateX(18deg);
     transform-origin: 50% 100%;
   }
-  .js :is(.numbers__item, .award, .panel, .certs, .timeline__item, .fit__result, .heatmap, .keycap)[data-reveal].is-in {
+  .js :is(.numbers__item, .award, .flip, .panel, .certs, .timeline__item, .fit__result, .heatmap, .keycap)[data-reveal].is-in {
     transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
-  .js :is(.numbers__item, .award, .panel, .certs)[data-reveal].is-tilting { transition-duration: 0.3s; transition-delay: 0s; }
+  .js :is(.numbers__item, .award, .flip, .panel, .certs)[data-reveal].is-tilting { transition-duration: 0.3s; transition-delay: 0s; }
   .repo-card { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
   /* Project rows: the picture wipes open, the text follows. Rows that
@@ -3512,6 +3511,7 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   /* The desk starts at the end of the text, wherever its own column
      begins: the text column is 0.85185 of this one, plus the gap. */
   .hero { overflow: visible; }
+  .hero-track { overflow-x: clip; } /* its small tiles may reach past the page */
   .studio { width: min(63vw, 66rem); margin-inline: calc(min(28rem, 28vw) - 85.185% - 2rem) 0; }
   .hero__intro, .hero__links { max-width: min(27rem, 36vw); }
 }
@@ -3851,3 +3851,551 @@ textarea.field__input { resize: vertical; }
   .keycap__name { font-size: 1.5rem; }
   .keycap:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+
+/* =========================================================
+   26. CINEMA
+   The large movements (cinema.js and portal.js). One curve, one idea:
+   you move into something, and back out the same way.
+   a. View transitions   d. Hero zoom
+   b. The portal         e. About, liquid
+   c. Case study         f. Achievement cards
+   ========================================================= */
+:root { --ease-cine: cubic-bezier(0.62, 0.02, 0.18, 1); }
+
+/* --- a. View transitions ---
+   html[data-vt] says which one is playing. */
+::view-transition { background: #080B10; }
+[data-vt] :is(.cursor-dot, .cursor-ring, .cursor-pulse) { display: none; }
+[data-vt] .site-nav { transition: none; }
+
+/* Circle: the new section opens from the click, over the old one. */
+[data-vt="circle"] .site-header { view-transition-name: site-header; }
+:is([data-vt="circle"], [data-vt="portal-next"])::view-transition { background: var(--bg); }
+:is([data-vt="circle"], [data-vt="portal-next"], [data-vt="portal-leave"])::view-transition-image-pair(root) { isolation: auto; }
+:is([data-vt="circle"], [data-vt="portal-next"], [data-vt="portal-leave"])::view-transition-old(root),
+:is([data-vt="circle"], [data-vt="portal-next"], [data-vt="portal-leave"])::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+:is([data-vt="circle"], [data-vt="portal-next"])::view-transition-old(root) { animation: vt-recede 0.8s var(--ease-cine) both; }
+:is([data-vt="circle"], [data-vt="portal-next"])::view-transition-new(root) { animation: vt-circle 0.8s var(--ease-cine) both; }
+[data-vt="portal-leave"]::view-transition-old(root) { z-index: 1; animation: vt-circle 0.65s var(--ease-cine) reverse both; }
+@keyframes vt-circle {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+@keyframes vt-recede { to { opacity: 0.35; transform: scale(0.96); } }
+
+/* Portal: the card's frame grows to the whole screen like a doorway,
+   the picture and the title travel to their places inside it, and the
+   page behind falls back into the dark. */
+:is([data-vt="portal-open"], [data-vt="portal-close"])::view-transition-group(*) {
+  animation-duration: 0.75s;
+  animation-timing-function: var(--ease-cine);
+}
+:is([data-vt="portal-open"], [data-vt="portal-close"])::view-transition-old(root),
+:is([data-vt="portal-open"], [data-vt="portal-close"])::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+[data-vt="portal-open"]::view-transition-old(root) { animation: vt-fall 0.5s var(--ease-cine) both; }
+[data-vt="portal-open"]::view-transition-new(root) { display: none; }
+[data-vt="portal-close"]::view-transition-old(root) { display: none; }
+[data-vt="portal-close"]::view-transition-new(root) { animation: vt-fall 0.6s var(--ease-cine) 0.15s reverse both; }
+@keyframes vt-fall { to { opacity: 0; transform: scale(1.06); } }
+
+::view-transition-group(case-frame) { overflow: clip; }
+[data-vt="portal-open"]::view-transition-group(case-frame) { border-radius: 0; }
+[data-vt="portal-open"]::view-transition-image-pair(case-frame),
+[data-vt="portal-close"]::view-transition-image-pair(case-frame) { overflow: clip; background: #080B10; }
+[data-vt="portal-open"]::view-transition-image-pair(case-frame) { animation: vt-corners 0.75s var(--ease-cine) both; }
+[data-vt="portal-close"]::view-transition-image-pair(case-frame) { animation: vt-corners 0.75s var(--ease-cine) reverse both; }
+@keyframes vt-corners { from { border-radius: 20px; } to { border-radius: 0; } }
+::view-transition-old(case-frame),
+::view-transition-new(case-frame) { width: 100%; height: 100%; mix-blend-mode: normal; }
+/* The full screen keeps its own size inside the moving frame. */
+[data-vt="portal-open"]::view-transition-old(case-frame) { object-fit: cover; object-position: 50% 0; animation: vt-out 0.35s ease both; }
+[data-vt="portal-open"]::view-transition-new(case-frame) { object-fit: none; object-position: 50% 0; animation: vt-in 0.35s ease both; }
+[data-vt="portal-close"]::view-transition-old(case-frame) { object-fit: none; object-position: 50% 0; animation: vt-out 0.4s ease 0.2s both; }
+[data-vt="portal-close"]::view-transition-new(case-frame) { object-fit: cover; object-position: 50% 0; animation: vt-in 0.4s ease 0.3s both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+::view-transition-old(case-picture),
+::view-transition-new(case-picture) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+::view-transition-old(case-title),
+::view-transition-new(case-title) { width: auto; height: 100%; }
+
+/* --- b. The portal ---
+   Always dark, in both themes: the site's own dark colours. */
+.portal {
+  color-scheme: dark;
+  --bg: #080B10;
+  --bg-2: #0D121A;
+  --surface: #121923;
+  --surface-2: #18212C;
+  --text: #E8EDF2;
+  --text-2: #9AA6B2;
+  --muted: #858F9B;
+  --accent: #35C9AC;
+  --accent-hi: #5ED6BE;
+  --accent-soft: rgb(53 201 172 / 0.1);
+  --accent-line: rgb(53 201 172 / 0.35);
+  --on-accent: #080B10;
+  --warn: #F08A7E;
+  --line: rgb(38 52 61 / 0.6);
+  --line-2: #26343D;
+  --bg-rgb: 8 11 16;
+  --accent-rgb: 53 201 172;
+  --shadow-rgb: 0 0 0;
+  --shadow-k: 1;
+  --accent-side: #29A890;
+  --accent-edge: #1E8A76;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--text);
+}
+.portal::backdrop { background: none; }
+html.case-open { overflow: hidden; } /* set in portal.js */
+
+.portal__bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4rem;
+  padding-inline: var(--edge);
+  border-bottom: 1px solid var(--line);
+  background: rgb(var(--bg-rgb) / 0.94);
+}
+.portal__where { color: var(--muted); font-family: var(--mono); font-size: 0.8125rem; }
+.portal__count { margin-left: 0.5rem; color: var(--text-2); }
+.portal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.portal__close:hover { background: var(--surface-2); }
+.portal__close kbd {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.6875rem;
+}
+@media (pointer: coarse) { .portal__close kbd { display: none; } }
+.portal__progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+@supports (animation-timeline: scroll()) {
+  .portal__progress { animation: grow-x linear both; animation-timeline: scroll(nearest); }
+}
+
+/* --- c. Case study --- */
+.portal__page { padding: clamp(2.5rem, 6vh, 4.5rem) var(--edge) 0; }
+.portal__head { display: grid; gap: 1rem; }
+.portal__kind { color: var(--muted); font-family: var(--mono); font-size: 0.8125rem; }
+.portal__title {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.portal__title:focus { outline: none; }
+.portal__intro { display: grid; gap: 1.5rem; margin-top: 0.75rem; }
+.portal__lead { max-width: 40rem; color: var(--text-2); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; }
+.portal .project-card__links { margin-top: 0; }
+
+.portal__picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-lg);
+  outline: 1px solid var(--line-2);
+  outline-offset: -1px;
+  background: var(--surface-2) center / contain no-repeat;
+  cursor: zoom-in;
+}
+.portal__picture:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.portal__image { width: 100%; height: 100%; object-fit: contain; }
+.portal__picture--sheet { aspect-ratio: auto; background: var(--surface); cursor: auto; }
+.portal__picture--sheet .sheet__body { padding: clamp(1.5rem, 4vw, 3rem); }
+.portal__picture--sheet .sheet__chart { height: clamp(13rem, 40vh, 22rem); }
+.portal__caption { margin-top: 0.875rem; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+
+.portal__why { display: grid; gap: 2.5rem; margin-top: clamp(4rem, 9vh, 7rem); }
+.portal__why p { margin-top: 1rem; font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); font-weight: 300; line-height: 1.45; letter-spacing: -0.01em; }
+
+.study { display: grid; gap: 1.75rem; margin-top: clamp(4rem, 9vh, 6.5rem); padding-top: 2rem; border-top: 1px solid var(--line-2); }
+.study__title { color: var(--text); font-size: 1.5rem; font-weight: 400; line-height: 1.2; letter-spacing: -0.015em; }
+.portal__why .study__title { color: var(--accent); }
+.study__text { max-width: 40rem; color: var(--text-2); font-size: 1.0625rem; }
+.study .project-card__tech-list { margin-top: 0; }
+.study .project-card__tech { padding: 0.375rem 0.75rem; font-size: 0.8125rem; }
+
+.features { display: grid; gap: 2rem 2.5rem; }
+.features dt, .pairs dt { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.01em; }
+.features dd, .pairs dd { margin-top: 0.375rem; color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+.pairs { display: grid; }
+.pairs > div { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.pairs > div:first-child { padding-top: 0; border-top: 0; }
+.pairs > div:last-child { padding-bottom: 0; }
+
+/* The architecture: one line from the visitor down, a cube for each
+   step. The step that matters most says why. */
+.flow { position: relative; }
+.flow__step {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0 2rem 2.25rem;
+}
+.flow__step:last-child { padding-bottom: 0; }
+.flow__step::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0.375rem;
+  width: 0.875rem;
+  height: 1rem;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: conic-gradient(from -60deg, #2C3A45 0 120deg, #1A242D 0 240deg, #222E38 0);
+}
+.flow__step.is-key::before { background: conic-gradient(from -60deg, var(--accent) 0 120deg, var(--accent-edge) 0 240deg, var(--accent-side) 0); }
+.flow__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.4375rem - 0.5px);
+  top: 1.375rem;
+  bottom: -0.375rem;
+  width: 1px;
+  background: var(--line-2);
+}
+.flow__name { font-size: 1.1875rem; line-height: 1.45; letter-spacing: -0.01em; }
+.flow__what { color: var(--text-2); font-size: 1rem; line-height: 1.6; }
+.flow__key { margin-top: 0.25rem; color: var(--accent); font-size: 1rem; line-height: 1.5; }
+.flow__parts { display: flex; flex-wrap: wrap; align-content: start; gap: 0.25rem 1rem; color: var(--muted); font-family: var(--mono); font-size: 0.8125rem; line-height: 1.75; }
+
+.screens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 1.5rem; }
+.screens button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  cursor: zoom-in;
+  transition: border-color 0.25s;
+}
+.screens button:hover { border-color: var(--accent-line); }
+.screens__image { width: 100%; height: 100%; object-fit: contain; }
+.screens p { margin-top: 0.75rem; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+
+.portal__foot { display: grid; gap: 1.5rem; margin-top: clamp(4rem, 9vh, 6.5rem); padding-block: 2rem clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--line-2); }
+.portal__source { color: var(--muted); font-size: 0.9375rem; }
+.portal__next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(1.5rem, 5vh, 3rem);
+  color: var(--text);
+  text-decoration: none;
+}
+.portal__next span { grid-column: 1 / -1; color: var(--muted); font-family: var(--mono); font-size: 0.8125rem; }
+.portal__next strong { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.035em; transition: color 0.25s; }
+.portal__next .icon { width: clamp(2rem, 4vw, 3rem); height: clamp(2rem, 4vw, 3rem); margin-bottom: 0.375rem; stroke-width: 1; color: var(--accent); transition: translate 0.4s var(--ease); }
+.portal__next:hover strong { color: var(--accent); }
+.portal__next:hover .icon { translate: 0.5rem 0; }
+
+@media (min-width: 40rem) {
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .portal__intro { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4rem; }
+  .portal .portal__head .project-card__links { justify-content: flex-end; max-width: 24rem; }
+  .portal__head .project-card__note { text-align: right; }
+  .portal__why { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem; }
+  .study { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4rem; }
+  .pairs > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2.5rem; }
+  .pairs dd { margin-top: 0.125rem; }
+  .flow__step { grid-template-columns: 11rem minmax(0, 1fr) 13rem; gap: 2rem; }
+}
+/* The text arrives after the picture has set off; further down each
+   part rises as it is reached. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-entering [data-enter] { animation: hero-in 0.7s var(--ease) calc(0.28s + var(--e) * 80ms) both; }
+  @supports (animation-timeline: view()) {
+    .portal [data-rise] { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 9rem; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
+
+/* On the card: the picture opens the case, its small button the
+   full-size screenshot. */
+.case__title { width: fit-content; }
+.js .case :is(.case__title, .sheet) { cursor: pointer; }
+.viewer__screen { position: relative; }
+.viewer__stage { cursor: pointer; }
+.viewer__zoom {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: rgb(8 11 16 / 0.78);
+  color: #E8EDF2;
+  opacity: 1;
+  cursor: zoom-in;
+  transition: background-color 0.2s, color 0.2s;
+}
+.viewer__zoom:hover { background: #080B10; color: #35C9AC; }
+.viewer__hint {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 10px;
+  background: rgb(8 11 16 / 0.86);
+  color: #E8EDF2;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  opacity: 0;
+  translate: 0 0.375rem;
+  transition: opacity 0.25s, translate 0.35s var(--ease);
+}
+.viewer__stage:hover .viewer__hint,
+.viewer__stage:focus-visible .viewer__hint { opacity: 1; translate: none; }
+@media (hover: none) { .viewer__hint { opacity: 1; translate: none; } }
+.project-card__link--case { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+.project-card__link--case:hover { background: var(--accent-hi); color: var(--on-accent); }
+.project-card__link.project-card__link--case::after { content: "\2192"; }
+.project-card__link--case:hover::after { transform: translate(3px, 0); }
+.case .project-card__link--live { border-color: var(--line-2); background: transparent; color: var(--text); }
+.case .project-card__link--live:hover { border-color: var(--accent-line); background: transparent; color: var(--accent); }
+
+/* --- d. Hero zoom ---
+   The scroll position is the clock, on the compositor: no script and no
+   change to how the page scrolls. On wide screens the hero stays in
+   place on a longer track while the camera moves to the laptop; the
+   next section then slides over it. */
+.hero.is-past { pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Phones and tablets: a small push in, nothing held in place. */
+    .js .studio { animation: zoom-near linear forwards; animation-timeline: scroll(root); animation-range: 2svh 90svh; transform-origin: 50% 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 34rem) {
+    /* `clip`, not `hidden`: the zoom must not widen the page, and the hero
+       must still be able to stick. */
+    .js .hero-track { position: relative; z-index: 0; height: 250svh; margin-top: calc(var(--header-h) * -1); overflow-x: clip; }
+    .js .hero { position: sticky; top: 0; height: 100svh; margin-top: 0; overflow-y: clip; }
+    .js .hero-track ~ section { position: relative; z-index: 1; }
+    .js .numbers { margin-top: -100svh; }
+    /* It slides over the desk like a sheet with a soft upper edge. */
+    .js .numbers, .js .fit { background: var(--bg); }
+    .js .numbers::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 100%;
+      height: 34svh;
+      background: linear-gradient(transparent, var(--bg));
+      pointer-events: none;
+    }
+
+    .js .studio,
+    .js .studio__scene,
+    .js .studio__tiles,
+    .js .studio__spots,
+    .js .hero__content,
+    .js .hero__name,
+    .js .hero__band {
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-timeline: scroll(root);
+    }
+    .js .studio { animation-name: zoom; animation-range: 1svh 135svh; transform-origin: 33% 58%; }
+    .js .studio__scene { animation-name: zoom-away; animation-range: 78svh 132svh; }
+    .js .studio__tiles { animation-name: zoom-past; animation-range: 2svh 34svh; }
+    .js .studio__spots { animation-name: zoom-away; animation-range: 1svh 10svh; }
+    .js .hero__content { animation-name: zoom-text; animation-range: 3svh 38svh; }
+    .js .hero__name { animation-name: zoom-name; animation-range: 1svh 45svh; }
+    .js .hero__band { animation-name: zoom-band; animation-range: 2svh 26svh; }
+  }
+}
+@keyframes zoom { to { scale: 2.35; translate: -21vw -16svh; } }
+@keyframes zoom-near { to { scale: 1.14; } }
+@keyframes zoom-away { to { opacity: 0; } }
+@keyframes zoom-past { to { opacity: 0; scale: 1.3; translate: 0 -8svh; } }
+@keyframes zoom-text { to { opacity: 0; translate: 0 -14svh; } }
+@keyframes zoom-name { to { translate: -2vw -4svh; } }
+@keyframes zoom-band { to { opacity: 0; translate: 0 3rem; } }
+
+/* --- e. About, liquid ---
+   A pool in the second background colour. Three waves of the same water
+   make its surface; the portrait settles from a drop into its arch. */
+.about {
+  position: relative;
+  margin-top: calc(var(--section-space) + clamp(4rem, 9vw, 9rem));
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: var(--section-space);
+  background: linear-gradient(var(--bg-2) 70%, var(--bg));
+}
+.about__surface {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(5rem, 13vw, 12rem);
+  max-width: none;
+  pointer-events: none;
+}
+.about__surface path:nth-child(1) { fill: rgb(var(--accent-rgb) / 0.05); }
+.about__surface path:nth-child(2) { fill: color-mix(in srgb, var(--accent) 7%, var(--bg-2)); }
+.about__surface path:nth-child(3) { fill: var(--bg-2); }
+.portrait__drop { display: none; }
+.about .portrait__caption { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .portrait__drop {
+    display: block;
+    position: absolute;
+    left: -25%;
+    top: 0;
+    width: 150%;
+    aspect-ratio: 4 / 5;
+    margin-top: -31.25%; /* a quarter of the arch's height */
+    background: color-mix(in srgb, var(--accent) 16%, var(--bg-2));
+    clip-path: circle(0);
+  }
+  .js .portrait__drop:nth-of-type(2) { background: color-mix(in srgb, var(--accent) 7%, var(--bg-2)); }
+
+  /* The text comes up line by line, out of the water. */
+  .js .about__text[data-reveal] { opacity: 1; transform: none; }
+  .js .about__text[data-reveal] > p {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: clip-path 1.1s var(--ease-cine), opacity 0.6s ease, transform 1.1s var(--ease);
+  }
+  .js .about__text[data-reveal] > p:nth-child(2) { transition-delay: 0.14s; }
+  .js .about__text[data-reveal] > p:nth-child(3) { transition-delay: 0.28s; }
+  .js .about__text[data-reveal].is-in > p { clip-path: inset(-0.25rem -1rem); opacity: 1; transform: none; }
+}
+.no-motion .about__text > p { clip-path: none !important; opacity: 1 !important; transform: none !important; }
+
+/* --- f. Achievement cards ---
+   Two faces of one card, like the student ID. Both share one grid cell,
+   so the card is as tall as its longer side and nothing jumps. */
+.flip { display: grid; perspective: 1400px; }
+.flip__turn {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.85s var(--ease-cine);
+}
+.flip.is-over .flip__turn { transform: rotateY(180deg); }
+.flip__face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.js .flip__face { cursor: pointer; }
+.flip__face--back { transform: rotateY(180deg); }
+.award__back-title { color: var(--accent); font-size: 1.375rem; font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; }
+.award__facts { display: grid; gap: 0.5rem; max-width: 34rem; color: var(--text-2); font-size: 1rem; line-height: 1.45; }
+.award__facts li { position: relative; padding-left: 1.25rem; }
+.award__facts li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 0.625rem; height: 1px; background: var(--accent); }
+.award__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; width: 100%; margin-top: auto; }
+.flip__turn-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.award__actions .flip__turn-button { margin-left: auto; color: var(--text-2); }
+.flip__turn-button .icon { transition: rotate 0.5s var(--ease); }
+.flip:hover .flip__face:not(.flip__face--back) .flip__turn-button .icon { rotate: 40deg; }
+/* Without JavaScript nothing turns: both sides are simply shown. */
+:root:not(.js) .flip__turn { gap: 1rem; }
+:root:not(.js) .flip__face { grid-area: auto; }
+:root:not(.js) .flip__face--back { transform: none; }
+:root:not(.js) .flip__turn-button { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  /* No turn: the other side is simply shown. */
+  .js .flip .flip__turn, .js .flip .flip__face { transform: none; }
+  .js .flip__face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+  /* Not `visibility`: the other face must accept the focus at once.
+     `inert` already keeps this one from being read or reached. */
+  .js .flip__face[inert] { opacity: 0; }
+}
+@media print {
+  .portal { display: none; }
+}
+
+
+/* =========================================================
+   27. WRONG ADDRESS (404.html)
+   ========================================================= */
+.lost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 100svh;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 2rem 1.25rem;
+}
+.lost__logo { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.lost__code { color: var(--accent); font-family: var(--mono); font-size: 0.875rem; }
+.lost__title { font-size: clamp(2.25rem, 7vw, 3.75rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+.lost__text { max-width: 32rem; color: var(--text-2); font-size: 1.125rem; }
+.lost__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }

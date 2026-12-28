@@ -416,3 +416,18 @@ The cubes are gone. The opening is now the SB logo: written, turned in 3D and la
 - *Lighthouse:* local server without compression. Phone performance 49 before (one run), 79 to 82 after (three runs); blocking time 1,710 ms before, 360 to 390 ms after; largest paint 5.7 s before, 3.3 to 3.5 s after. Desktop performance 97 before, 91 to 99 after (four runs). Accessibility and SEO 100; Best Practices 100 in the first run, 96 in the last because the tests had used up GitHub's hourly limit.
 - *Unused files, kept:* `images/profile.jpg` and the full-size TechVerse certificate picture.
 - *Not tested:* a real phone, a real screen reader, Safari and Firefox.
+
+## Case studies and large movements, 28 December 2026
+
+Added: a case study for each of the 7 projects, the circle between sections, the hero zoom, the water and portrait in About, and achievement cards that turn over. No dependency added.
+
+- *Problems found while testing, and fixed:* the zoomed desk widened the page; menu links kept gliding under the circle and landed late; the phone menu stayed open after a tap on the logo; with reduced motion a turned card lost the keyboard focus, and Back from a second case study returned to the wrong project.
+- *Speed:* a case study first started to move 780 ms after the click on this laptop; now 320 to 480 ms. Two causes: variables on `<html>` that restyled the whole page (173 ms), and 371 finished animations in the activity calendar. The second one also slowed every other dialog.
+- *Lighthouse, phone, local server with compression (two runs each, alternating):* performance 76 and 81 before, 79 and 80 after; accessibility 100, best practices 96 and SEO 100 before and after; layout shift 0.
+- *Behaviour (own suite, headless Chrome):* all 7 case studies opened, checked and closed at 390, 820 and 1440px, with and without reduced motion; Back, Forward, reload and direct addresses; menu links at 390, 1366x640 and 1440; the cards by keyboard and tap; a browser without View Transitions. All passed, as did the earlier suites.
+- *axe-core:* no violations on the page with the cards turned, and in two case studies, at 390 and 1440px in both themes.
+- *Not tested:* a real phone, a real screen reader, Safari and Firefox.
+
+## Security and other browsers, 28 December 2026
+
+The case studies were then tested in Firefox 162 and WebKit 27.2 (Safari's engine, not Safari itself). Fixed: WebKit crashed when a case study closed, and Firefox could shift the page 4px sideways with reduced motion. Security fixes, results and what is not tested: [SECURITY_DEPLOYMENT_REPORT.md](../SECURITY_DEPLOYMENT_REPORT.md).

@@ -115,7 +115,7 @@ if (header) {
       byId.get(entry.target.id)?.setAttribute("aria-current", "true");
     });
   }, { rootMargin: "-45% 0px -54% 0px" });
-  $$("main > section[id]").forEach((section) => spy.observe(section));
+  $$(".hero, main > section[id]").forEach((section) => spy.observe(section));
 }
 
 
@@ -353,7 +353,7 @@ function pointerEffects() {
   const BUTTON = ".button, button, .project-card__link, .project-filter, summary, [role='button']";
   const LINK = "a, label, select, .heatmap__day[data-index]";
   // The screenshot viewer has controls in it, so it does not tilt.
-  const CARD = ".case__shot:not(.viewer), .numbers__item, .award, .repo-card, .certs";
+  const CARD = ".case__shot:not(.viewer), .numbers__item, .award:not(.flip__face), .flip, .repo-card, .certs";
   const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
   const MAGNETIC = "[data-magnetic], .project-card__link";
 
@@ -572,7 +572,7 @@ document.addEventListener("projects:rendered", watchLoops);
 /* ---------- 8. Heatmap ---------- */
 const heatmap = $("[data-heatmap]");
 if (heatmap) {
-  const load = () => import("./heatmap.js").then(({ initHeatmap }) => initHeatmap(heatmap));
+  const load = () => import("./heatmap.js?v=cinema1").then(({ initHeatmap }) => initHeatmap(heatmap));
   if ("IntersectionObserver" in window) {
     const near = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;

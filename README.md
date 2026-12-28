@@ -197,6 +197,8 @@ The full design system (colour roles, type, layout, components and motion rules)
 - **The opening, once per visit (about 2.5 s):** my SB logo writes itself stroke by stroke, gains depth and turns in 3D, then flies down and lands exactly on the SB of the laptop in the desk picture. The lamp comes on and my name rises. A key, a tap or scrolling ends it at once; later pages of the visit and reduced motion skip it. It is SVG and transforms in `opening.js`, with no library.
 - **Results band:** a slow, looping row of my results along the bottom of the hero, with a vertical scroll cue beside it. It pauses under the pointer, on focus and off screen, and stays still with reduced motion.
 - **The first screen:** my role and "Open to internships" in one short line, then my name, one sentence and two buttons. On phones the desk comes straight after the name, so the first screen shows it.
+- **Case studies:** every project card opens into a full-screen page: the problem, what I built, features, how it fits together, what was hard, the decisions and the limits. The card's picture grows into the large one, and closing puts you back exactly where you were. Each has its own address (for example [`#case-giftgenius`](https://shubham-bhavar.github.io/skillme-portfolio/#case-giftgenius)), and Back and Escape close it. Every fact comes from the project's README or code.
+- **Larger movements:** a menu link opens its section as a circle from the click; the desk comes closer while you scroll (wide screens); About rises like water and my portrait settles from a drop into its arch; achievement cards turn over to show the details and a link. No library: View Transitions, scroll-driven animation and `clip-path`. A browser without them shows the same content without the movement.
 - **Link preview:** sharing the address shows a card with my name and desk (`images/social-card.jpg`).
 - **Portrait:** my photo in an arched frame, in About, beside the introduction. It tilts slightly under the mouse.
 - **About, pinned:** the four principles are notes taped to the wall. Beside "What I want to work on", with a project as proof for each point, hangs my student ID card: a real solid with a readable barcode of my name. A button turns it over; the back has a QR code that opens this page on a phone.
@@ -239,23 +241,29 @@ The full design system (colour roles, type, layout, components and motion rules)
 ```
 skillme-portfolio/
 ├── index.html
+├── 404.html                 # shown by GitHub Pages for a wrong address
 ├── style.css                # tokens, layout, components, all animations
 ├── script.js                # menu, projects array, renderProjects(), filters (Week 2);
 │                            # theme toggle, loadRepos() (Week 3); contact form (Week 4)
 ├── interactive.js           # the lamp, the terminal, the role check (Week 4)
 ├── opening.js               # the opening: the SB logo lands on the laptop
 ├── motion.js                # reveals, count-ups, header, pointer effects
+├── cinema.js                # the large movements: circle, water, zoom helper, card turns
+├── portal.js                # the full-screen case study (loaded when near)
+├── case-studies.js          # the texts of the seven case studies
 ├── heatmap.js               # the GitHub contribution heatmap (loaded when near)
 ├── data/
 │   ├── contributions.json   # snapshot of my public GitHub calendar
 │   ├── repos.json           # my public repositories, shown when the GitHub API fails
 │   └── profile.json         # LeetCode and HackerRank figures, entered by hand
 ├── tools/
+│   ├── check-csp.mjs           # checks the security policy against the inline scripts
 │   ├── sync-profile-data.mjs   # refreshes the data and the figures in index.html
 │   └── sync-profile-data.test.mjs   # failure tests: node tools/sync-profile-data.test.mjs
 ├── .github/workflows/
 │   └── refresh-data.yml     # runs the tool every day with GitHub's API
 ├── README.md
+├── SECURITY_DEPLOYMENT_REPORT.md   # security audit, browser tests, how to deploy and go back
 ├── docs/
 │   ├── DESIGN-SYSTEM.md     # tokens, components, motion rules
 │   ├── AUDIT.md             # test results: Lighthouse, keyboard, filters
@@ -293,6 +301,10 @@ skillme-portfolio/
 ## Run it
 
 No build step is needed. Open `index.html` in any modern browser, or serve the folder (for example `python -m http.server`), or visit the live site: https://shubham-bhavar.github.io/skillme-portfolio/
+
+## Security
+
+A Content Security Policy in `index.html` lists what the page may load and run: its own files, GitHub's API and Formspree. The two inline scripts are allowed by their hash, so after editing one, run `node tools/check-csp.mjs --write`; without the new hash the browser blocks the script. The daily workflow checks this too. Findings, tests and deployment steps are in [SECURITY_DEPLOYMENT_REPORT.md](SECURITY_DEPLOYMENT_REPORT.md).
 
 ## Profile data
 

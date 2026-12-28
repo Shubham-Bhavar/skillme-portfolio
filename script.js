@@ -11,7 +11,8 @@
 
    The studio controls, the terminal and the role-fit tool live in
    interactive.js. The animations (opening sequence, reveals, pointer effects,
-   the contribution heatmap) live in motion.js.
+   the contribution heatmap) live in motion.js; the large movements (the
+   hero zoom, jumps between sections, case studies) in cinema.js.
 
    Loaded with `defer`, so the HTML is parsed before it runs.
    ========================================================= */
@@ -60,8 +61,9 @@ if (header && navToggle && nav) {
     setMenuOpen(!isMenuOpen());
   });
 
-  // A chosen link closes the menu; the page then scrolls to it.
-  nav.addEventListener("click", (event) => {
+  // A chosen link closes the menu; the page then scrolls to it. The
+  // logo counts too: it stays visible above the open menu.
+  header.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
       setMenuOpen(false);
     }
@@ -113,6 +115,8 @@ if (header && navToggle && nav) {
      link         the live demo (left out when there is none)
      github       the source code on GitHub (left out when the
                   code is private)
+   Each project also has a case study with the same id, in
+   case-studies.js (portal.js draws it, cinema.js opens it).
    Optional fields add more to a card:
      id (used for the card's anchor), githubText, moreLinks,
      note, stat, lead (one large screenshot) and gallery (more
@@ -444,10 +448,10 @@ function escapeHTML(value) {
 }
 
 // Allows https links, in-page anchors and files on this site;
-// anything else (javascript:, data: …) becomes a harmless "#".
+// anything else (javascript:, data:, //other-site …) becomes a harmless "#".
 function safeUrl(value) {
   const url = String(value ?? "").trim();
-  if (/^https:\/\//i.test(url) || /^#[\w-]+$/.test(url) || /^[\w./-]+$/.test(url)) {
+  if (/^https:\/\//i.test(url) || /^#[\w-]+$/.test(url) || /^(?!\/\/)[\w./-]+$/.test(url)) {
     return escapeHTML(url);
   }
   return "#";
@@ -470,7 +474,12 @@ function linkHTML({ href, text, className, context, hidden: label = ` of ${conte
 function linksHTML(project) {
   const links = [];
 
-  // The live demo, when there is one: the filled button.
+  // The case study, on the card (cinema.js opens it): the filled button.
+  if (project.caseLink) {
+    links.push(`<a class="project-card__link project-card__link--case" href="#case-${escapeHTML(project.id)}" data-case-open>Case study<span class="visually-hidden">: ${escapeHTML(project.title)}</span></a>`);
+  }
+
+  // The live demo, when there is one.
   if (project.link) {
     links.push(linkHTML({
       href: project.link,
@@ -516,8 +525,9 @@ function imageHTML(image, className, sizes) {
 
 // Every screenshot of a project in one viewer: the large picture,
 // then a row of thumbnails. A thumbnail puts its screenshot on the
-// stage; the stage opens it full size. Only the chosen thumbnail is a
-// Tab stop; the arrow keys move between them.
+// stage; the stage opens the case study and the small button on it the
+// screenshot in full size. Only the chosen thumbnail is a Tab stop; the
+// arrow keys move between them.
 function shotsOf(project) {
   return [project.lead, ...(project.gallery ?? [])].filter(Boolean);
 }
@@ -536,10 +546,13 @@ function viewerHTML(project) {
   return `
     <figure class="case__shot viewer" id="${id}-screenshots" data-viewer="${id}">
       <div class="case__browser"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>${many ? `<span class="viewer__count" aria-hidden="true">1 / ${shots.length}</span>` : ""}</div>
-      <button class="viewer__stage" type="button"${project.stage ? ` style="background: ${escapeHTML(project.stage)}"` : ""} data-viewer-open aria-label="Open ${title} screenshot full size">
-        ${imageHTML(first, "project-card__lead-image viewer__image", "(min-width: 64rem) 560px, 92vw")}
-        <span class="viewer__zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
-      </button>
+      <div class="viewer__screen">
+        <button class="viewer__stage" type="button"${project.stage ? ` style="background: ${escapeHTML(project.stage)}"` : ""} data-case-open aria-label="Open the ${title} case study">
+          ${imageHTML(first, "project-card__lead-image viewer__image", "(min-width: 64rem) 560px, 92vw")}
+          <span class="viewer__hint" aria-hidden="true">Open case study</span>
+        </button>
+        <button class="viewer__zoom" type="button" data-viewer-open aria-label="Open the ${title} screenshot full size"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      </div>
       <figcaption class="project-card__lead-caption viewer__caption" aria-live="polite">${escapeHTML(first.caption)}</figcaption>
       ${many ? `
       <div class="viewer__rail">
@@ -688,7 +701,7 @@ function projectCardHTML(project, index) {
         ${tags.length ? `
           <h4 class="visually-hidden">Technologies</h4>
           <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
-        ${linksHTML(project)}
+        ${linksHTML({ ...project, caseLink: true })}
         ${project.note ? `<p class="project-card__note">${escapeHTML(project.note)}</p>` : ""}
       </div>
     </article>`;
@@ -722,7 +735,7 @@ function renderProjects(list) {
 // full-size view (one <dialog>, shared by every project).
 const projectById = (id) => projects.find((project) => project.id === id);
 let lightbox = null;
-let lightboxAt = { id: "", index: 0 };
+let lightboxAt = { id: "", index: 0, opener: null };
 
 function viewerIndex(viewer) {
   return Number(viewer.querySelector('.viewer__thumb[aria-pressed="true"]')?.dataset.viewerIndex || 0);
@@ -782,11 +795,12 @@ function lightboxStep(step) {
   const shots = shotsOf(projectById(lightboxAt.id) ?? {});
   lightboxAt.index = (lightboxAt.index + step + shots.length) % shots.length;
   lightboxShow();
-  const viewer = document.querySelector(`[data-viewer="${lightboxAt.id}"]`);
-  if (viewer) showShot(viewer, lightboxAt.index);
+  if (lightboxAt.viewer) showShot(lightboxAt.viewer, lightboxAt.index);
 }
 
-function openLightbox(viewer) {
+// `id` and `index` say which screenshot; `opener` gets the focus back;
+// `viewer` (on a card) follows along. The case studies use it too.
+function openLightbox({ id, index, opener, viewer = null }) {
   if (!lightbox) {
     lightbox = document.createElement("dialog");
     lightbox.className = "lightbox";
@@ -813,10 +827,10 @@ function openLightbox(viewer) {
       else if (event.key === "ArrowLeft") lightboxStep(-1);
     });
     lightbox.addEventListener("close", () => {
-      document.querySelector(`[data-viewer="${lightboxAt.id}"] .viewer__stage`)?.focus({ preventScroll: true });
+      lightboxAt.opener?.focus({ preventScroll: true });
     });
   }
-  lightboxAt = { id: viewer.dataset.viewer, index: viewerIndex(viewer) };
+  lightboxAt = { id, index, opener, viewer };
   lightboxShow();
   lightbox.showModal();
 }
@@ -828,7 +842,9 @@ projectList?.addEventListener("click", (event) => {
   const step = event.target.closest("[data-viewer-step]");
   if (thumb) showShot(viewer, Number(thumb.dataset.viewerIndex));
   else if (step) showShot(viewer, viewerIndex(viewer) + Number(step.dataset.viewerStep));
-  else if (event.target.closest("[data-viewer-open]")) openLightbox(viewer);
+  else if (event.target.closest("[data-viewer-open]")) {
+    openLightbox({ id: viewer.dataset.viewer, index: viewerIndex(viewer), opener: event.target.closest("[data-viewer-open]"), viewer });
+  }
 });
 
 projectList?.addEventListener("keydown", (event) => {
@@ -1350,6 +1366,10 @@ const fieldChecks = {
 };
 
 if (contactForm) {
+  // The browser's own messages are only for a page without this script.
+  contactForm.noValidate = true;
+  const trap = contactForm.elements.namedItem("_gotcha");
+  trap.disabled = false;
   const fields = Object.keys(fieldChecks).map((name) => contactForm.elements.namedItem(name));
   const messageHint = document.querySelector("#cf-message-hint");
   const submitButton = contactForm.querySelector("[data-cf-submit]");
@@ -1422,7 +1442,7 @@ if (contactForm) {
       const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(trap.value ? { ...values, _gotcha: trap.value } : values),
       });
       if (!response.ok) throw new Error(`Formspree answered ${response.status}`);
       showStatus("success", `Thanks, ${values.name}. Your message is sent. I will reply to ${values.email}.`);

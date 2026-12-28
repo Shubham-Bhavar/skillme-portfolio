@@ -2,6 +2,9 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <!-- What this page may load and run. The hashes belong to the two inline
+       scripts below: after editing one, run node tools/check-csp.mjs --write -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5omDTse++6drBTcBjOTi5NReUCgjAyVUNCGd5/1LPYc=' 'sha256-q1nuxA8P3EMv/WM4mjx47iX3a7m93y5Twg9u9+kFhvs='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; base-uri 'none'; form-action mailto:">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Shubham Bhavar, a Diploma in Computer Engineering student, Full Stack Java Developer, AI-augmented developer and problem solver building web applications with Java, Spring Boot, MySQL and React.">
   <meta name="author" content="Shubham Balasaheb Bhavar">
@@ -27,7 +30,7 @@
   <link rel="preload" href="fonts/inria-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=audit1">
+  <link rel="stylesheet" href="style.css?v=cinema1">
   <!-- Before the first paint: "js" (the menu starts closed, reveals
        wait for their moment) and, on the first page of a visit with
        motion allowed, "intro" (the opening sequence plays once).
@@ -38,6 +41,8 @@
       root.classList.replace("no-js", "js");
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var seen = false;
+      // Someone who opens the address of a case study goes straight there.
+      if (/^#case-/.test(location.hash)) still = true;
       try { seen = sessionStorage.getItem("sb-intro") === "1"; sessionStorage.setItem("sb-intro", "1"); } catch (e) {}
       if (!still && !seen) {
         // The opening (opening.js): my SB logo writes itself and lands on
@@ -57,7 +62,7 @@
           if (!timer) timer = setTimeout(on, 1600);
         });
         var script = document.createElement("script");
-        script.src = "opening.js?v=audit1";
+        script.src = "opening.js?v=cinema1";
         document.head.append(script);
         window.addEventListener("opening-plays", function () { clearTimeout(timer); timer = setTimeout(on, 5000); });
         window.addEventListener("opening-ends", on);
@@ -74,9 +79,10 @@
       });
     })(document.documentElement);
   </script>
-  <script src="script.js?v=audit1" defer></script>
-  <script src="interactive.js?v=audit1" defer></script>
-  <script src="motion.js?v=audit1" type="module"></script>
+  <script src="script.js?v=cinema1" defer></script>
+  <script src="interactive.js?v=cinema1" defer></script>
+  <script src="motion.js?v=cinema1" type="module"></script>
+  <script src="cinema.js?v=cinema1" type="module"></script>
 </head>
 <body class="dark">
   <!-- Theme, before the first paint: Dark Calm Teal is the default
@@ -167,6 +173,9 @@
   <main class="site-main" id="main-content">
 
     <!-- ==================== HERO ==================== -->
+    <!-- The track is taller than the screen on wide ones: the hero stays in
+         place on it while the desk zooms in (style.css, section 26). -->
+    <div class="hero-track">
     <section class="hero" id="home" aria-labelledby="hero-title" data-hero>
       <div class="hero__content">
         <p class="hero__who"><span>Full Stack Java Developer</span><span class="hero__open"><span class="mark" aria-hidden="true"></span>Open to internships</span></p>
@@ -259,6 +268,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ==================== NUMBERS ==================== -->
     <section class="numbers" aria-label="In numbers">
@@ -320,6 +330,8 @@
 
     <!-- ==================== 01 ABOUT ==================== -->
     <section class="section about" id="about" aria-labelledby="about-title">
+      <!-- The section rises like water: three waves (cinema.js). -->
+      <svg class="about__surface" data-liquid viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78Q300 58 600 78T1200 78V200H0Z"/><path d="M0 108Q300 124 600 108T1200 108V200H0Z"/><path d="M0 140Q300 130 600 140T1200 140V200H0Z"/></svg>
       <header class="section__head">
         <p class="section__eyebrow" data-reveal><span>01</span> About</p>
         <h2 class="section-title" id="about-title" data-reveal>Backend first, but I care about <em>every layer</em></h2>
@@ -329,7 +341,8 @@
         <!-- The portrait, framed on the studio wall. -->
         <div class="about__portrait" data-reveal>
           <div class="portrait" data-tilt>
-            <figure class="portrait__frame">
+            <figure class="portrait__frame" data-drop>
+              <span class="portrait__drop" aria-hidden="true"></span><span class="portrait__drop" aria-hidden="true"></span>
               <div class="portrait__arch">
                 <img class="portrait__photo" src="images/profile.webp" width="616" height="823" loading="lazy" alt="Portrait of Shubham Bhavar in a black suit, white shirt and blue tie">
               </div>
@@ -685,33 +698,70 @@
       </header>
 
       <div class="awards">
-        <article class="award award--medal" data-reveal>
-          <p class="award__label">HackerRank Orchestrate&nbsp;&middot; October 2026</p>
-          <h3 class="award__title">Silver medal, <br>Rank 112 of 4,094</h3>
-          <p class="award__text">Top 3%. Built an audit agent that checked deletion requests against 94 evidence files, including database copies, logs and exported records.</p>
-          <a class="award__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">My HackerRank profile<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <span class="object award__object" data-object><img src="images/objects/medal-silver.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
+        <article class="flip" data-flip data-reveal>
+          <div class="flip__turn">
+            <div class="award award--medal flip__face">
+              <p class="award__label">HackerRank Orchestrate&nbsp;&middot; October 2026</p>
+              <h3 class="award__title">Silver medal, <br>Rank 112 of 4,094</h3>
+              <p class="award__text">Top 3%, with an agent that checks deletion requests.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: silver medal</span></button>
+              <span class="object award__object" data-object><img src="images/objects/medal-silver.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">What the agent did</h3>
+              <ul class="award__facts"><li>Checked each deletion request against 94 evidence files</li><li>Read database copies, logs and exported records</li><li>Certificate of Achievement from HackerRank</li></ul>
+              <div class="award__actions"><a class="award__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">HackerRank profile<span class="visually-hidden">: see the medal (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: silver medal</span></button></div>
+            </div>
+          </div>
         </article>
 
-        <article class="award award--medal" data-reveal style="--d: 1">
-          <p class="award__label">HackerRank Orchestrate&nbsp;&middot; September 2026</p>
-          <h3 class="award__title">Bronze medal, <br>Rank 272 of 3,062</h3>
-          <p class="award__text">Top 9%. Built &ldquo;Buy or Wait?&rdquo;, a financial decision agent, within 24 hours.</p>
-          <a class="award__link" href="https://github.com/Shubham-Bhavar/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> of Buy or Wait? (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <span class="object award__object" data-object><img src="images/objects/medal-bronze.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
+        <article class="flip" data-flip data-reveal style="--d: 1">
+          <div class="flip__turn">
+            <div class="award award--medal flip__face">
+              <p class="award__label">HackerRank Orchestrate&nbsp;&middot; September 2026</p>
+              <h3 class="award__title">Bronze medal, <br>Rank 272 of 3,062</h3>
+              <p class="award__text">Top 9%, with &ldquo;Buy or Wait?&rdquo;, a financial decision agent.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: bronze medal</span></button>
+              <span class="object award__object" data-object><img src="images/objects/medal-bronze.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">What the agent did</h3>
+              <ul class="award__facts"><li>Built within 24 hours</li><li>Decides for 250 requests if a purchase is affordable, and how to pay</li><li>The model reads messages and pictures; Python does the sums</li></ul>
+              <div class="award__actions"><a class="award__link" href="#case-buy-or-wait" data-case-link>Case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="award__link" href="https://github.com/Shubham-Bhavar/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> of Buy or Wait? (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: bronze medal</span></button></div>
+            </div>
+          </div>
         </article>
 
-        <article class="award" data-reveal>
-          <p class="award__label">TechVerse&nbsp;&middot; Build The Next Big UI</p>
-          <h3 class="award__title">Rank 4 of 1,500+</h3>
-          <p class="award__text">Shortlisted finalist, for GiftGenius. Hosted on Unstop.</p>
-          <a class="award__link" href="https://unstop.com/hackathons/build-the-next-big-ui-techverse-solutions-1702167/case-submissions/813619" target="_blank" rel="noopener noreferrer">The submission<span class="visually-hidden"> on Unstop (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <article class="flip" data-flip data-reveal>
+          <div class="flip__turn">
+            <div class="award flip__face">
+              <p class="award__label">TechVerse&nbsp;&middot; Build The Next Big UI</p>
+              <h3 class="award__title">Rank 4 of 1,500+</h3>
+              <p class="award__text">Shortlisted finalist, for GiftGenius.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: TechVerse rank</span></button>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">What I entered</h3>
+              <ul class="award__facts"><li>GiftGenius, my gift store with a gift finder</li><li>Hosted on Unstop, organised by TechVerse Solutions</li></ul>
+              <div class="award__actions"><a class="award__link" href="#case-giftgenius" data-case-link>Case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="award__link" href="https://unstop.com/hackathons/build-the-next-big-ui-techverse-solutions-1702167/case-submissions/813619" target="_blank" rel="noopener noreferrer">The submission<span class="visually-hidden"> on Unstop (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: TechVerse rank</span></button></div>
+            </div>
+          </div>
         </article>
 
-        <article class="award" data-reveal style="--d: 1">
-          <p class="award__label">Scholarship</p>
-          <h3 class="award__title">Mahindra All India Talent Scholarship</h3>
-          <p class="award__text">One of 500 students selected across India, on academic merit.</p>
+        <article class="flip" data-flip data-reveal style="--d: 1">
+          <div class="flip__turn">
+            <div class="award flip__face">
+              <p class="award__label">Scholarship</p>
+              <h3 class="award__title">Mahindra All India Talent Scholarship</h3>
+              <p class="award__text">One of 500 students selected across India.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: Mahindra scholarship</span></button>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">How it is given</h3>
+              <ul class="award__facts"><li>On academic merit</li><li>My diploma aggregate is 82.89%</li></ul>
+              <div class="award__actions"><a class="award__link" href="#education">My education<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: Mahindra scholarship</span></button></div>
+            </div>
+          </div>
         </article>
 
         <article class="award award--wide award--profiles" data-reveal style="--d: 2" id="coding-profiles">
@@ -888,8 +938,10 @@
 
         <!-- Checked in script.js (section 7). To receive messages by
              email, put a Formspree form ID in data-formspree; without
-             one, a valid message is handed to the visitor's email app. -->
-        <form class="contact-form" id="contact-form" data-formspree="" novalidate data-reveal style="--d: 1">
+             one, a valid message is handed to the visitor's email app.
+             The action does the same if script.js did not load: a form
+             without one would put the message in the page's address. -->
+        <form class="contact-form" id="contact-form" action="mailto:shubhambhavar108@gmail.com" method="post" enctype="text/plain" data-formspree="" data-reveal style="--d: 1">
           <h3 class="contact-form__title">Write to me</h3>
           <div class="field">
             <label class="field__label" for="cf-name">Name</label>
@@ -906,6 +958,13 @@
             <textarea class="field__input" id="cf-message" name="message" rows="6" required aria-describedby="cf-message-hint cf-message-error"></textarea>
             <p class="field__hint" id="cf-message-hint">At least 20 characters</p>
             <p class="field__error" id="cf-message-error"></p>
+          </div>
+          <!-- A trap for spam programs: people never see it. Formspree drops
+               a message that has it filled in. Off until script.js runs, so
+               it is not part of a message sent by the email app. -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="cf-gotcha">Leave this empty</label>
+            <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" disabled>
           </div>
           <button class="button button--primary" type="submit" data-cf-submit>Send message</button>
           <div class="contact-form__status" role="status" aria-live="polite" data-cf-status></div>

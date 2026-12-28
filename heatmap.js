@@ -108,6 +108,11 @@ export async function initHeatmap(element) {
       }
       board.append(row);
     }
+    // A finished animation still costs work on every cell whenever the page
+    // changes, so the ripple is taken off after its last day.
+    board.addEventListener("animationend", (event) => {
+      if (event.target === cells.at(-1)?.cell) board.classList.add("is-still");
+    });
     grid.append(board);
 
     // The four totals.
