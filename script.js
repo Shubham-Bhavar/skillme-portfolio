@@ -3,7 +3,7 @@
 
    1. Mobile navigation (the hamburger menu)
    2. Project data: the `projects` array
-   3. Rendering: renderProjects() builds one case row per project
+   3. Rendering: renderProjects() builds one card per project
    4. Filters: re-render only the matching projects
    5. Theme: Dark Calm Teal (default) or Light, saved in localStorage
    6. GitHub repos: loaded live from the GitHub REST API
@@ -119,10 +119,11 @@ if (header && navToggle && nav) {
    case-studies.js (portal.js draws it, cinema.js opens it).
    Optional fields add more to a card:
      id (used for the card's anchor), githubText, moreLinks,
-     note, stat, lead (one large screenshot) and gallery (more
-     screenshots), kind (a short label above the title), stats
-     (up to two figures) and panel (for projects that have no
-     screen of their own: balance or solution, see PANELS).
+     note, stat, lead (the first screenshot) and gallery (more
+     screenshots), kind (a short line under the title), stats
+     (up to two figures), steps (shown in the case study) and
+     panel (for projects that have no screen of their own:
+     balance or solution, see PANELS).
 
    To add a project, add one more object to this array: a new
    card appears, and the filter counts update, with no HTML
@@ -137,10 +138,10 @@ const projects = [
   {
     id: "giftgenius",
     title: "GiftGenius",
-    kind: "Full-stack · Live",
+    kind: "Full-stack website, live",
     stats: [
       { value: "Rank 4", label: "of 1,500+ at TechVerse" },
-      { value: "7", label: "question gift finder" },
+      { value: "7", label: "questions in the gift finder" },
     ],
     description:
       "A full-stack gift discovery website that helps users find suitable gifts based on occasions, recipients, budgets and categories.",
@@ -149,22 +150,14 @@ const projects = [
     link: "https://giftgenius-sigma.vercel.app/",
     github: `${GITHUB}/GiftGenius-AI-Powered-Gift-Website-for-All-`,
     lead: {
-      src: "images/projects/giftgenius/giftgenius-home-light.webp",
-      small: "images/projects/giftgenius/giftgenius-home-light-720.webp",
+      src: "images/projects/giftgenius/giftgenius-gift-finder-quiz.webp",
+      small: "images/projects/giftgenius/giftgenius-gift-finder-quiz-720.webp",
       width: 1440,
       height: 900,
-      alt: "GiftGenius home page in light mode, with the headline “Find the Perfect Gift for Every Occasion”, buttons to explore gifts or start the gift finder, and a collage of gift photos.",
-      caption: "Home page with routes to the shop and the gift finder",
+      alt: "Step 6 of 7 of the GiftGenius gift finder, asking “What's your budget?” with four price ranges to choose from.",
+      caption: "Seven-question gift finder",
     },
     gallery: [
-      {
-        src: "images/projects/giftgenius/giftgenius-gift-finder-quiz.webp",
-        small: "images/projects/giftgenius/giftgenius-gift-finder-quiz-720.webp",
-        width: 1440,
-        height: 900,
-        alt: "Step 6 of 7 of the GiftGenius gift finder, asking “What's your budget?” with four price ranges to choose from.",
-        caption: "Seven-question gift finder",
-      },
       {
         src: "images/projects/giftgenius/giftgenius-gift-finder-results.webp",
         small: "images/projects/giftgenius/giftgenius-gift-finder-results-720.webp",
@@ -198,6 +191,14 @@ const projects = [
         caption: "Gift Studio for previewing the gift box and its reveal",
       },
       {
+        src: "images/projects/giftgenius/giftgenius-home-light.webp",
+        small: "images/projects/giftgenius/giftgenius-home-light-720.webp",
+        width: 1440,
+        height: 900,
+        alt: "GiftGenius home page in light mode, with the headline “Find the Perfect Gift for Every Occasion”, buttons to explore gifts or start the gift finder, and a collage of gift photos.",
+        caption: "Home page with routes to the shop and the gift finder",
+      },
+      {
         src: "images/projects/giftgenius/giftgenius-home-dark-mode.webp",
         small: "images/projects/giftgenius/giftgenius-home-dark-mode-720.webp",
         width: 1440,
@@ -218,24 +219,23 @@ const projects = [
   {
     id: "geni-ai",
     title: "GENI AI",
-    kind: "Local AI · Personal",
+    kind: "Local AI assistant, personal project",
     stats: [
       { value: "Local", label: "model, through Ollama" },
       { value: "SQLite", label: "notes stay on my laptop" },
     ],
     description:
-      "A private, local-first AI study assistant for Windows that runs on my own laptop. Its browser dashboard has chat and study modes, a task and reminder tracker, approved apps and websites that open in one click, and a system health panel. It can run a small language model locally through Ollama. Actions that modify files or repositories need my approval, and conversations and notes are stored locally in SQLite.",
+      "A private study assistant for Windows, with chat and study modes, a task tracker and a small language model that all run on my laptop. Anything that would change a file waits for my approval.",
     tags: ["Python", "Flask", "SQLite", "Ollama", "HTML", "CSS", "JavaScript"],
     category: "Python",
-    moreLinks: [{ href: "#geni-ai-screenshots", text: "See the screenshots" }],
-    note: "Personal project · Source code is currently private",
+    note: "The source code is private for now",
     stage: "#0f0f10",
     lead: {
       src: "images/projects/geni-ai/geni-ai-dashboard.webp",
       width: 1912,
       height: 862,
       alt: "GENI AI study desk. A status bar shows the local model qwen2.5:1.5b, the microphone closed, the network set to local only and protections on, next to an Emergency Stop button. Below are quick actions such as Plan my day and Check conflicts, study modes such as Explain, Debug, DSA and LeetCode and Quiz me, and a settings panel for choosing a local Ollama model.",
-      caption: "Study desk with quick actions, study modes and local model settings",
+      caption: "Study desk with quick actions and study modes",
     },
     gallery: [
       {
@@ -271,8 +271,8 @@ const projects = [
   {
     id: "scamshield-ai",
     title: "ScamShield AI",
-    kind: "AI · Security",
-    stats: [{ value: "0–100", label: "trust score for every link or message" }],
+    kind: "Scam checker",
+    stats: [{ value: "0 to 100", label: "trust score for every link or message" }],
     description:
       "A real-time checker for ad links, ad text and SMS messages. It looks for phishing, brand impersonation and fake urgency, gives a trust score from 0 to 100 and drafts a cyber cell complaint.",
     tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "Anakin Wire & Search API"],
@@ -317,11 +317,11 @@ const projects = [
   {
     id: "buy-or-wait",
     title: "Buy or Wait?",
-    kind: "Hackathon · HackerRank Orchestrate",
+    kind: "HackerRank Orchestrate, September 2026",
     panel: "balance",
     stats: [
-      { value: "90", label: "day cash-flow forecast" },
-      { value: "Bronze", label: "Rank 272 of 3,062" },
+      { value: "Bronze", label: "rank 272 of 3,062" },
+      { value: "90 days", label: "of cash flow, forecast" },
     ],
     description:
       "An AI financial decision agent built for HackerRank Orchestrate, September 2026. It decides whether a user can afford a purchase and how to pay: the language model only classifies messages and images, and plain Python rebuilds the balances and forecasts the next 90 days.",
@@ -330,9 +330,26 @@ const projects = [
     github: `${GITHUB}/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-`,
   },
   {
+    id: "dsa",
+    title: "DSA Journey",
+    kind: "Practice, ongoing",
+    panel: "solution",
+    description:
+      "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
+    tags: ["Java", "C++"],
+    stat: { value: LEETCODE_SOLVED, label: "problems solved on LeetCode" },
+    category: "Java",
+    github: `${GITHUB}/LeetCodeProblems-Java`,
+    githubText: "LeetCode",
+    moreLinks: [
+      { href: `${GITHUB}/HackerRank_Java_Problems`, text: "HackerRank" },
+      { href: `${GITHUB}/CPP-Practice-Program`, text: "C++" },
+    ],
+  },
+  {
     id: "axon-ai",
     title: "Axon AI landing page",
-    kind: "Frontend · Frontend Battle 2026",
+    kind: "Landing page, Frontend Battle 2026",
     description:
       "A responsive landing page for an AI automation platform, built for Frontend Battle 2026 with reusable React components and multi-currency pricing.",
     tags: ["React", "Vite", "JavaScript", "HTML", "CSS"],
@@ -377,7 +394,7 @@ const projects = [
   {
     id: "portfolio",
     title: "This portfolio",
-    kind: "Frontend · SkillMe",
+    kind: "SkillMe internship, four weeks",
     description:
       "My SkillMe internship portfolio, built in four weekly tasks and still in plain HTML, CSS and JavaScript, without a framework.",
     steps: [
@@ -406,23 +423,6 @@ const projects = [
         alt: "The first screen of this portfolio in the light theme, with my name on the left and the 3D desk on the right.",
         caption: "The first screen in the light theme",
       },
-    ],
-  },
-  {
-    id: "dsa",
-    title: "DSA Journey",
-    kind: "Practice · Ongoing",
-    panel: "solution",
-    description:
-      "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
-    tags: ["Java", "C++"],
-    stat: { value: LEETCODE_SOLVED, label: "problems solved on LeetCode" },
-    category: "Java",
-    github: `${GITHUB}/LeetCodeProblems-Java`,
-    githubText: "LeetCode solutions in Java",
-    moreLinks: [
-      { href: `${GITHUB}/HackerRank_Java_Problems`, text: "HackerRank solutions in Java" },
-      { href: `${GITHUB}/CPP-Practice-Program`, text: "C++ practice programs" },
     ],
   },
 ];
@@ -461,6 +461,8 @@ function isExternal(url) {
   return /^https:\/\//i.test(String(url));
 }
 
+const iconHTML = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
 // One link. External links open in a new tab and say so to
 // screen readers; `context` (or `hidden`) names the project in
 // that hidden text, so "GitHub" alone still says whose code it is.
@@ -468,7 +470,7 @@ function linkHTML({ href, text, className, context, hidden: label = ` of ${conte
   const external = isExternal(href);
   const hidden = external ? `${label} (opens in a new tab)` : label;
   const target = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  return `<a class="${className}" href="${safeUrl(href)}"${target}>${escapeHTML(text)}<span class="visually-hidden">${escapeHTML(hidden)}</span></a>`;
+  return `<a class="${className}" href="${safeUrl(href)}"${target}>${escapeHTML(text)}<span class="visually-hidden">${escapeHTML(hidden)}</span>${iconHTML(external ? "out" : "down")}</a>`;
 }
 
 function linksHTML(project) {
@@ -476,7 +478,7 @@ function linksHTML(project) {
 
   // The case study, on the card (cinema.js opens it): the filled button.
   if (project.caseLink) {
-    links.push(`<a class="project-card__link project-card__link--case" href="#case-${escapeHTML(project.id)}" data-case-open>Case study<span class="visually-hidden">: ${escapeHTML(project.title)}</span></a>`);
+    links.push(`<a class="project-card__link project-card__link--case" href="#case-${escapeHTML(project.id)}" data-case-open>Case study<span class="visually-hidden">: ${escapeHTML(project.title)}</span>${iconHTML("arrow")}</a>`);
   }
 
   // The live demo, when there is one.
@@ -523,16 +525,21 @@ function imageHTML(image, className, sizes) {
   return `<img class="${className}" src="${safeUrl(image.src)}"${srcset} width="${width}" height="${Number(image.height) || ""}" loading="lazy" decoding="async" alt="${escapeHTML(image.alt)}">`;
 }
 
-// Every screenshot of a project in one viewer: the large picture,
-// then a row of thumbnails. A thumbnail puts its screenshot on the
-// stage; the stage opens the case study and the small button on it the
-// screenshot in full size. Only the chosen thumbnail is a Tab stop; the
-// arrow keys move between them.
+// Every screenshot of a project in one viewer: the large picture, and
+// under it its caption with a button for the one before and after. The
+// large card (`lead`) also shows them all as thumbnails. The picture
+// opens the case study, the small button on it the screenshot in full
+// size. Only the chosen thumbnail is a Tab stop; the arrow keys move
+// between them.
 function shotsOf(project) {
   return [project.lead, ...(project.gallery ?? [])].filter(Boolean);
 }
 
-function viewerHTML(project) {
+// The large card stands on a laptop: the picture of it lies behind the
+// screenshot, which is its screen.
+const LAPTOP = `<div class="laptop"><picture class="laptop__body"><source srcset="images/objects/laptop.avif" type="image/avif"><img src="images/objects/laptop.webp" width="1700" height="1300" alt="" loading="lazy" decoding="async"></picture>`;
+
+function viewerHTML(project, lead) {
   const shots = shotsOf(project);
   const first = shots[0];
   const id = escapeHTML(project.id);
@@ -545,21 +552,20 @@ function viewerHTML(project) {
 
   return `
     <figure class="case__shot viewer" id="${id}-screenshots" data-viewer="${id}">
-      <div class="case__browser"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>${many ? `<span class="viewer__count" aria-hidden="true">1 / ${shots.length}</span>` : ""}</div>
-      <div class="viewer__screen">
+      ${lead ? LAPTOP : ""}<div class="viewer__screen">
         <button class="viewer__stage" type="button"${project.stage ? ` style="background: ${escapeHTML(project.stage)}"` : ""} data-case-open aria-label="Open the ${title} case study">
-          ${imageHTML(first, "project-card__lead-image viewer__image", "(min-width: 64rem) 560px, 92vw")}
+          ${imageHTML(first, "project-card__lead-image viewer__image", lead ? "(min-width: 64rem) 740px, 92vw" : "(min-width: 48rem) 580px, 92vw")}
           <span class="viewer__hint" aria-hidden="true">Open case study</span>
         </button>
-        <button class="viewer__zoom" type="button" data-viewer-open aria-label="Open the ${title} screenshot full size"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      </div>
-      <figcaption class="project-card__lead-caption viewer__caption" aria-live="polite">${escapeHTML(first.caption)}</figcaption>
-      ${many ? `
-      <div class="viewer__rail">
-        <button class="viewer__nav viewer__nav--prev" type="button" data-viewer-step="-1" aria-label="Previous ${title} screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <ul class="viewer__thumbs" aria-label="${title} screenshots">${thumbs}</ul>
-        <button class="viewer__nav" type="button" data-viewer-step="1" aria-label="Next ${title} screenshot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      </div>` : ""}
+        <button class="viewer__zoom" type="button" data-viewer-open aria-label="Open the ${title} screenshot full size">${iconHTML("expand")}</button>
+      </div>${lead ? "</div>" : ""}
+      ${many ? `<ul class="viewer__thumbs" aria-label="${title} screenshots">${thumbs}</ul>` : ""}
+      <figcaption class="viewer__bar">
+        <span class="viewer__caption" aria-live="polite">${escapeHTML(first.caption)}</span>
+        ${many ? `<span class="viewer__count" aria-hidden="true">1 / ${shots.length}</span>
+        <button class="viewer__nav viewer__nav--prev" type="button" data-viewer-step="-1" aria-label="Previous ${title} screenshot">${iconHTML("arrow")}</button>
+        <button class="viewer__nav" type="button" data-viewer-step="1" aria-label="Next ${title} screenshot">${iconHTML("arrow")}</button>` : ""}
+      </figcaption>
     </figure>`;
 }
 
@@ -663,14 +669,16 @@ const PANELS = {
 function panelHTML({ bar, caption, html }) {
   return `
     <figure class="case__shot sheet">
-      <div class="case__browser"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="viewer__count">${escapeHTML(bar)}</span></div>
-      <div class="sheet__body">${html()}</div>
-      <figcaption class="project-card__lead-caption">${escapeHTML(caption)}</figcaption>
+      <div class="sheet__frame">
+        <p class="sheet__file">${escapeHTML(bar)}</p>
+        <div class="sheet__body">${html()}</div>
+      </div>
+      <figcaption class="viewer__bar"><span class="viewer__caption">${escapeHTML(caption)}</span></figcaption>
     </figure>`;
 }
 
-function visualHTML(project) {
-  if (project.lead) return viewerHTML(project);
+function visualHTML(project, lead) {
+  if (project.lead) return viewerHTML(project, lead);
   const panel = PANELS[project.panel];
   return panel ? panelHTML(panel) : "";
 }
@@ -682,22 +690,22 @@ function statsHTML(project) {
     <div><dt class="visually-hidden">${escapeHTML(stat.label)}</dt><dd class="case__stat-value">${escapeHTML(stat.value)}</dd><dd class="case__stat-label" aria-hidden="true">${escapeHTML(stat.label)}</dd></div>`).join("")}</dl>`;
 }
 
-// One case row: a visual on one side, the story on the other
-// (rows alternate sides on wide screens).
-function projectCardHTML(project, index) {
+// One project: a picture, or real output, and its story. The cards stand
+// two in a row; when their number is odd the first one takes a whole row
+// and is drawn larger.
+function projectCardHTML(project, index, list) {
   const id = `project-${escapeHTML(project.id)}`;
   const tags = project.tags ?? [];
-  const number = String(index + 1).padStart(2, "0");
+  const lead = index === 0 && list.length % 2 === 1;
 
   return `
-    <article class="project-card case" id="${id}" aria-labelledby="${id}-title">
-      ${visualHTML(project)}
+    <article class="project-card case${lead ? " case--lead" : ""}" id="${id}" aria-labelledby="${id}-title">
+      ${visualHTML(project, lead)}
       <div class="case__body">
-        <p class="case__meta"><span>${number}</span> ${escapeHTML(project.kind ?? "")}</p>
         <h3 class="project-card__title case__title" id="${id}-title">${escapeHTML(project.title)}</h3>
+        <p class="case__kind">${escapeHTML(project.kind ?? "")}</p>
         <p class="project-card__description case__desc">${escapeHTML(project.description)}</p>
         ${statsHTML(project)}
-        ${project.steps ? `<ol class="case__steps">${project.steps.map(([when, what]) => `<li><span>${escapeHTML(when)}</span> ${escapeHTML(what)}</li>`).join("")}</ol>` : ""}
         ${tags.length ? `
           <h4 class="visually-hidden">Technologies</h4>
           <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
@@ -1060,7 +1068,9 @@ function setRepoStatus(html) {
 }
 
 function repoCardHTML(repo) {
-  const name = escapeHTML(repo.name);
+  // Long names may break after an underscore, a hyphen or before a
+  // capital; a hyphen at the very end is not shown.
+  const name = escapeHTML(repo.name.replace(/-+$/, "")).replace(/([_-])(?=.)|([a-z])(?=[A-Z])/g, "$1$2<wbr>");
   const description = repo.description
     ? `<p class="repo-card__desc">${escapeHTML(repo.description.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, ""))}</p>`
     : `<p class="repo-card__desc repo-card__desc--none">No description yet</p>`;
@@ -1316,22 +1326,6 @@ if (idCard && idFlip) {
   });
 }
 
-
-/* =========================================================
-   RESULTS BAND
-   The list is copied once (hidden from screen readers) so the row
-   can loop without a gap; with reduced motion it stays still.
-   ========================================================= */
-const marqueeList = document.querySelector(".marquee__list");
-if (marqueeList && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const track = document.createElement("div");
-  track.className = "marquee__track";
-  const copy = marqueeList.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true");
-  copy.querySelectorAll("[data-sync]").forEach((element) => element.removeAttribute("data-sync"));
-  marqueeList.replaceWith(track);
-  track.append(marqueeList, copy);
-}
 
 
 /* =========================================================

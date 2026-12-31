@@ -31,7 +31,7 @@ export function createPortal({ morph, STUDIES }) {
 
   /* ---------- What is on the page ---------- */
   const card = (id) => document.getElementById(`project-${id}`);
-  const frameOf = (id) => card(id)?.querySelector(".case__shot");
+  const frameOf = (id) => card(id)?.querySelector(".viewer__screen, .sheet__frame");
   const cardPicture = (id) => card(id)?.querySelector(".viewer__image, .sheet__body");
   const cardTitle = (id) => card(id)?.querySelector(".case__title");
   // The projects in the list right now (a filter may be on).

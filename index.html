@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- What this page may load and run. The hashes belong to the two inline
        scripts below: after editing one, run node tools/check-csp.mjs --write -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5omDTse++6drBTcBjOTi5NReUCgjAyVUNCGd5/1LPYc=' 'sha256-q1nuxA8P3EMv/WM4mjx47iX3a7m93y5Twg9u9+kFhvs='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; base-uri 'none'; form-action mailto:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oy9/YuieGOQh37t3SlKXx8v9BNIWlfAAkr2hvAeQSYk=' 'sha256-q1nuxA8P3EMv/WM4mjx47iX3a7m93y5Twg9u9+kFhvs='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; base-uri 'none'; form-action mailto:">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Shubham Bhavar, a Diploma in Computer Engineering student, Full Stack Java Developer, AI-augmented developer and problem solver building web applications with Java, Spring Boot, MySQL and React.">
   <meta name="author" content="Shubham Balasaheb Bhavar">
@@ -30,7 +30,7 @@
   <link rel="preload" href="fonts/inria-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=cinema1">
+  <link rel="stylesheet" href="style.css?v=design1">
   <!-- Before the first paint: "js" (the menu starts closed, reveals
        wait for their moment) and, on the first page of a visit with
        motion allowed, "intro" (the opening sequence plays once).
@@ -62,7 +62,7 @@
           if (!timer) timer = setTimeout(on, 1600);
         });
         var script = document.createElement("script");
-        script.src = "opening.js?v=cinema1";
+        script.src = "opening.js?v=design1";
         document.head.append(script);
         window.addEventListener("opening-plays", function () { clearTimeout(timer); timer = setTimeout(on, 5000); });
         window.addEventListener("opening-ends", on);
@@ -79,10 +79,10 @@
       });
     })(document.documentElement);
   </script>
-  <script src="script.js?v=cinema1" defer></script>
-  <script src="interactive.js?v=cinema1" defer></script>
-  <script src="motion.js?v=cinema1" type="module"></script>
-  <script src="cinema.js?v=cinema1" type="module"></script>
+  <script src="script.js?v=design1" defer></script>
+  <script src="interactive.js?v=design1" defer></script>
+  <script src="motion.js?v=design1" type="module"></script>
+  <script src="cinema.js?v=design1" type="module"></script>
 </head>
 <body class="dark">
   <!-- Theme, before the first paint: Dark Calm Teal is the default
@@ -150,14 +150,14 @@
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="#about"><span class="site-nav__num" aria-hidden="true">01</span>About</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#activity"><span class="site-nav__num" aria-hidden="true">02</span>Activity</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#projects"><span class="site-nav__num" aria-hidden="true">03</span>Projects</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#skills"><span class="site-nav__num" aria-hidden="true">04</span>Skills</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#achievements"><span class="site-nav__num" aria-hidden="true">05</span>Achievements</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#experience"><span class="site-nav__num" aria-hidden="true">06</span>Experience</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#contact"><span class="site-nav__num" aria-hidden="true">07</span>Contact</a></li>
-        <li class="site-nav__item site-nav__item--cv"><a class="site-nav__cv" href="files/Shubham-Bhavar-Resume.pdf" download>Resume<span class="visually-hidden"> (PDF, one page)</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#projects">Projects</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#skills">Skills</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#achievements">Achievements</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#experience">Experience</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#activity">Activity</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#about">About</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#contact">Contact</a></li>
+        <li class="site-nav__item site-nav__item--cv"><a class="site-nav__cv" href="files/Shubham-Bhavar-Resume.pdf" download><span class="visually-hidden">Download </span>CV<span class="visually-hidden"> (PDF, one page)</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
       </ul>
     </nav>
 
@@ -188,7 +188,7 @@
           solve programming problems every week, and use AI-assisted
           development to turn ideas into <em>practical software</em>.
         </p>
-        <p class="hero__location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Sangamner, Maharashtra, India &middot; Computer Engineering student</p>
+        <p class="hero__location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Sangamner, Maharashtra, India. Computer Engineering student</p>
 
         <ul class="hero__actions">
           <li><a class="button button--primary" href="#projects" data-magnetic>View my projects<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -252,45 +252,193 @@
         </section>
       </div>
 
+      <!-- Four results, each a link to its proof. The two live figures are
+           kept up to date by tools/sync-profile-data.mjs. -->
       <div class="hero__band">
-        <a class="scroll-cue" href="#about"><span>Scroll</span><span class="scroll-cue__line" aria-hidden="true"></span><span class="visually-hidden"> to About</span></a>
-        <div class="marquee" role="region" aria-label="Highlights" tabindex="0">
-          <ul class="marquee__list">
-            <li class="marquee__item">HackerRank Orchestrate, Oct 2026 <strong>Silver &middot; Rank 112 of 4,094</strong></li>
-            <li class="marquee__item">LeetCode <strong><span data-sync="leetcode-solved">750</span>+ problems solved</strong></li>
-            <li class="marquee__item">TechVerse Build The Next Big UI <strong>Rank 4 of 1,500+</strong></li>
-            <li class="marquee__item">HackerRank Orchestrate, Sept 2026 <strong>Bronze &middot; Rank 272 of 3,062</strong></li>
-            <li class="marquee__item">HackerRank <strong>Java 5-star gold</strong> &middot; SQL 3-star silver</li>
-            <li class="marquee__item">Mahindra All India Talent Scholarship <strong>1 of 500 in India</strong></li>
-            <li class="marquee__item">Diploma aggregate <strong>82.89%</strong></li>
-            <li class="marquee__item">GitHub <strong><span data-sync="github-total">1,173</span> contributions, last year</strong></li>
-          </ul>
-        </div>
+        <a class="scroll-cue" href="#projects"><span>Scroll</span><span class="scroll-cue__line" aria-hidden="true"></span><span class="visually-hidden"> to my projects</span></a>
+        <ul class="proof" aria-label="Results">
+          <li><a class="proof__link" href="#achievements"><strong>Top 3%</strong> <span>at HackerRank Orchestrate</span></a></li>
+          <li><a class="proof__link" href="#achievements"><strong>4th</strong> <span>of 1,500+ in a TechVerse contest</span></a></li>
+          <li><a class="proof__link" href="#coding-profiles"><strong><span data-sync="leetcode-solved">750</span>+</strong> <span>LeetCode problems solved</span></a></li>
+          <li><a class="proof__link" href="#activity"><strong data-sync="github-total">1,173</strong> <span>contributions on GitHub, last year</span></a></li>
+        </ul>
       </div>
     </section>
     </div>
 
-    <!-- ==================== NUMBERS ==================== -->
-    <section class="numbers" aria-label="In numbers">
-      <dl class="numbers__list">
-        <div class="numbers__item" data-reveal><dt class="numbers__label">LeetCode problems solved</dt><dd class="numbers__value"><span data-count="750" data-sync="leetcode-solved">750</span>+</dd></div>
-        <div class="numbers__item" data-reveal style="--d: 1"><dt class="numbers__label">HackerRank rank of 4,094 &middot; Silver</dt><dd class="numbers__value" data-count="112">112</dd></div>
-        <div class="numbers__item" data-reveal style="--d: 2"><dt class="numbers__label">TechVerse rank of 1,500+</dt><dd class="numbers__value" data-count="4">4</dd></div>
-        <div class="numbers__item" data-reveal style="--d: 3"><dt class="numbers__label">Diploma aggregate</dt><dd class="numbers__value"><span data-count="82.89" data-decimals="2">82.89</span>%</dd></div>
-        <div class="numbers__item" data-reveal style="--d: 4"><dt class="numbers__label">GitHub contributions, last year</dt><dd class="numbers__value" data-count="1173" data-sync="github-total">1,173</dd></div>
-        <div class="numbers__item" data-reveal style="--d: 5"><dt class="numbers__label">Mahindra scholars in India</dt><dd class="numbers__value">1 <small>of</small> <span data-count="500">500</span></dd></div>
-      </dl>
+    <!-- ==================== PROJECTS ==================== -->
+    <!-- The cards are built by renderProjects() in script.js from the
+         projects array; the filter buttons draw them again. With an odd
+         number the first one is the large one. -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <header class="section__head">
+        <span class="object" data-object><picture><source srcset="images/objects/parcel.avif" type="image/avif"><img src="images/objects/parcel.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title section-title--xl" id="projects-title" data-reveal>Projects I built and shipped</h2>
+        <p class="section__intro" data-reveal>From a full-stack gift website to a local AI assistant and a hackathon agent. The code is linked wherever it is public.</p>
+      </header>
+
+      <div class="project-filters" role="group" aria-labelledby="project-filters-label" hidden>
+        <p class="visually-hidden" id="project-filters-label">Filter by category</p>
+        <ul class="project-filters__list" id="project-filters"></ul>
+        <p class="visually-hidden" id="project-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="projects__list" id="project-list"></div>
+
+      <noscript>
+        <p class="projects__noscript">
+          The project list needs JavaScript. You can see all my projects on
+          <a href="https://github.com/Shubham-Bhavar">github.com/Shubham-Bhavar</a>.
+        </p>
+      </noscript>
+
+      <p class="projects__more"><a class="text-link" href="https://github.com/Shubham-Bhavar?tab=repositories" target="_blank" rel="noopener noreferrer">More on my GitHub<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </section>
 
-    <!-- ==================== FOR RECRUITERS: ROLE FIT ==================== -->
+    <!-- ==================== SKILLS ==================== -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <header class="section__head">
+        <span class="object" data-object><picture><source srcset="images/objects/toolbox.avif" type="image/avif"><img src="images/objects/toolbox.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title" id="skills-title" data-reveal>What I build with, and where I used it</h2>
+        <p class="section__intro" data-reveal>The five I use most, each with the work that shows it. Below them is everything else<span class="skills__how">: point at a key, or press it, to see where I used it</span>.</p>
+      </header>
+
+      <!-- The five I use most, each as a key of its own that goes down
+           under the pointer. A key leads to the work that shows the skill. -->
+      <ul class="core" aria-label="Core stack">
+        <li class="core__item" data-reveal><a class="core__link" href="#project-dsa">
+          <span class="core__key"><picture><source srcset="images/keys/java.avif" type="image/avif"><img src="images/keys/java.webp" width="2304" height="384" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="core__name">Java</span>
+          <span class="core__proof">GiftGenius&rsquo;s backend, <span data-sync="leetcode-solved">750</span>+ LeetCode problems, HackerRank certified</span>
+          <span class="core__see">DSA Journey<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a></li>
+        <li class="core__item" data-reveal style="--d: 1"><a class="core__link" href="#project-giftgenius">
+          <span class="core__key"><picture><source srcset="images/keys/spring.avif" type="image/avif"><img src="images/keys/spring.webp" width="2304" height="384" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="core__name">Spring Boot</span>
+          <span class="core__proof">GiftGenius&rsquo;s REST API, with Spring Security and JPA</span>
+          <span class="core__see">GiftGenius<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a></li>
+        <li class="core__item" data-reveal style="--d: 2"><a class="core__link" href="#coding-profiles">
+          <span class="core__key"><picture><source srcset="images/keys/mysql.avif" type="image/avif"><img src="images/keys/mysql.webp" width="2304" height="384" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="core__name">MySQL</span>
+          <span class="core__proof">GiftGenius&rsquo;s data, 50+ practice queries, 3-star SQL badge</span>
+          <span class="core__see">The badge<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a></li>
+        <li class="core__item" data-reveal style="--d: 3"><a class="core__link" href="#project-axon-ai">
+          <span class="core__key"><picture><source srcset="images/keys/react.avif" type="image/avif"><img src="images/keys/react.webp" width="2304" height="384" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="core__name">React</span>
+          <span class="core__proof">GiftGenius&rsquo;s storefront and the Axon AI page</span>
+          <span class="core__see">Axon AI<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a></li>
+        <li class="core__item" data-reveal style="--d: 4"><a class="core__link" href="#project-geni-ai">
+          <span class="core__key"><picture><source srcset="images/keys/python.avif" type="image/avif"><img src="images/keys/python.webp" width="2304" height="384" alt="" loading="lazy" decoding="async"></picture></span>
+          <span class="core__name">Python</span>
+          <span class="core__proof">GENI AI, ScamShield AI and Buy or Wait?</span>
+          <span class="core__see">GENI AI<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a></li>
+      </ul>
+
+      <div class="panels">
+        <div class="panel" data-reveal>
+          <h3 class="panel__title">Languages</h3>
+          <ul class="panel__skills">
+            <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s Spring Boot backend, and my LeetCode and HackerRank solutions.">Java</button></li>
+            <li><button class="skill" type="button" data-note="My MySQL practicals: 50+ queries with joins, subqueries and views.">SQL</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s React frontend, the Axon AI page and this portfolio.">JavaScript</button></li>
+            <li><button class="skill skill--core" type="button" data-note="GENI AI, ScamShield AI and Buy or Wait?.">Python</button></li>
+            <li><button class="skill" type="button" data-note="My C++ practice programs on GitHub.">C++</button></li>
+            <li><button class="skill" type="button" data-note="A password strength checker written in C.">C</button></li>
+          </ul>
+          <p class="panel__note">Java first; Python for AI work.</p>
+        </div>
+        <div class="panel" data-reveal style="--d: 1">
+          <h3 class="panel__title">Backend</h3>
+          <ul class="panel__skills">
+            <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s REST API.">Spring Boot</button></li>
+            <li><button class="skill" type="button" data-note="Spring practice projects with XML, Java and annotation-based configuration.">Spring Framework</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s backend security configuration.">Spring Security</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s data layer and my Spring practice projects.">Spring Data JPA / Hibernate</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s REST API serves its React frontend.">REST APIs</button></li>
+            <li><button class="skill" type="button" data-note="ScamShield AI&#x27;s backend and GENI AI.">Flask</button></li>
+          </ul>
+          <p class="panel__note">Controllers, services, repositories.</p>
+        </div>
+        <div class="panel" data-reveal style="--d: 2">
+          <h3 class="panel__title">Frontend</h3>
+          <ul class="panel__skills">
+            <li><button class="skill skill--core" type="button" data-note="GiftGenius and the Axon AI landing page.">React</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius and Axon AI are built with Vite.">Vite</button></li>
+            <li><button class="skill" type="button" data-note="This portfolio, with no framework, and a jewellery shop homepage.">HTML5</button></li>
+            <li><button class="skill" type="button" data-note="This portfolio, with no framework, and a jewellery shop homepage.">CSS3</button></li>
+            <li><button class="skill" type="button" data-note="Every page here works from 320px phones to wide screens.">Responsive design</button></li>
+          </ul>
+          <p class="panel__note">Responsive and accessible.</p>
+        </div>
+        <div class="panel" data-reveal style="--d: 3">
+          <h3 class="panel__title">Databases</h3>
+          <ul class="panel__skills">
+            <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s database and my MySQL practicals.">MySQL</button></li>
+            <li><button class="skill" type="button" data-note="GENI AI keeps conversations and notes locally in SQLite.">SQLite</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s tables for users, the catalog and recommendations.">Schema design</button></li>
+            <li><span class="skill skill--plain">Query optimization</span></li>
+            <li><span class="skill skill--plain">DBMS</span></li>
+          </ul>
+          <p class="panel__note">Relational first.</p>
+        </div>
+        <div class="panel" data-reveal>
+          <h3 class="panel__title">Testing &amp; quality</h3>
+          <ul class="panel__skills">
+            <li><button class="skill" type="button" data-note="Automated tests for the GiftGenius backend.">JUnit</button></li>
+            <li><span class="skill skill--plain">Postman</span></li>
+            <li><button class="skill" type="button" data-note="I review every change, including AI-generated code, before I rely on it.">Code review</button></li>
+          </ul>
+          <p class="panel__note">Tested before it ships.</p>
+        </div>
+        <div class="panel" data-reveal style="--d: 1">
+          <h3 class="panel__title">DevOps &amp; hosting</h3>
+          <ul class="panel__skills">
+            <li><button class="skill" type="button" data-note="All my public code is on GitHub, with this portfolio and its daily updates.">Git &amp; GitHub</button></li>
+            <li><button class="skill" type="button" data-note="Builds GiftGenius and my Spring projects.">Maven</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius has a Dockerfile and a Docker Compose setup.">Docker</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s CI workflows and this portfolio&#x27;s daily data refresh.">GitHub Actions</button></li>
+            <li><button class="skill" type="button" data-note="GiftGenius and the Axon AI page are live on Vercel.">Vercel</button></li>
+            <li><button class="skill" type="button" data-note="I deployed ScamShield AI&#x27;s Flask backend on Railway.">Railway</button></li>
+            <li><button class="skill" type="button" data-note="This portfolio is served from GitHub Pages.">GitHub Pages</button></li>
+          </ul>
+          <p class="panel__note">From commit to a live URL.</p>
+        </div>
+        <div class="panel" data-reveal style="--d: 2">
+          <h3 class="panel__title">AI &amp; workflow</h3>
+          <ul class="panel__skills">
+            <li><button class="skill" type="button" data-note="GENI AI runs a small language model on my laptop.">Ollama</button></li>
+            <li><button class="skill" type="button" data-note="Buy or Wait? and my HackerRank Orchestrate audit agent.">AI agents</button></li>
+            <li><button class="skill" type="button" data-note="Buy or Wait? uses a model only to read messages and images.">Language model APIs</button></li>
+            <li><button class="skill" type="button" data-note="An AI quote generator built around structured prompts.">Prompt engineering</button></li>
+            <li><span class="skill skill--plain">AI-assisted development</span></li>
+          </ul>
+          <p class="panel__note">Models for messy input; code for rules.</p>
+        </div>
+        <div class="panel" data-reveal style="--d: 3">
+          <h3 class="panel__title">Fundamentals</h3>
+          <ul class="panel__skills">
+            <li><span class="skill skill--plain">Object-oriented programming</span></li>
+            <li><button class="skill" type="button" data-note="LeetCode and HackerRank problems, mostly in Java.">Data structures &amp; algorithms</button></li>
+            <li><span class="skill skill--plain">Problem solving</span></li>
+          </ul>
+          <p class="panel__note">Practised every week.</p>
+        </div>
+      </div>
+      <p class="skills__learning" data-reveal><span>Learning now:</span> microservices and the wider Spring ecosystem</p>
+    </section>
+
+    <!-- ==================== ROLE CHECK ==================== -->
     <!-- Reads a job description in the browser and lists which of its
          skills are on this page, with the proof, and which are not.
-         interactive.js builds the result from the Skills section below. -->
-    <section class="section fit" id="fit" aria-labelledby="fit-title">
+         interactive.js builds the result from the Skills section above. -->
+    <section class="section section--sub fit" id="fit" aria-labelledby="fit-title">
       <header class="section__head">
-        <span class="object" data-object><img src="images/objects/clipboard.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>For recruiters</span></p>
-        <h2 class="section-title" id="fit-title" data-reveal>Paste the job. <em>See the proof.</em></h2>
+        <span class="object" data-object><picture><source srcset="images/objects/clipboard.avif" type="image/avif"><img src="images/objects/clipboard.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title" id="fit-title" data-reveal>Paste the job. See the proof.</h2>
         <p class="section__intro" data-reveal>Each skill your role asks for is matched to a project where I used it. What I have not shown yet is listed too.</p>
       </header>
 
@@ -328,26 +476,308 @@
       <noscript><p>This tool needs JavaScript. My <a href="#skills">skills</a> and <a href="files/Shubham-Bhavar-Resume.pdf">CV</a> are here without it.</p></noscript>
     </section>
 
-    <!-- ==================== 01 ABOUT ==================== -->
+    <!-- ==================== ACHIEVEMENTS ==================== -->
+    <section class="section achievements" id="achievements" aria-labelledby="achievements-title">
+      <header class="section__head">
+        <span class="object" data-object><picture><source srcset="images/objects/trophy.avif" type="image/avif"><img src="images/objects/trophy.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title" id="achievements-title" data-reveal>Ranks, medals and a scholarship</h2>
+      </header>
+
+      <div class="awards">
+        <article class="flip" data-flip data-reveal>
+          <div class="flip__turn">
+            <div class="award award--medal flip__face">
+              <p class="award__label">HackerRank Orchestrate, October 2026</p>
+              <h3 class="award__title">Silver medal, <br>Rank 112 of 4,094</h3>
+              <p class="award__text">Top 3%, with an agent that checks deletion requests.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: silver medal</span></button>
+              <span class="object award__object" data-object><picture><source srcset="images/objects/medal-silver.avif" type="image/avif"><img src="images/objects/medal-silver.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">What the agent did</h3>
+              <ul class="award__facts"><li>Checked each deletion request against 94 evidence files</li><li>Read database copies, logs and exported records</li><li>Certificate of Achievement from HackerRank</li></ul>
+              <div class="award__actions"><a class="award__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">HackerRank profile<span class="visually-hidden">: see the medal (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: silver medal</span></button></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip" data-flip data-reveal style="--d: 1">
+          <div class="flip__turn">
+            <div class="award award--medal flip__face">
+              <p class="award__label">HackerRank Orchestrate, September 2026</p>
+              <h3 class="award__title">Bronze medal, <br>Rank 272 of 3,062</h3>
+              <p class="award__text">Top 9%, with &ldquo;Buy or Wait?&rdquo;, a financial decision agent.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: bronze medal</span></button>
+              <span class="object award__object" data-object><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">What the agent did</h3>
+              <ul class="award__facts"><li>Built within 24 hours</li><li>Decides for 250 requests if a purchase is affordable, and how to pay</li><li>The model reads messages and pictures; Python does the sums</li></ul>
+              <div class="award__actions"><a class="award__link" href="#case-buy-or-wait" data-case-link>Case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="award__link" href="https://github.com/Shubham-Bhavar/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> of Buy or Wait? (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: bronze medal</span></button></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip" data-flip data-reveal>
+          <div class="flip__turn">
+            <div class="award award--medal flip__face">
+              <p class="award__label">TechVerse, Build The Next Big UI</p>
+              <h3 class="award__title">Rank 4 of 1,500+</h3>
+              <p class="award__text">Shortlisted finalist, for GiftGenius.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: TechVerse rank</span></button>
+              <span class="object award__object" data-object><picture><source srcset="images/objects/rosette.avif" type="image/avif"><img src="images/objects/rosette.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">What I entered</h3>
+              <ul class="award__facts"><li>GiftGenius, my gift store with a gift finder</li><li>Hosted on Unstop, organised by TechVerse Solutions</li></ul>
+              <div class="award__actions"><a class="award__link" href="#case-giftgenius" data-case-link>Case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="award__link" href="https://unstop.com/hackathons/build-the-next-big-ui-techverse-solutions-1702167/case-submissions/813619" target="_blank" rel="noopener noreferrer">The submission<span class="visually-hidden"> on Unstop (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: TechVerse rank</span></button></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip" data-flip data-reveal style="--d: 1">
+          <div class="flip__turn">
+            <div class="award award--medal flip__face">
+              <p class="award__label">Scholarship</p>
+              <h3 class="award__title">Mahindra All India Talent Scholarship</h3>
+              <p class="award__text">One of 500 students selected across India.</p>
+              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: Mahindra scholarship</span></button>
+              <span class="object award__object" data-object><picture><source srcset="images/objects/scroll.avif" type="image/avif"><img src="images/objects/scroll.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+            </div>
+            <div class="award flip__face flip__face--back" inert>
+              <h3 class="award__back-title">How it is given</h3>
+              <ul class="award__facts"><li>On academic merit</li><li>My diploma aggregate is 82.89%</li></ul>
+              <div class="award__actions"><a class="award__link" href="#education">My education<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: Mahindra scholarship</span></button></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="award award--wide award--profiles" data-reveal style="--d: 2" id="coding-profiles">
+          <h3 class="award__title">Practice, in public</h3>
+          <ul class="profiles">
+            <li class="profile-card">
+              <p class="profile-card__name">LeetCode</p>
+              <p class="profile-card__value"><span data-sync="leetcode-solved">750</span>+</p>
+              <p class="profile-card__text">problems solved, mostly in Java; checked <time datetime="2026-12-11" data-sync="leetcode-checked">11 Dec 2026</time></p>
+              <a class="profile-card__link" href="https://leetcode.com/u/Shubham-Bhavar/" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: LeetCode (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </li>
+            <li class="profile-card">
+              <p class="profile-card__name">HackerRank</p>
+              <p class="profile-card__value"><span data-sync="hackerrank-medals">3</span><span class="medals" aria-hidden="true"><span class="object"><picture><source srcset="images/objects/medal-silver.avif" type="image/avif"><img src="images/objects/medal-silver.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span><span class="object"><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span><span class="object"><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span></span></p>
+              <p class="profile-card__text">medals: <span data-sync="hackerrank-silver">1</span> silver and <span data-sync="hackerrank-bronze">2</span> bronze; checked <time datetime="2026-12-27" data-sync="hackerrank-checked">27 Dec 2026</time></p>
+              <ul class="hr-badges" aria-label="HackerRank skill badges">
+                <li class="hr-badge hr-badge--gold">
+                  <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                  <span class="hr-badge__name">Java</span>
+                  <span class="hr-badge__stars" style="--n: 5" aria-hidden="true"></span>
+                  <span class="hr-badge__level">Gold<span class="visually-hidden"> badge, 5 stars</span></span>
+                </li>
+                <li class="hr-badge hr-badge--silver">
+                  <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg></span>
+                  <span class="hr-badge__name">SQL</span>
+                  <span class="hr-badge__stars" style="--n: 3" aria-hidden="true"></span>
+                  <span class="hr-badge__level">Silver<span class="visually-hidden"> badge, 3 stars</span></span>
+                </li>
+              </ul>
+              <a class="profile-card__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: HackerRank (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </li>
+            <li class="profile-card">
+              <p class="profile-card__name">GitHub</p>
+              <p class="profile-card__value" data-sync="github-total">1,173</p>
+              <p class="profile-card__text">contributions, last year; updated <time datetime="2026-12-30" data-sync="github-updated">30 Dec 2026</time></p>
+              <a class="profile-card__link" href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: GitHub (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+    <section class="section path" id="experience" aria-labelledby="experience-title">
+      <header class="section__head">
+        <span class="object" data-object><picture><source srcset="images/objects/gradcap.avif" type="image/avif"><img src="images/objects/gradcap.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title" id="experience-title" data-reveal>An internship, a diploma and four certificates</h2>
+      </header>
+
+      <div class="path__grid">
+        <ol class="timeline" data-timeline>
+          <li class="timeline__group" data-reveal>Experience</li>
+          <li class="timeline__item" data-reveal>
+            <p class="timeline__when">Completed, 4 weeks</p>
+            <h3 class="timeline__title">Full stack development internship</h3>
+            <p class="timeline__where">SkillMe</p>
+            <p class="timeline__note">I built this portfolio in four weekly tasks:</p>
+            <ul class="timeline__list">
+              <li>A semantic HTML page, styled with CSS.</li>
+              <li>A responsive layout, with project cards and filters from JavaScript data.</li>
+              <li>My live GitHub repos through the API, and light and dark themes.</li>
+              <li>A validated contact form, accessibility, a terminal and a role check.</li>
+            </ul>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <p class="timeline__when">Ongoing</p>
+            <h3 class="timeline__title">Independent project development</h3>
+            <p class="timeline__where">Self-directed projects and hackathons</p>
+            <p class="timeline__note">What I build on my own, alongside the diploma:</p>
+            <ul class="timeline__list">
+              <li>Built GiftGenius, a full-stack gift discovery website with a Spring Boot REST API, a MySQL database and a React frontend.</li>
+              <li>Wrote automated tests for the GiftGenius backend and frontend.</li>
+              <li>Developed GENI AI, a local-first AI assistant for Windows in Python and Flask, with approval required for actions that modify files.</li>
+              <li>Built AI agents in Python during time-limited HackerRank events, including &ldquo;Buy or Wait?&rdquo;.</li>
+            </ul>
+          </li>
+          <li class="timeline__group" id="education" data-reveal>Education</li>
+          <li class="timeline__item" data-reveal>
+            <p class="timeline__when">Now, until <time datetime="2031">2031</time></p>
+            <h3 class="timeline__title">Diploma in Computer Engineering</h3>
+            <p class="timeline__where">Government Polytechnic, Ahilyanagar (MSBTE)</p>
+            <p class="timeline__chip">Aggregate 82.89%</p>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <p class="timeline__when">Completed</p>
+            <h3 class="timeline__title">Secondary School Certificate (SSC), Class 10</h3>
+            <p class="timeline__where">Dnyandeep Madhyamik Vidyalaya, Gunjalwadi (Maharashtra State Board)</p>
+            <p class="timeline__chip">92%</p>
+          </li>
+        </ol>
+
+        <div class="certs" data-reveal>
+          <h3 class="certs__title">Certificates</h3>
+          <ul class="certs__list">
+            <li class="cert">
+              <p class="cert__issuer">HackerRank</p>
+              <img class="cert__thumb" src="images/certifications/hackerrank-orchestrate-october-2026-certificate.webp" width="720" height="490" loading="lazy" decoding="async" alt="">
+              <div>
+                <p class="cert__name">Certificate of Achievement: Orchestrate, October 2026</p>
+                <p class="cert__for">For building and deploying an AI agent</p>
+                <details class="cert__view">
+                  <summary>View certificate</summary>
+                  <img src="images/certifications/hackerrank-orchestrate-october-2026-certificate.webp" width="720" height="490" loading="lazy" alt="HackerRank Orchestrate certificate of achievement awarded to Shubham Bhavar for the October 2026 edition, showing final rank 112 of 4,094.">
+                </details>
+              </div>
+            </li>
+            <li class="cert">
+              <p class="cert__issuer">HackerRank</p>
+              <img class="cert__thumb" src="images/certifications/hackerrank-orchestrate-september-2026-certificate.webp" width="720" height="490" loading="lazy" decoding="async" alt="">
+              <div>
+                <p class="cert__name">Certificate of Achievement: Orchestrate, September 2026</p>
+                <p class="cert__for">For building and deploying an AI agent</p>
+                <details class="cert__view">
+                  <summary>View certificate</summary>
+                  <img src="images/certifications/hackerrank-orchestrate-september-2026-certificate.webp" width="720" height="490" loading="lazy" alt="HackerRank Orchestrate certificate of achievement awarded to Shubham Bhavar for the September 2026 edition, showing final rank 272 of 3,062.">
+                </details>
+              </div>
+            </li>
+            <li class="cert">
+              <p class="cert__issuer">HackerRank, <time datetime="2026-05-27">27 May 2026</time></p>
+              <img class="cert__thumb" src="images/certifications/hackerrank-java-basic-certificate.webp" width="720" height="544" loading="lazy" decoding="async" alt="">
+              <div>
+                <p class="cert__name">Skill Certificate: Java (Basic)</p>
+                <p class="cert__for">Passed the HackerRank Java (Basic) skill certification test</p>
+                <details class="cert__view">
+                  <summary>View certificate</summary>
+                  <img src="images/certifications/hackerrank-java-basic-certificate.webp" width="720" height="544" loading="lazy" alt="HackerRank certificate of accomplishment in Java (Basic) presented to Shubham Bhavar, earned on 27 May 2026, certificate ID 144BCD62A35F.">
+                </details>
+                <a class="cert__verify" href="https://www.hackerrank.com/certificates/144bcd62a35f" target="_blank" rel="noopener noreferrer">Verify, ID 144BCD62A35F<span class="visually-hidden"> on HackerRank (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+              </div>
+            </li>
+            <li class="cert">
+              <p class="cert__issuer">Unstop</p>
+              <img class="cert__thumb" src="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp" width="720" height="509" loading="lazy" decoding="async" alt="">
+              <div>
+                <p class="cert__name">Certificate of Participation: Build The Next Big UI</p>
+                <p class="cert__for">For TechVerse Solutions</p>
+                <details class="cert__view">
+                  <summary>View certificate</summary>
+                  <img src="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp" width="720" height="509" loading="lazy" alt="Unstop certificate of participation stating that Shubham Bhavar from Government Polytechnic Ahmednagar, Maharashtra participated in Build The Next Big UI, organised by TechVerse Solutions.">
+                </details>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY ==================== -->
+    <section class="section activity" id="activity" aria-labelledby="activity-title">
+      <header class="section__head">
+        <span class="object" data-object><picture><source srcset="images/objects/bars.avif" type="image/avif"><img src="images/objects/bars.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title" id="activity-title" data-reveal>My year on GitHub, day by day</h2>
+      </header>
+
+      <div class="heatmap" data-heatmap data-src="data/contributions.json" data-reveal>
+        <div class="heatmap__top">
+          <div class="heatmap__ranges" role="group" aria-label="Period">
+            <button class="heatmap__range" type="button" data-range="365" aria-pressed="true">Full year</button>
+            <button class="heatmap__range" type="button" data-range="182" aria-pressed="false">6 months</button>
+            <button class="heatmap__range" type="button" data-range="90" aria-pressed="false">90 days</button>
+          </div>
+          <p class="heatmap__source"><span class="heatmap__tag"><span class="mark" aria-hidden="true"></span>Real data</span> from my public calendar, <a href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">@Shubham-Bhavar<span class="visually-hidden"> (opens in a new tab)</span></a>, on <span data-heatmap-snapshot>30 Dec 2026</span></p>
+        </div>
+        <dl class="heatmap__stats">
+          <div><dt>Contributions</dt><dd data-stat="total" data-sync="github-total">1,173</dd><dd class="heatmap__sub" data-stat="span">31 Dec 2025 – 30 Dec 2026</dd></div>
+          <div><dt>Active days</dt><dd data-stat="active">213</dd><dd class="heatmap__sub" data-stat="of">of 365 days</dd></div>
+          <div><dt>Longest streak</dt><dd data-stat="streak">207</dd><dd class="heatmap__sub">consecutive days</dd></div>
+          <div><dt>Busiest day</dt><dd data-stat="busiest">32</dd><dd class="heatmap__sub" data-stat="busiest-date">20 Jun 2026</dd></div>
+        </dl>
+        <div class="heatmap__board">
+          <div class="heatmap__grid" data-heatmap-grid role="grid" aria-label="Contributions per day. Use the arrow keys to move between days."></div>
+        </div>
+        <div class="heatmap__bottom">
+          <p class="heatmap__readout" data-heatmap-readout aria-live="polite">Pick a day to see its count.</p>
+          <p class="heatmap__legend" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GITHUB REPOS (live) ==================== -->
+    <!-- The cards are built by loadRepos() in script.js from the GitHub
+         REST API each time the page opens. -->
+    <section class="section section--sub repos" id="repos" aria-labelledby="repos-title">
+      <header class="section__head">
+        <span class="object" data-object><picture><source srcset="images/objects/folder.avif" type="image/avif"><img src="images/objects/folder.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+        <h2 class="section-title" id="repos-title" data-reveal>My GitHub repos</h2>
+        <p class="section__intro" data-reveal>The eight that show my work best, live from GitHub. The rest are one click away.</p>
+      </header>
+
+      <div class="repos__bar" hidden>
+        <label class="repos__label" for="repo-language">Language</label>
+        <span class="repos__select-wrap"><select class="repos__select" id="repo-language"></select></span>
+        <p class="repos__count" id="repo-count" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="repos__status" id="repo-status" role="status" aria-live="polite">
+        <p class="repos__loading">Loading...</p>
+      </div>
+
+      <ul class="repos__list" id="repo-list" aria-busy="true"></ul>
+
+      <noscript>
+        <p class="projects__noscript">
+          The live repository list needs JavaScript. You can see every repository on
+          <a href="https://github.com/Shubham-Bhavar?tab=repositories">github.com/Shubham-Bhavar</a>.
+        </p>
+      </noscript>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <!-- The section rises like water: three waves (cinema.js). -->
       <svg class="about__surface" data-liquid viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78Q300 58 600 78T1200 78V200H0Z"/><path d="M0 108Q300 124 600 108T1200 108V200H0Z"/><path d="M0 140Q300 130 600 140T1200 140V200H0Z"/></svg>
       <header class="section__head">
-        <p class="section__eyebrow" data-reveal><span>01</span> About</p>
-        <h2 class="section-title" id="about-title" data-reveal>Backend first, but I care about <em>every layer</em></h2>
+        <h2 class="section-title" id="about-title" data-reveal>Backend first, but I care about every layer</h2>
       </header>
 
       <div class="about__grid">
         <!-- The portrait, framed on the studio wall. -->
         <div class="about__portrait" data-reveal>
           <div class="portrait" data-tilt>
-            <figure class="portrait__frame" data-drop>
+            <div class="portrait__frame" data-drop>
               <span class="portrait__drop" aria-hidden="true"></span><span class="portrait__drop" aria-hidden="true"></span>
               <div class="portrait__arch">
                 <img class="portrait__photo" src="images/profile.webp" width="616" height="823" loading="lazy" alt="Portrait of Shubham Bhavar in a black suit, white shirt and blue tie">
               </div>
-              <figcaption class="portrait__caption"><span>Fig. 01</span><span>Computer Engineering diploma</span></figcaption>
-            </figure>
+            </div>
           </div>
         </div>
 
@@ -371,28 +801,24 @@
         </div>
       </div>
 
-      <ol class="principles">
+      <ul class="principles">
           <li class="principle" data-reveal>
-            <span class="principle__num" aria-hidden="true">I.</span>
-            <div><h3 class="principle__title">Clear architecture</h3>
-            <p class="principle__text">Controllers, services and data access stay apart, so each part of the code has one clear job.</p></div>
+            <h3 class="principle__title">Clear architecture</h3>
+            <p class="principle__text">Controllers, services and data access stay apart, so each part of the code has one clear job.</p>
           </li>
           <li class="principle" data-reveal style="--d: 1">
-            <span class="principle__num" aria-hidden="true">II.</span>
-            <div><h3 class="principle__title">Code for rules and logic</h3>
-            <p class="principle__text">Language models for messy input such as text and images; regular code for <code>rules</code> and <code>calculations</code>.</p></div>
+            <h3 class="principle__title">Code for rules and logic</h3>
+            <p class="principle__text">Language models for messy input such as text and images; regular code for <code>rules</code> and <code>calculations</code>.</p>
           </li>
           <li class="principle" data-reveal style="--d: 2">
-            <span class="principle__num" aria-hidden="true">III.</span>
-            <div><h3 class="principle__title">Testing and reliability</h3>
-            <p class="principle__text">Automated tests and code review, including for AI-generated code, before I rely on it.</p></div>
+            <h3 class="principle__title">Testing and reliability</h3>
+            <p class="principle__text">Automated tests and code review, including for AI-generated code, before I rely on it.</p>
           </li>
           <li class="principle" data-reveal style="--d: 3">
-            <span class="principle__num" aria-hidden="true">IV.</span>
-            <div><h3 class="principle__title">Continuous learning</h3>
-            <p class="principle__text">Learn a concept, use it in a project, then improve it through regular practice.</p></div>
+            <h3 class="principle__title">Continuous learning</h3>
+            <p class="principle__text">Learn a concept, use it in a project, then improve it through regular practice.</p>
           </li>
-      </ol>
+      </ul>
 
       <div class="about__facts">
         <!-- A student ID card: every line on it is a fact from the CV. The
@@ -462,464 +888,13 @@
       </div>
     </section>
 
-    <!-- ==================== 02 ACTIVITY ==================== -->
-    <section class="section activity" id="activity" aria-labelledby="activity-title">
-      <header class="section__head">
-        <span class="object" data-object><img src="images/objects/bars.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>02</span> Commit log</p>
-        <h2 class="section-title" id="activity-title" data-reveal>What I built this year, <em>day by day</em></h2>
-      </header>
-
-      <div class="heatmap" data-heatmap data-src="data/contributions.json" data-reveal>
-        <div class="heatmap__top">
-          <div class="heatmap__ranges" role="group" aria-label="Period">
-            <button class="heatmap__range" type="button" data-range="365" aria-pressed="true">Full year</button>
-            <button class="heatmap__range" type="button" data-range="182" aria-pressed="false">6 months</button>
-            <button class="heatmap__range" type="button" data-range="90" aria-pressed="false">90 days</button>
-          </div>
-          <p class="heatmap__source"><span class="heatmap__tag"><span class="mark" aria-hidden="true"></span>Real data</span> My public GitHub calendar, <a href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">@Shubham-Bhavar<span class="visually-hidden"> (opens in a new tab)</span></a> &middot; snapshot <span data-heatmap-snapshot>30 Dec 2026</span></p>
-        </div>
-        <dl class="heatmap__stats">
-          <div><dt>Contributions</dt><dd data-stat="total" data-sync="github-total">1,173</dd><dd class="heatmap__sub" data-stat="span">31 Dec 2025 – 30 Dec 2026</dd></div>
-          <div><dt>Active days</dt><dd data-stat="active">213</dd><dd class="heatmap__sub" data-stat="of">of 365 days</dd></div>
-          <div><dt>Longest streak</dt><dd data-stat="streak">207</dd><dd class="heatmap__sub">consecutive days</dd></div>
-          <div><dt>Busiest day</dt><dd data-stat="busiest">32</dd><dd class="heatmap__sub" data-stat="busiest-date">20 Jun 2026</dd></div>
-        </dl>
-        <div class="heatmap__board">
-          <div class="heatmap__grid" data-heatmap-grid role="grid" aria-label="Contributions per day. Use the arrow keys to move between days."></div>
-        </div>
-        <div class="heatmap__bottom">
-          <p class="heatmap__readout" data-heatmap-readout aria-live="polite">Pick a day to see its count.</p>
-          <p class="heatmap__legend" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 03 PROJECTS ==================== -->
-    <!-- Project rows are built by renderProjects() in script.js from
-         the projects array; the filter buttons re-render the list. -->
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <header class="section__head">
-        <span class="object" data-object><img src="images/objects/parcel.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>03</span> Selected work</p>
-        <h2 class="section-title" id="projects-title" data-reveal>Projects I <em>built and shipped</em></h2>
-        <p class="section__intro" data-reveal>From a full-stack gift website to a local AI assistant and two hackathon agents. The code is linked wherever it is public.</p>
-      </header>
-
-      <div class="project-filters" role="group" aria-labelledby="project-filters-label" hidden>
-        <p class="project-filters__label" id="project-filters-label">Filter by category</p>
-        <ul class="project-filters__list" id="project-filters"></ul>
-        <p class="project-filters__status" id="project-status" role="status" aria-live="polite"></p>
-      </div>
-
-      <div class="projects__list" id="project-list"></div>
-
-      <noscript>
-        <p class="projects__noscript">
-          The project list needs JavaScript. You can see all my projects on
-          <a href="https://github.com/Shubham-Bhavar">github.com/Shubham-Bhavar</a>.
-        </p>
-      </noscript>
-
-      <p class="projects__more"><a class="text-link" href="https://github.com/Shubham-Bhavar?tab=repositories" target="_blank" rel="noopener noreferrer">More on my GitHub<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-    </section>
-
-    <!-- ==================== 03 · GITHUB REPOS (live) ==================== -->
-    <!-- Part of the Projects chapter, so it shares its number. The
-         cards are built by loadRepos() in script.js from the GitHub
-         REST API each time the page opens. -->
-    <section class="section repos" id="repos" aria-labelledby="repos-title">
-      <header class="section__head">
-        <span class="object" data-object><img src="images/objects/folder.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>Live from GitHub</span></p>
-        <h2 class="section-title" id="repos-title" data-reveal>My GitHub <em>repos</em></h2>
-        <p class="section__intro" data-reveal>The eight that show my work best, live from GitHub. The rest are one click away.</p>
-      </header>
-
-      <div class="repos__bar" hidden>
-        <label class="repos__label" for="repo-language">Language</label>
-        <span class="repos__select-wrap"><select class="repos__select" id="repo-language"></select></span>
-        <p class="repos__count" id="repo-count" role="status" aria-live="polite"></p>
-      </div>
-
-      <div class="repos__status" id="repo-status" role="status" aria-live="polite">
-        <p class="repos__loading">Loading...</p>
-      </div>
-
-      <ul class="repos__list" id="repo-list" aria-busy="true"></ul>
-
-      <noscript>
-        <p class="projects__noscript">
-          The live repository list needs JavaScript. You can see every repository on
-          <a href="https://github.com/Shubham-Bhavar?tab=repositories">github.com/Shubham-Bhavar</a>.
-        </p>
-      </noscript>
-    </section>
-
-    <!-- ==================== 04 SKILLS ==================== -->
-    <section class="section skills" id="skills" aria-labelledby="skills-title">
-      <header class="section__head">
-        <span class="object" data-object><img src="images/objects/keys.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>04</span> Toolkit</p>
-        <h2 class="section-title" id="skills-title" data-reveal>The tools I <em>build with</em></h2>
-        <p class="section__intro" data-reveal>My core stack first, with where it is proven. Below, everything else I use; hover, focus or tap a highlighted skill to see where.</p>
-      </header>
-
-      <div class="core">
-        <h3 class="core__title" data-reveal>Core stack</h3>
-        <ul class="core__keys">
-          <li class="keycap" data-reveal style="--d: 0">
-            <span class="keycap__role">Main language</span>
-            <span class="keycap__name">Java</span>
-            <span class="keycap__proof">GiftGenius backend, <span data-sync="leetcode-solved">750</span>+ LeetCode, HackerRank certified</span>
-          </li>
-          <li class="keycap" data-reveal style="--d: 1">
-            <span class="keycap__role">Backend</span>
-            <span class="keycap__name">Spring Boot</span>
-            <span class="keycap__proof">GiftGenius REST API with Spring Security and JPA</span>
-          </li>
-          <li class="keycap" data-reveal style="--d: 2">
-            <span class="keycap__role">Database</span>
-            <span class="keycap__name">MySQL</span>
-            <span class="keycap__proof">GiftGenius data, 50+ queries, 3-star SQL badge</span>
-          </li>
-          <li class="keycap" data-reveal style="--d: 3">
-            <span class="keycap__role">Frontend</span>
-            <span class="keycap__name">React</span>
-            <span class="keycap__proof">GiftGenius and the Axon AI page</span>
-          </li>
-          <li class="keycap" data-reveal style="--d: 4">
-            <span class="keycap__role">AI work</span>
-            <span class="keycap__name">Python</span>
-            <span class="keycap__proof">GENI AI, ScamShield AI, Buy or Wait?</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="panels">
-        <div class="panel" data-reveal>
-          <h3 class="panel__title"><span>01</span> Languages</h3>
-          <ul class="panel__skills">
-            <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s Spring Boot backend, and my LeetCode and HackerRank solutions.">Java</button></li>
-            <li><button class="skill" type="button" data-note="My MySQL practicals: 50+ queries with joins, subqueries and views.">SQL</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s React frontend, the Axon AI page and this portfolio.">JavaScript</button></li>
-            <li><button class="skill skill--core" type="button" data-note="GENI AI, ScamShield AI and Buy or Wait?.">Python</button></li>
-            <li><button class="skill" type="button" data-note="My C++ practice programs on GitHub.">C++</button></li>
-            <li><button class="skill" type="button" data-note="A password strength checker written in C.">C</button></li>
-          </ul>
-          <p class="panel__note">Java first; Python for AI work.</p>
-        </div>
-        <div class="panel" data-reveal style="--d: 1">
-          <h3 class="panel__title"><span>02</span> Backend</h3>
-          <ul class="panel__skills">
-            <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s REST API.">Spring Boot</button></li>
-            <li><button class="skill" type="button" data-note="Spring practice projects with XML, Java and annotation-based configuration.">Spring Framework</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s backend security configuration.">Spring Security</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s data layer and my Spring practice projects.">Spring Data JPA / Hibernate</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s REST API serves its React frontend.">REST APIs</button></li>
-            <li><button class="skill" type="button" data-note="ScamShield AI&#x27;s backend and GENI AI.">Flask</button></li>
-          </ul>
-          <p class="panel__note">Controllers, services, repositories.</p>
-        </div>
-        <div class="panel" data-reveal style="--d: 2">
-          <h3 class="panel__title"><span>03</span> Frontend</h3>
-          <ul class="panel__skills">
-            <li><button class="skill skill--core" type="button" data-note="GiftGenius and the Axon AI landing page.">React</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius and Axon AI are built with Vite.">Vite</button></li>
-            <li><button class="skill" type="button" data-note="This portfolio, written by hand, and a jewellery shop homepage.">HTML5</button></li>
-            <li><button class="skill" type="button" data-note="This portfolio, written by hand, and a jewellery shop homepage.">CSS3</button></li>
-            <li><button class="skill" type="button" data-note="Every page here works from 375px phones to wide screens.">Responsive design</button></li>
-          </ul>
-          <p class="panel__note">Responsive and accessible.</p>
-        </div>
-        <div class="panel" data-reveal style="--d: 3">
-          <h3 class="panel__title"><span>04</span> Databases</h3>
-          <ul class="panel__skills">
-            <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s database and my MySQL practicals.">MySQL</button></li>
-            <li><button class="skill" type="button" data-note="GENI AI keeps conversations and notes locally in SQLite.">SQLite</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s tables for users, the catalog and recommendations.">Schema design</button></li>
-            <li><span class="skill skill--plain">Query optimization</span></li>
-            <li><span class="skill skill--plain">DBMS</span></li>
-          </ul>
-          <p class="panel__note">Relational first.</p>
-        </div>
-        <div class="panel" data-reveal>
-          <h3 class="panel__title"><span>05</span> Testing &amp; quality</h3>
-          <ul class="panel__skills">
-            <li><button class="skill" type="button" data-note="Automated tests for the GiftGenius backend.">JUnit</button></li>
-            <li><span class="skill skill--plain">Postman</span></li>
-            <li><button class="skill" type="button" data-note="I review every change, including AI-generated code, before I rely on it.">Code review</button></li>
-          </ul>
-          <p class="panel__note">Tested before it ships.</p>
-        </div>
-        <div class="panel" data-reveal style="--d: 1">
-          <h3 class="panel__title"><span>06</span> DevOps &amp; hosting</h3>
-          <ul class="panel__skills">
-            <li><button class="skill" type="button" data-note="Every project on this page has its code on GitHub.">Git &amp; GitHub</button></li>
-            <li><button class="skill" type="button" data-note="Builds GiftGenius and my Spring projects.">Maven</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius has a Dockerfile and a Docker Compose setup.">Docker</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius&#x27;s CI workflows and this portfolio&#x27;s daily data refresh.">GitHub Actions</button></li>
-            <li><button class="skill" type="button" data-note="GiftGenius and the Axon AI page are live on Vercel.">Vercel</button></li>
-            <li><button class="skill" type="button" data-note="ScamShield AI&#x27;s Flask backend runs on Railway.">Railway</button></li>
-            <li><button class="skill" type="button" data-note="This portfolio is served from GitHub Pages.">GitHub Pages</button></li>
-          </ul>
-          <p class="panel__note">From commit to a live URL.</p>
-        </div>
-        <div class="panel" data-reveal style="--d: 2">
-          <h3 class="panel__title"><span>07</span> AI &amp; workflow</h3>
-          <ul class="panel__skills">
-            <li><button class="skill" type="button" data-note="GENI AI runs a small language model on my laptop.">Ollama</button></li>
-            <li><button class="skill" type="button" data-note="Buy or Wait? and my HackerRank Orchestrate audit agent.">AI agents</button></li>
-            <li><button class="skill" type="button" data-note="Buy or Wait? uses a model only to read messages and images.">Language model APIs</button></li>
-            <li><button class="skill" type="button" data-note="An AI quote generator built around structured prompts.">Prompt engineering</button></li>
-            <li><span class="skill skill--plain">AI-assisted development</span></li>
-          </ul>
-          <p class="panel__note">Models for messy input; code for rules.</p>
-        </div>
-        <div class="panel" data-reveal style="--d: 3">
-          <h3 class="panel__title"><span>08</span> Fundamentals</h3>
-          <ul class="panel__skills">
-            <li><span class="skill skill--plain">Object-oriented programming</span></li>
-            <li><button class="skill" type="button" data-note="LeetCode and HackerRank problems, mostly in Java.">Data structures &amp; algorithms</button></li>
-            <li><span class="skill skill--plain">Problem solving</span></li>
-          </ul>
-          <p class="panel__note">Practised every week.</p>
-        </div>
-      </div>
-      <p class="skills__learning" data-reveal><span>Currently learning</span> Microservices &middot; the wider Spring ecosystem</p>
-    </section>
-
-    <!-- ==================== 05 ACHIEVEMENTS ==================== -->
-    <section class="section achievements" id="achievements" aria-labelledby="achievements-title">
-      <header class="section__head">
-        <span class="object" data-object><img src="images/objects/trophy.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>05</span> Recognition</p>
-        <h2 class="section-title" id="achievements-title" data-reveal>Ranks, medals and <em>a scholarship</em></h2>
-      </header>
-
-      <div class="awards">
-        <article class="flip" data-flip data-reveal>
-          <div class="flip__turn">
-            <div class="award award--medal flip__face">
-              <p class="award__label">HackerRank Orchestrate&nbsp;&middot; October 2026</p>
-              <h3 class="award__title">Silver medal, <br>Rank 112 of 4,094</h3>
-              <p class="award__text">Top 3%, with an agent that checks deletion requests.</p>
-              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: silver medal</span></button>
-              <span class="object award__object" data-object><img src="images/objects/medal-silver.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-            </div>
-            <div class="award flip__face flip__face--back" inert>
-              <h3 class="award__back-title">What the agent did</h3>
-              <ul class="award__facts"><li>Checked each deletion request against 94 evidence files</li><li>Read database copies, logs and exported records</li><li>Certificate of Achievement from HackerRank</li></ul>
-              <div class="award__actions"><a class="award__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">HackerRank profile<span class="visually-hidden">: see the medal (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: silver medal</span></button></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="flip" data-flip data-reveal style="--d: 1">
-          <div class="flip__turn">
-            <div class="award award--medal flip__face">
-              <p class="award__label">HackerRank Orchestrate&nbsp;&middot; September 2026</p>
-              <h3 class="award__title">Bronze medal, <br>Rank 272 of 3,062</h3>
-              <p class="award__text">Top 9%, with &ldquo;Buy or Wait?&rdquo;, a financial decision agent.</p>
-              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: bronze medal</span></button>
-              <span class="object award__object" data-object><img src="images/objects/medal-bronze.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-            </div>
-            <div class="award flip__face flip__face--back" inert>
-              <h3 class="award__back-title">What the agent did</h3>
-              <ul class="award__facts"><li>Built within 24 hours</li><li>Decides for 250 requests if a purchase is affordable, and how to pay</li><li>The model reads messages and pictures; Python does the sums</li></ul>
-              <div class="award__actions"><a class="award__link" href="#case-buy-or-wait" data-case-link>Case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="award__link" href="https://github.com/Shubham-Bhavar/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> of Buy or Wait? (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: bronze medal</span></button></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="flip" data-flip data-reveal>
-          <div class="flip__turn">
-            <div class="award flip__face">
-              <p class="award__label">TechVerse&nbsp;&middot; Build The Next Big UI</p>
-              <h3 class="award__title">Rank 4 of 1,500+</h3>
-              <p class="award__text">Shortlisted finalist, for GiftGenius.</p>
-              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: TechVerse rank</span></button>
-            </div>
-            <div class="award flip__face flip__face--back" inert>
-              <h3 class="award__back-title">What I entered</h3>
-              <ul class="award__facts"><li>GiftGenius, my gift store with a gift finder</li><li>Hosted on Unstop, organised by TechVerse Solutions</li></ul>
-              <div class="award__actions"><a class="award__link" href="#case-giftgenius" data-case-link>Case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="award__link" href="https://unstop.com/hackathons/build-the-next-big-ui-techverse-solutions-1702167/case-submissions/813619" target="_blank" rel="noopener noreferrer">The submission<span class="visually-hidden"> on Unstop (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: TechVerse rank</span></button></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="flip" data-flip data-reveal style="--d: 1">
-          <div class="flip__turn">
-            <div class="award flip__face">
-              <p class="award__label">Scholarship</p>
-              <h3 class="award__title">Mahindra All India Talent Scholarship</h3>
-              <p class="award__text">One of 500 students selected across India.</p>
-              <button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Details<span class="visually-hidden">: Mahindra scholarship</span></button>
-            </div>
-            <div class="award flip__face flip__face--back" inert>
-              <h3 class="award__back-title">How it is given</h3>
-              <ul class="award__facts"><li>On academic merit</li><li>My diploma aggregate is 82.89%</li></ul>
-              <div class="award__actions"><a class="award__link" href="#education">My education<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="flip__turn-button" type="button" data-flip-turn><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg>Back<span class="visually-hidden"> to the front: Mahindra scholarship</span></button></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="award award--wide award--profiles" data-reveal style="--d: 2" id="coding-profiles">
-          <p class="award__label">Coding profiles</p>
-          <h3 class="award__title">Practice, in public</h3>
-          <ul class="profiles">
-            <li class="profile-card">
-              <p class="profile-card__name">LeetCode</p>
-              <p class="profile-card__value"><span data-sync="leetcode-solved">750</span>+</p>
-              <p class="profile-card__text">problems solved, mostly in Java; checked <time datetime="2026-12-11" data-sync="leetcode-checked">11 Dec 2026</time></p>
-              <a class="profile-card__link" href="https://leetcode.com/u/Shubham-Bhavar/" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: LeetCode (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </li>
-            <li class="profile-card">
-              <p class="profile-card__name">HackerRank</p>
-              <p class="profile-card__value"><span data-sync="hackerrank-medals">3</span><span class="medals" aria-hidden="true"><span class="object"><img src="images/objects/medal-silver.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span><span class="object"><img src="images/objects/medal-bronze.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span><span class="object"><img src="images/objects/medal-bronze.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span></span></p>
-              <p class="profile-card__text">medals: <span data-sync="hackerrank-silver">1</span> silver and <span data-sync="hackerrank-bronze">2</span> bronze; checked <time datetime="2026-12-27" data-sync="hackerrank-checked">27 Dec 2026</time></p>
-              <ul class="hr-badges" aria-label="HackerRank skill badges">
-                <li class="hr-badge hr-badge--gold">
-                  <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
-                  <span class="hr-badge__name">Java</span>
-                  <span class="hr-badge__stars" style="--n: 5" aria-hidden="true"></span>
-                  <span class="hr-badge__level">Gold<span class="visually-hidden"> badge, 5 stars</span></span>
-                </li>
-                <li class="hr-badge hr-badge--silver">
-                  <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg></span>
-                  <span class="hr-badge__name">SQL</span>
-                  <span class="hr-badge__stars" style="--n: 3" aria-hidden="true"></span>
-                  <span class="hr-badge__level">Silver<span class="visually-hidden"> badge, 3 stars</span></span>
-                </li>
-              </ul>
-              <a class="profile-card__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: HackerRank (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </li>
-            <li class="profile-card">
-              <p class="profile-card__name">GitHub</p>
-              <p class="profile-card__value" data-sync="github-total">1,173</p>
-              <p class="profile-card__text">contributions, last year; updated <time datetime="2026-12-30" data-sync="github-updated">30 Dec 2026</time></p>
-              <a class="profile-card__link" href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: GitHub (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 06 EXPERIENCE & EDUCATION ==================== -->
-    <section class="section path" id="experience" aria-labelledby="experience-title">
-      <header class="section__head">
-        <span class="object" data-object><img src="images/objects/gradcap.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-        <p class="section__eyebrow" data-reveal><span>06</span> Experience &amp; education</p>
-        <h2 class="section-title" id="experience-title" data-reveal>Where I am, <em>and where I&rsquo;m going</em></h2>
-      </header>
-
-      <div class="path__grid">
-        <ol class="timeline" data-timeline>
-          <li class="timeline__group" data-reveal>Experience</li>
-          <li class="timeline__item" data-reveal>
-            <p class="timeline__when">Completed &middot; 4 weeks</p>
-            <h3 class="timeline__title">Full stack development internship</h3>
-            <p class="timeline__where">SkillMe</p>
-            <p class="timeline__note">I built this portfolio in four weekly tasks:</p>
-            <ul class="timeline__list">
-              <li>A semantic HTML page, styled with CSS.</li>
-              <li>A responsive layout, with project cards and filters from JavaScript data.</li>
-              <li>My live GitHub repos through the API, and light and dark themes.</li>
-              <li>A validated contact form, accessibility, a terminal and a role check.</li>
-            </ul>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <p class="timeline__when">Ongoing</p>
-            <h3 class="timeline__title">Independent project development</h3>
-            <p class="timeline__where">Self-directed projects and hackathons</p>
-            <p class="timeline__note">What I build on my own, alongside the diploma:</p>
-            <ul class="timeline__list">
-              <li>Built GiftGenius, a full-stack gift discovery website with a Spring Boot REST API, a MySQL database and a React frontend.</li>
-              <li>Wrote automated tests for the GiftGenius backend and frontend.</li>
-              <li>Developed GENI AI, a local-first AI assistant for Windows in Python and Flask, with approval required for actions that modify files.</li>
-              <li>Built AI agents in Python during time-limited HackerRank events, including &ldquo;Buy or Wait?&rdquo;.</li>
-            </ul>
-          </li>
-          <li class="timeline__group" id="education" data-reveal>Education</li>
-          <li class="timeline__item" data-reveal>
-            <p class="timeline__when">Now &mdash; <time datetime="2031">2031</time></p>
-            <h3 class="timeline__title">Diploma in Computer Engineering</h3>
-            <p class="timeline__where">Government Polytechnic, Ahilyanagar &middot; MSBTE</p>
-            <p class="timeline__chip">Aggregate 82.89%</p>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <p class="timeline__when">Completed</p>
-            <h3 class="timeline__title">Secondary School Certificate (SSC), Class 10</h3>
-            <p class="timeline__where">Dnyandeep Madhyamik Vidyalaya, Gunjalwadi &middot; Maharashtra State Board</p>
-            <p class="timeline__chip">92%</p>
-          </li>
-        </ol>
-
-        <div class="certs" data-reveal>
-          <h3 class="certs__title">Certificates <span>4</span></h3>
-          <ul class="certs__list">
-            <li class="cert">
-              <p class="cert__issuer">HackerRank</p>
-              <img class="cert__thumb" src="images/certifications/hackerrank-orchestrate-october-2026-certificate.webp" width="720" height="490" loading="lazy" decoding="async" alt="">
-              <div>
-                <p class="cert__name">Certificate of Achievement &mdash; Orchestrate, October 2026</p>
-                <p class="cert__for">For building and deploying an AI agent</p>
-                <details class="cert__view">
-                  <summary>View certificate</summary>
-                  <img src="images/certifications/hackerrank-orchestrate-october-2026-certificate.webp" width="720" height="490" loading="lazy" alt="HackerRank Orchestrate certificate of achievement awarded to Shubham Bhavar for the October 2026 edition, showing final rank 112 of 4,094.">
-                </details>
-              </div>
-            </li>
-            <li class="cert">
-              <p class="cert__issuer">HackerRank</p>
-              <img class="cert__thumb" src="images/certifications/hackerrank-orchestrate-september-2026-certificate.webp" width="720" height="490" loading="lazy" decoding="async" alt="">
-              <div>
-                <p class="cert__name">Certificate of Achievement &mdash; Orchestrate, September 2026</p>
-                <p class="cert__for">For building and deploying an AI agent</p>
-                <details class="cert__view">
-                  <summary>View certificate</summary>
-                  <img src="images/certifications/hackerrank-orchestrate-september-2026-certificate.webp" width="720" height="490" loading="lazy" alt="HackerRank Orchestrate certificate of achievement awarded to Shubham Bhavar for the September 2026 edition, showing final rank 272 of 3,062.">
-                </details>
-              </div>
-            </li>
-            <li class="cert">
-              <p class="cert__issuer">HackerRank &middot; <time datetime="2026-05-27">27 May 2026</time></p>
-              <img class="cert__thumb" src="images/certifications/hackerrank-java-basic-certificate.webp" width="720" height="544" loading="lazy" decoding="async" alt="">
-              <div>
-                <p class="cert__name">Skill Certificate &mdash; Java (Basic)</p>
-                <p class="cert__for">Passed the HackerRank Java (Basic) skill certification test</p>
-                <details class="cert__view">
-                  <summary>View certificate</summary>
-                  <img src="images/certifications/hackerrank-java-basic-certificate.webp" width="720" height="544" loading="lazy" alt="HackerRank certificate of accomplishment in Java (Basic) presented to Shubham Bhavar, earned on 27 May 2026, certificate ID 144BCD62A35F.">
-                </details>
-                <a class="cert__verify" href="https://www.hackerrank.com/certificates/144bcd62a35f" target="_blank" rel="noopener noreferrer">Verify &middot; ID 144BCD62A35F<span class="visually-hidden"> on HackerRank (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </li>
-            <li class="cert">
-              <p class="cert__issuer">Unstop</p>
-              <img class="cert__thumb" src="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp" width="720" height="509" loading="lazy" decoding="async" alt="">
-              <div>
-                <p class="cert__name">Certificate of Participation &mdash; Build The Next Big UI</p>
-                <p class="cert__for">For TechVerse Solutions</p>
-                <details class="cert__view">
-                  <summary>View certificate</summary>
-                  <img src="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp" width="720" height="509" loading="lazy" alt="Unstop certificate of participation stating that Shubham Bhavar from Government Polytechnic Ahmednagar, Maharashtra participated in Build The Next Big UI, organised by TechVerse Solutions.">
-                </details>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 07 CONTACT ==================== -->
+    <!-- ==================== CONTACT ==================== -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <span class="object" data-object><img src="images/objects/envelope.webp" width="3900" height="300" alt="" loading="lazy" decoding="async"></span>
-      <p class="section__eyebrow" data-reveal><span>07</span> Contact</p>
+      <span class="object" data-object><picture><source srcset="images/objects/envelope.avif" type="image/avif"><img src="images/objects/envelope.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
       <h2 class="contact__title" id="contact-title">
         <span class="line"><span class="line__inner">Let&rsquo;s build</span></span>
-        <span class="line"><span class="line__inner">something <em>useful</em></span></span>
-        <span class="line"><span class="line__inner"><em>together</em></span></span>
+        <span class="line"><span class="line__inner">something useful</span></span>
+        <span class="line"><span class="line__inner">together</span></span>
       </h2>
       <div class="contact__grid">
         <div class="contact__lead">
@@ -1021,7 +996,7 @@
     <svg class="signature" viewBox="0 0 260 70" role="img" aria-label="Shubham">
       <text x="4" y="52">Shubham</text>
     </svg>
-    <p class="site-footer__text">&copy; 2026 Shubham Bhavar &middot; Designed and built by hand</p>
+    <p class="site-footer__text">&copy; 2026 Shubham Bhavar. Built with plain HTML, CSS and JavaScript.</p>
     <a class="site-footer__top" href="#home">Back to top<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
 </body>

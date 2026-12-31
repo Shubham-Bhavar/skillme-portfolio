@@ -431,3 +431,25 @@ Added: a case study for each of the 7 projects, the circle between sections, the
 ## Security and other browsers, 28 December 2026
 
 The case studies were then tested in Firefox 162 and WebKit 27.2 (Safari's engine, not Safari itself). Fixed: WebKit crashed when a case study closed, and Firefox could shift the page 4px sideways with reduced motion. Security fixes, results and what is not tested: [SECURITY_DEPLOYMENT_REPORT.md](../SECURITY_DEPLOYMENT_REPORT.md).
+
+## Design pass and real 3D objects, 31 December 2026
+
+New: the first project stands on a rendered laptop, the five core skills are keys that go down, the principles are written on paper, a tool tote beside Skills, and every 3D object was rendered again on a polished surface. No dependency added.
+
+- *Found and fixed, also in the live version before this pass:* WebKit showed the back of the ID card, mirrored, instead of the front; WebKit laid the page out 31px too wide on phones; without JavaScript the header had no background over text and the activity calendar was an empty box; a printed page ended with a heading alone.
+- *Found and fixed in the new parts:* shadows of the laptop and the notes made the page wider than the screen at 820 and 1024px; code words on the paper were too pale; the text of the keys was squeezed on tablets.
+- *Behaviour (own suites, headless Chrome):* case studies, history, menu links, turning cards, opening, terminal, form, role check, keyboard, direct links, screenshots, fallbacks, CSP and injection checks, and a new suite for the keys and the laptop. All passed.
+- *Other browsers:* Firefox 162 and Edge 159 at 1440px, Firefox and WebKit 27.2 at 390px, WebKit at 820 and 1440px, Firefox and WebKit with reduced motion. All passed. WebKit is Safari's engine, not Safari itself.
+- *Sizes:* 14 between 320 and 1920px, in the dark or the light theme: no sideways scroll, no overlap, no cut text.
+- *axe-core:* no violations at 390 and 1440px in both themes.
+- *Lighthouse, phone, local server with compression (six runs each, alternating, on a busy computer):* performance 72 to 88 before (median 74.5), 65 to 80 after (median 69.5). Accessibility 97 before, 100 after; best practices 96 and SEO 100 both times; layout shift 0. The work of the main thread in the first nine seconds was the same (9.4 s before, 9.2 s after, slowed four times). The first load is 73 kB larger: the new tiles, the parcel and one font weight.
+- *Best practices 96:* GitHub refused the repository request, because the tests had used up its hourly limit. The saved list is shown then.
+- *Not tested:* a real iPhone, Safari itself, a real screen reader.
+
+## Four sizes, 8-point grid, light and glass, 31 December 2026
+
+- *Text sizes:* 14 different ones on desktop and 15 on a phone before; now four (14, 16, 22–28, 40–72px), apart from the hero name, the ID card and texts inside pictures.
+- *Spacing:* 51% of the values were on the 8-point grid, now 71%; another 23% are half steps (4, 12, 20).
+- *Hierarchy:* one display heading per section; "GiftGenius" and the profile numbers no longer have the size of a heading.
+- *Contrast on the new light:* the background was captured under every visible line of text (461 at 1440px, 300 at 390px, both themes). Lowest 4.8 : 1 on desktop, all above AA.
+- *Tests after the change:* 27 suites in headless Chrome; Firefox, WebKit and Edge at 1440px, WebKit at 390px; eight sizes from 320 to 1280px; axe-core at 390 and 1440px in both themes; print and high contrast. All passed. Lighthouse was not run again.

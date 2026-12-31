@@ -15,7 +15,7 @@ It is my project for the four-week SkillMe full stack development internship, no
 
 ## Sections
 
-Home · Numbers · Check a role · About · Activity (GitHub heatmap) · Projects · My GitHub repos (live) · Skills · Achievements & coding profiles · Experience & education · Contact
+Home · Projects · Skills · Check my skills (role check) · Achievements & coding profiles · Experience & education · Activity (GitHub heatmap) · My GitHub repos (live) · About · Contact
 
 Every link in the navigation jumps to its section, with smooth scrolling. A Download CV button in the hero and in Contact downloads my one-page CV as a PDF. Achievements are split into hackathon rankings, a scholarship, coding profiles (with my HackerRank medals: 1 silver, 2 bronze; and skill badges: Java, 5 stars, gold; SQL, 3 stars, silver) and certificates, including the HackerRank Java (Basic) skill certificate with a link to verify it.
 
@@ -41,7 +41,6 @@ Week 4 finishes the site: a validated contact form, an accessibility pass, and c
 - **Check a role, for recruiters:** paste a job description, or try a sample role. It lists the skills the role asks for that are on this page, each with the project that shows it, then the ones I know without a project here, the ones I am learning, and the ones I have not shown yet. It runs in the browser: nothing pasted is sent or stored.
 - **The desk is a menu:** five 3D tiles open Activity, Projects, Skills, the role check and the terminal. Rings on the desk open my repositories (laptop), experience (notebook) and Contact (coffee), and switch the lamp.
 - **A working terminal:** open it with its tile, then type `help`, `projects`, `open giftgenius`, `skills docker` or `theme`. The up arrow recalls earlier commands; Escape closes it.
-- The moving row of highlights stops under the mouse and when it is reached with Tab.
 
 ### Accessibility
 
@@ -66,7 +65,7 @@ Week 3 connects the page to real data and adds a second theme. Both are in [`scr
 
 ### Features
 
-- **My GitHub repos:** a section between Projects and Skills that loads my public repositories from the GitHub REST API each time the page opens. It shows my eight most important ones; "More repos" opens the rest (19 in all today, forks and the profile README left out), and a language dropdown narrows them.
+- **My GitHub repos:** a section after the activity heatmap that loads my public repositories from the GitHub REST API each time the page opens. It shows my eight most important ones; "More repos" opens the rest (19 in all today, forks and the profile README left out), and a language dropdown narrows them.
 - **Repository cards:** name, description (or "No description yet"), main language (or "Not set"), star count, last update and a link to the repository. The whole card is the link.
 - **Sorting:** my eight main repositories first (`KEY_REPOS` in `script.js`), then the most starred, then the most recently updated.
 - **States:**
@@ -191,25 +190,31 @@ The full design system (colour roles, type, layout, components and motion rules)
 
 - **A 3D desk that stands on the page:** the hero shows a 3D illustration of me at my desk. Its wall is cut away, so there is no box around it, and it has its own light for day and for night. The illustration was made with an AI image tool; my real photo is in About and on the ID card.
   - A small depth map (1 KB) and a few lines of WebGL shift near things more than far ones as the mouse moves. No library. Without a mouse, WebGL or motion it is a plain picture.
-- **One 3D object per section:** a clipboard, a commit skyline, a parcel, a folder, keycaps, a trophy, a graduation cap and an envelope, always in the same place beside the heading. Each is a strip of 13 rendered angles, so it turns as the page scrolls. I render them from code in the colours of the desk.
-- **Cards with depth:** they swing up once as they arrive and lean up to 3° towards the mouse. One hairline border and one soft shadow each.
-- **The signature:** a small teal cube on the role line, "Real data", every section number, the current navigation link and the timeline milestones.
+- **Real-looking 3D objects:** a parcel, a tool tote, a clipboard, a trophy, a graduation cap, a commit skyline, a folder and an envelope beside the headings, and a medal, rosette or scroll on every award. Each is a strip of 19 rendered angles: it turns as the page scrolls and follows the mouse, always passing through the angles in between, so the light runs over the metal. I render them from code (a small path tracer) on a polished surface, with soft light from the top left, in the colours of the desk. AVIF, with WebP for older browsers.
+- **A laptop for the first project:** its screenshots run on the screen of a rendered laptop.
+- **Cards with depth:** they swing up once as they arrive and lean up to 3° towards the mouse. One hairline border and one soft shadow each, and only where a card holds something: projects, skills, contacts and results stand on the page itself.
+- **The signature:** a small teal cube on the role line, "Real data", the current navigation link and the timeline milestones.
 - **The opening, once per visit (about 2.5 s):** my SB logo writes itself stroke by stroke, gains depth and turns in 3D, then flies down and lands exactly on the SB of the laptop in the desk picture. The lamp comes on and my name rises. A key, a tap or scrolling ends it at once; later pages of the visit and reduced motion skip it. It is SVG and transforms in `opening.js`, with no library.
-- **Results band:** a slow, looping row of my results along the bottom of the hero, with a vertical scroll cue beside it. It pauses under the pointer, on focus and off screen, and stays still with reduced motion.
+- **Results line:** four results along the bottom of the hero (my HackerRank and TechVerse ranks, LeetCode problems and GitHub contributions), each a link to its proof, with a scroll cue beside them.
 - **The first screen:** my role and "Open to internships" in one short line, then my name, one sentence and two buttons. On phones the desk comes straight after the name, so the first screen shows it.
 - **Case studies:** every project card opens into a full-screen page: the problem, what I built, features, how it fits together, what was hard, the decisions and the limits. The card's picture grows into the large one, and closing puts you back exactly where you were. Each has its own address (for example [`#case-giftgenius`](https://shubham-bhavar.github.io/skillme-portfolio/#case-giftgenius)), and Back and Escape close it. Every fact comes from the project's README or code.
 - **Larger movements:** a menu link opens its section as a circle from the click; the desk comes closer while you scroll (wide screens); About rises like water and my portrait settles from a drop into its arch; achievement cards turn over to show the details and a link. No library: View Transitions, scroll-driven animation and `clip-path`. A browser without them shows the same content without the movement.
 - **Link preview:** sharing the address shows a card with my name and desk (`images/social-card.jpg`).
 - **Portrait:** my photo in an arched frame, in About, beside the introduction. It tilts slightly under the mouse.
-- **About, pinned:** the four principles are notes taped to the wall. Beside "What I want to work on", with a project as proof for each point, hangs my student ID card: a real solid with a readable barcode of my name. A button turns it over; the back has a QR code that opens this page on a phone.
+- **About, pinned:** the four principles are written on paper notes, taped to the page. Beside "What I want to work on", with a project as proof for each point, hangs my student ID card: a real solid with a readable barcode of my name. A button turns it over; the back has a QR code that opens this page on a phone.
 
-  ![My student ID card on its lanyard, beside three points I want to work on, each with a link to a project](docs/screenshots/portfolio-about.webp)
+  ![Four paper notes with my principles, and below them my student ID card beside the points I want to work on](docs/screenshots/portfolio-about.webp)
 
-- **Core stack first:** Java, Spring Boot, MySQL, React and Python as five large keys, each with where it is proven, above the full skill panels.
-- **Screenshot viewer:** every screenshot of a project in one viewer: the large picture, a row of thumbnails (arrow keys move between them) and previous and next buttons. The picture opens full size in a dialog, with the arrow keys and Escape.
+- **Core stack first:** Java, Spring Boot, MySQL, React and Python as five glossy keys. They go down under the pointer like real ones, and each leads to the work that proves it. Everything else stands below on small keys: point at one, or press it, to see where I used it.
+
+  ![Five glossy keys for Java, Spring Boot, MySQL, React and Python, each with the work that shows it](docs/screenshots/portfolio-skills.webp)
+
+- **Projects:** the first card is large; the others stand two in a row with their pictures and texts on the same lines. Previous and next move through a project's screenshots, the large card also has thumbnails, and a picture opens full size in a dialog, with the arrow keys and Escape. The picture, the title and the Case study link all open the case study.
 - **Real pictures for every project:** ScamShield AI, Axon AI and this portfolio have screenshots of the running apps (ScamShield ran on my computer with its built-in rules, without the paid API). Buy or Wait and DSA have no screen, so they show real output: one balance forecast from the contest data, and one of my Java solutions with the number of files in the repository.
-- **On scroll:** sections rise in, numbers count up once, project screenshots wipe open, the experience line draws itself and the footer signature writes itself. The header hides while you scroll down and returns on the way up.
-- **Dark Calm Teal:** a near-black charcoal page (`#080B10`) with darker cards and quiet borders, and one teal accent (`#35C9AC`) kept for buttons, links, active states and small highlights. The background is still: no grids, no coloured glows and no light that follows the mouse. Section headlines are in one colour.
+- **On scroll:** sections rise in, project screenshots wipe open, the experience line draws itself and the footer signature writes itself. The header hides while you scroll down and returns on the way up.
+- **Clear order:** four text sizes (14, 16, 22–28 and 40–72px) and spacing on an 8-point grid, so each section has one heading, its titles, its text and its controls.
+- **Ambient light and glass:** one soft, still light behind each 3D object, and see-through cards that let it through. Only the header blurs what passes under it.
+- **Dark Calm Teal:** a near-black charcoal page (`#080B10`) with darker cards and quiet borders, and one teal accent (`#35C9AC`) kept for buttons, links, active states and small highlights. The background is still: no grids, no neon and no light that follows the mouse. Section headlines are in one colour.
 - **Light theme:** the same page on off-white (`#F6F8FA`) with white cards and a deeper teal (`#0A7563`) that reads as text on light surfaces. Layout, type and motion are the same in both themes.
 - **Cursor and hover:**
   - a teal cursor with a trailing ring, with different states for links, buttons, project pictures and text, and a faint ripple on click
@@ -225,10 +230,11 @@ The full design system (colour roles, type, layout, components and motion rules)
 - **Semantic HTML:** `header`, `nav`, `main`, `section`, `article`, `figure`, `address` and `footer`.
 - **CSS variables:** fonts, spacing, radius and transitions are defined once in `:root`. Colours are defined twice, the light values on `:root` and the dark values on `body.dark`, and everything else reads them, so one class switches the theme.
 - **Flexbox:** the navigation bar, the filter buttons, buttons and tag lists.
-- **Hover states:** skills, contact cards and links rise or shift slightly with `transform` and a `transition`.
-- **CSS Grid:** the hero, the project rows, the heatmap, the skills table, the award cards and the ID card.
+- **Hover states:** links, buttons and cards change colour or shift slightly, with a `transition`.
+- **CSS Grid:** the hero, the project cards (with `subgrid`), the heatmap, the skills table, the award cards and the ID card.
 - **Responsive layout:** mobile first, with media queries at 40rem, 48rem, 64rem and 72rem.
 - **Modern CSS:** 3D transforms with `preserve-3d` for the tiles and rings in front of the desk, `clip-path` wipes, cubes and the circular menu, scroll-driven animation for the progress bar and the desk, and `mix-blend-mode` for the portrait.
+- **Print and high contrast:** a print layout for paper or PDF, and support for Windows contrast themes (`forced-colors`).
 - **Accessibility:**
   - a skip link
   - visible keyboard focus
@@ -247,7 +253,7 @@ skillme-portfolio/
 │                            # theme toggle, loadRepos() (Week 3); contact form (Week 4)
 ├── interactive.js           # the lamp, the terminal, the role check (Week 4)
 ├── opening.js               # the opening: the SB logo lands on the laptop
-├── motion.js                # reveals, count-ups, header, pointer effects
+├── motion.js                # reveals, turning objects, header, pointer effects
 ├── cinema.js                # the large movements: circle, water, zoom helper, card turns
 ├── portal.js                # the full-screen case study (loaded when near)
 ├── case-studies.js          # the texts of the seven case studies
@@ -277,7 +283,8 @@ skillme-portfolio/
     ├── apple-touch-icon.png # home-screen icon
     ├── profile.webp         # the portrait (profile.jpg is the original)
     ├── studio/              # the desk (day, night, depth map) and its tiles
-    ├── objects/             # the section objects, 13 angles each
+    ├── keys/                # the five core skills, 6 positions each
+    ├── objects/             # the 3D objects, 19 angles each (AVIF, WebP), and the laptop
     ├── social-card.jpg      # the picture shown when the link is shared
     ├── certifications/      # hackathon and skill certificates
     └── projects/
@@ -292,11 +299,11 @@ skillme-portfolio/
 
 | Projects | Phones |
 | --- | --- |
-| ![The Projects section on desktop with the JavaScript / Frontend filter active, showing 2 of 7 projects, with Live demo and GitHub buttons](docs/screenshots/portfolio-projects.webp) | ![Three phone screens: the first screen with the name and 3D desk, the role check and the contact form](docs/screenshots/portfolio-mobile.webp) |
+| ![The Projects section on desktop: GiftGenius on the screen of a laptop, with its rank, technologies and links beside it](docs/screenshots/portfolio-projects.webp) | ![Three phone screens: the first screen with the name and 3D desk, the first project on its laptop and the four paper notes](docs/screenshots/portfolio-mobile.webp) |
 
 | Light theme | Light theme on phones |
 | --- | --- |
-| ![The hero in the light theme on a desktop screen](docs/screenshots/portfolio-light.webp) | ![Three phone screens in the light theme: the hero, the skills section and the open menu](docs/screenshots/portfolio-mobile-light.webp) |
+| ![The hero in the light theme on a desktop screen](docs/screenshots/portfolio-light.webp) | ![Three phone screens in the light theme: the hero, the five core skills as keys and the medals](docs/screenshots/portfolio-mobile-light.webp) |
 
 ## Run it
 

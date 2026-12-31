@@ -9,10 +9,11 @@
    4. Reveals: elements rise in as they reach the screen (project
       rows that arrive together are staggered); content reached
       with Tab shows at once
-   5. Count-ups for the numbers
+   5. The 3D objects turn with the scroll and towards the mouse;
+      depth in the desk picture
    6. Pointer effects (mouse or trackpad only, motion allowed):
-      the cursor, magnetic buttons, project picture and
-      portrait and desk tilt
+      the cursor, magnetic buttons, and the tilt of pictures,
+      cards, the portrait and the desk
    7. Skill notes, copy email, drawings
    8. The contribution heatmap, loaded when its section is near
 
@@ -105,14 +106,16 @@ if (header) {
   header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
   onScroll();
 
-  // The link of the section in the middle of the screen is marked.
+  // The link of the section in the middle of the screen is marked. Two
+  // sections have no link of their own: they belong to the one before.
+  const PART_OF = { fit: "skills", repos: "activity" };
   const links = $$(".site-nav__link");
   const byId = new Map(links.map((link) => [link.hash.slice(1), link]));
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       links.forEach((link) => link.removeAttribute("aria-current"));
-      byId.get(entry.target.id)?.setAttribute("aria-current", "true");
+      byId.get(PART_OF[entry.target.id] || entry.target.id)?.setAttribute("aria-current", "true");
     });
   }, { rootMargin: "-45% 0px -54% 0px" });
   $$(".hero, main > section[id]").forEach((section) => spy.observe(section));
@@ -145,8 +148,6 @@ function reveal(element, instant = false) {
   if (element.classList.contains("is-in")) return;
   if (instant) element.classList.add("is-instant");
   element.classList.add("is-in");
-  element.querySelectorAll("[data-count]").forEach(countUp);
-  if (element.matches("[data-count]")) countUp(element);
 }
 
 const revealer = "IntersectionObserver" in window
@@ -179,62 +180,61 @@ document.addEventListener("focusin", (event) => {
 });
 
 
-/* ---------- 5. Count-ups ---------- */
-function countUp(element) {
-  if (element.dataset.counted) return;
-  element.dataset.counted = "1";
-  const target = Number(element.dataset.count);
-  const decimals = Number(element.dataset.decimals || 0);
-  const show = (value) => {
-    element.textContent = decimals
-      ? value.toFixed(decimals)
-      : new Intl.NumberFormat("en-US").format(Math.round(value));
-  };
-  if (reduceMotion.matches || !Number.isFinite(target)) return show(target);
-  const start = performance.now();
-  const duration = 1400;
-  const step = (now) => {
-    const t = Math.min(1, (now - start) / duration);
-    show(target * (1 - (1 - t) ** 3));
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-
-/* ---------- 5b. The section objects turn ----------
-   Each picture is a strip of thirteen angles of one 3D object. The
-   higher the object stands on the screen, the further it has turned. */
+/* ---------- 5. The 3D objects turn ----------
+   Each picture is a strip of nineteen angles of one 3D object. The
+   higher the object stands on the screen, the further it has turned;
+   under the mouse it turns towards the pointer (an award anywhere on
+   its card). It always passes through the angles in between, so the
+   light runs over it instead of jumping. */
+let pointAtObject = () => {};
 const objects = $$("[data-object]");
 if (objects.length && !reduceMotion.matches && "IntersectionObserver" in window) {
-  const FRAMES = 13;
+  const LAST = 18;
   const seen = new Set();
-  let ticking = false;
+  const shown = new Map();
+  let pointed = null;
+  let lean = 0;
+  let queued = 0;
+  const wake = () => { queued ||= requestAnimationFrame(turn); };
   const turn = () => {
-    ticking = false;
+    queued = 0;
+    let moving = false;
     seen.forEach((object) => {
       const box = object.getBoundingClientRect();
       const way = 1 - (box.top + box.height / 2) / window.innerHeight;
-      const frame = Math.max(0, Math.min(FRAMES - 1, Math.round(way * FRAMES * 1.1 - 0.5)));
-      if (object.dataset.frame === String(frame)) return;
-      object.dataset.frame = String(frame);
-      object.style.setProperty("--f", String(frame));
+      const goal = Math.max(0, Math.min(LAST, Math.round(way * 21 - 0.5 + (object === pointed ? lean : 0))));
+      const at = shown.get(object) ?? goal;
+      const next = at + Math.sign(goal - at) * Math.ceil(Math.abs(goal - at) / 4);
+      if (next !== goal) moving = true;
+      if (next === shown.get(object)) return;
+      shown.set(object, next);
+      object.style.setProperty("--f", String(next));
     });
+    if (moving) wake();
   };
   const watchObject = new IntersectionObserver((entries) => {
     entries.forEach((entry) => seen[entry.isIntersecting ? "add" : "delete"](entry.target));
-    turn();
+    wake();
   });
   objects.forEach((object) => watchObject.observe(object));
-  window.addEventListener("scroll", () => {
-    if (ticking || !seen.size) return;
-    ticking = true;
-    requestAnimationFrame(turn);
-  }, { passive: true });
+  window.addEventListener("scroll", () => { if (seen.size) wake(); }, { passive: true });
+
+  // Called with every mouse movement (section 6).
+  pointAtObject = (target, event) => {
+    const area = target?.closest("[data-object], .flip");
+    const next = area ? (area.matches("[data-object]") ? area : $("[data-object]", area)) : null;
+    if (!next && !pointed) return;
+    if (next) {
+      const box = area.getBoundingClientRect();
+      lean = ((event.clientX - box.left) / box.width - 0.5) * 12;
+    }
+    pointed = next;
+    wake();
+  };
 }
 
 
-/* ---------- 5c. Depth in the desk picture ----------
+/* ---------- 5b. Depth in the desk picture ----------
    A small grey picture says how near each part is. With the pointer,
    near parts (mug, laptop) shift more than far ones (the chair), so the
    flat render behaves like a real scene. Drawn only while something
@@ -353,7 +353,7 @@ function pointerEffects() {
   const BUTTON = ".button, button, .project-card__link, .project-filter, summary, [role='button']";
   const LINK = "a, label, select, .heatmap__day[data-index]";
   // The screenshot viewer has controls in it, so it does not tilt.
-  const CARD = ".case__shot:not(.viewer), .numbers__item, .award:not(.flip__face), .flip, .repo-card, .certs";
+  const CARD = ".case__shot:not(.viewer), .award:not(.flip__face), .flip, .repo-card, .certs";
   const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
   const MAGNETIC = "[data-magnetic], .project-card__link";
 
@@ -437,6 +437,7 @@ function pointerEffects() {
     if (!frame) frame = requestAnimationFrame(loop);
 
     const target = event.target instanceof Element ? event.target : null;
+    pointAtObject(target, event);
 
     const nextMagnet = target?.closest(MAGNETIC) || null;
     if (magnet && magnet !== nextMagnet) release(magnet);
@@ -481,6 +482,7 @@ function pointerEffects() {
     if (card) settle(card);
     if (tilt) setVars(portraitOf(tilt), { "--rx": "0deg", "--ry": "0deg" });
     magnet = card = tilt = null;
+    pointAtObject(null);
   });
   document.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "touch" || !pulse) return;
@@ -572,7 +574,7 @@ document.addEventListener("projects:rendered", watchLoops);
 /* ---------- 8. Heatmap ---------- */
 const heatmap = $("[data-heatmap]");
 if (heatmap) {
-  const load = () => import("./heatmap.js?v=cinema1").then(({ initHeatmap }) => initHeatmap(heatmap));
+  const load = () => import("./heatmap.js?v=design1").then(({ initHeatmap }) => initHeatmap(heatmap));
   if ("IntersectionObserver" in window) {
     const near = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;

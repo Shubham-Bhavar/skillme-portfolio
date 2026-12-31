@@ -141,7 +141,7 @@ document.addEventListener("click", (event) => {
    the projects, or opens a case directly. */
 const projectList = document.querySelector("#project-list");
 let portal = null;
-const loadPortal = () => (portal ??= Promise.all([import("./portal.js?v=cinema1"), import("./case-studies.js?v=cinema1")])
+const loadPortal = () => (portal ??= Promise.all([import("./portal.js?v=design1"), import("./case-studies.js?v=design1")])
   .then(([{ createPortal }, { STUDIES }]) => createPortal({ morph, STUDIES }))
   .catch((error) => { portal = null; throw error; }));
 
@@ -151,7 +151,7 @@ if (projectList) {
     const opener = event.target.closest("[data-case-open]");
     // Other links and buttons in the card keep their own job, and
     // selecting text does not open anything.
-    if (!opener && (event.target.closest("a, button, .viewer__rail") || String(window.getSelection()))) return;
+    if (!opener && (event.target.closest("a, button, .viewer__bar") || String(window.getSelection()))) return;
     const card = event.target.closest(".case");
     if (!card) return;
     event.preventDefault();

@@ -110,7 +110,7 @@ const term = document.querySelector("[data-term]");
 const termForm = document.querySelector("[data-term-form]");
 const termChips = document.querySelector("[data-term-chips]");
 
-const SECTIONS = ["fit", "about", "activity", "projects", "repos", "skills", "achievements", "experience", "contact"];
+const SECTIONS = ["projects", "skills", "fit", "achievements", "experience", "activity", "repos", "about", "contact"];
 
 function findProject(query) {
   const wanted = query.toLowerCase();
@@ -143,7 +143,7 @@ const commands = {
     about: "find where I used a skill",
     run: (query) => {
       const all = readSkills();
-      if (!query) return [...document.querySelectorAll(".keycap__name")].map((key) => key.textContent).concat("skills docker looks one up");
+      if (!query) return [...document.querySelectorAll(".core__name")].map((key) => key.textContent).concat("skills docker looks one up");
       const skill = all.find(({ name }) => name.toLowerCase() === query.toLowerCase())
         || all.find(({ name }) => name.toLowerCase().includes(query.toLowerCase()));
       if (!skill) return [`skills: ${query} is not on this page yet`];
@@ -376,9 +376,9 @@ if (fit) {
       }
       list.append(item);
     }
-    // On a phone the first five are enough to judge; the rest opens on demand.
-    const rest = [...list.children].slice(5);
-    if (rest.length < 2 || !window.matchMedia("(max-width: 47.99rem)").matches) return list;
+    // The first few are enough to judge; the rest opens on demand.
+    const rest = [...list.children].slice(window.matchMedia("(max-width: 47.99rem)").matches ? 3 : 5);
+    if (rest.length < 2) return list;
     rest.forEach((item) => { item.hidden = true; });
     const more = make("button", "button button--ghost fit__more", `Show ${rest.length} more`);
     more.type = "button";
