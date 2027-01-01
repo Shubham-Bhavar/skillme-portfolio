@@ -344,7 +344,7 @@ const hero = document.querySelector("[data-hero]");
 if (hero) {
   let past = false;
   // The same condition as in style.css: only there the hero stays in place.
-  const held = window.matchMedia("(min-width: 64rem) and (min-height: 34rem)");
+  const held = window.matchMedia("(min-width: 64rem) and (min-height: 26rem), (min-width: 48rem) and (orientation: landscape) and (min-height: 26rem)");
   window.addEventListener("scroll", () => {
     const now = held.matches && window.scrollY > window.innerHeight * 0.4;
     if (now !== past) hero.classList.toggle("is-past", (past = now));
@@ -352,6 +352,13 @@ if (hero) {
   hero.addEventListener("focusin", (event) => {
     if (window.scrollY > window.innerHeight * 0.12 && event.target.matches(":focus-visible") && getComputedStyle(hero).position === "sticky") {
       window.scrollTo({ top: 0 });
+      return;
+    }
+    // Elsewhere the desk stays behind Projects: back to where it is whole.
+    const end = hero.parentElement.offsetTop + hero.parentElement.offsetHeight - window.innerHeight;
+    if (!held.matches && window.scrollY > end && event.target.matches(":focus-visible")) {
+      window.scrollTo({ top: end, behavior: "instant" });
+      if (event.target.getBoundingClientRect().top < 80) event.target.scrollIntoView({ block: "center", behavior: "instant" });
     }
   });
 }

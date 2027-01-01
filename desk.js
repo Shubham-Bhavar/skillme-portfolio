@@ -29,7 +29,7 @@
 
 const root = document.documentElement;
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 64rem)");
+const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 48rem)");
 
 const VERTEX = "attribute vec2 p; varying vec2 uv; void main() { uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
 // All places are in pixels of the large picture, 1888 x 1037.

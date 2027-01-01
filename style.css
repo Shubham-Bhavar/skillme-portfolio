@@ -2897,10 +2897,12 @@ body.dark { --key-top: #2A3643; --key: #202B36; --key-side: #111820; }
 .proof__link strong { color: var(--text); font-size: var(--fs-title); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; transition: color 0.25s; }
 .proof__link > span { padding-right: 0.75rem; font-size: var(--fs-text); line-height: 1.35; }
 .proof__link:hover strong { color: var(--accent); }
-@media (min-width: 64rem) {
+/* Text and desk side by side: wide windows, and smaller ones that are wider
+   than they are tall (a tablet on its side, half a screen). */
+@media (min-width: 64rem), (min-width: 48rem) and (orientation: landscape) {
   .hero { grid-template-rows: minmax(min-content, 1fr) auto; row-gap: 0; min-height: 100svh; }
   .hero__content { padding-block: 0.5rem 2rem; }
-  .hero__visual { padding-block: 0; }
+  .hero__visual { order: 0; padding-block: 0; }
   .scroll-cue { display: inline-flex; }
   .hero__band { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(2rem, 4vw, 4rem); }
   .proof { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 1.5rem; }
@@ -3330,7 +3332,7 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
 .booting .studio__scene { transition: none; }
 
 /* --- The terminal, live --- */
-@media (min-width: 64rem) {
+@media (min-width: 64rem), (min-width: 48rem) and (orientation: landscape) {
   .hero { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); column-gap: 2rem; }
   /* "Shubham" is about 4.1 times its size wide: it must fit its column. */
   .hero__name { font-size: min(8rem, 9.6vw); }
@@ -3347,9 +3349,9 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   .hero__role, .hero__intro, .hero__links { max-width: min(27rem, 36vw); }
 }
 @media (min-width: 100rem) { .studio { --clear: 2.5rem; } }
-@media (min-width: 64rem) and (max-width: 72rem) { .tile:nth-child(2) { top: calc(var(--y) - 4.5%); } }
+@media (min-width: 64rem) and (max-width: 72rem), (min-width: 48rem) and (orientation: landscape) and (max-width: 72rem) { .hero-track { --needs: 35.5rem; } .tile:nth-child(2) { top: calc(var(--y) - 4.5%); } }
 /* Laptops with a low screen: the whole desk stays in the first view. */
-@media (min-width: 64rem) and (max-height: 52rem) {
+@media (min-width: 64rem) and (max-height: 52rem), (min-width: 48rem) and (orientation: landscape) and (max-height: 52rem) {
   .hero { padding-top: calc(var(--header-h) + 1rem); }
   .hero__name { margin-top: 0.75rem; font-size: min(9.6vw, 13.5svh); }
   .hero__role { margin-top: 1rem; }
@@ -3361,7 +3363,7 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
 }
 /* Lower still: a browser at 150% on a laptop leaves about 570px. The text
    stays between the header and the figures. */
-@media (min-width: 64rem) and (max-height: 42rem) {
+@media (min-width: 64rem) and (max-height: 42rem), (min-width: 48rem) and (orientation: landscape) and (max-height: 42rem) {
   .hero { padding-top: calc(var(--header-h) + 0.25rem); }
   .hero__name { margin-top: 0.5rem; font-size: min(8.4vw, 11.5svh); }
   .hero__role { margin-top: 0.5rem; font-size: 1.375rem; line-height: 1.2; }
@@ -3370,6 +3372,32 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   .hero__links { margin-top: 0; }
   .hero__content { padding-bottom: 0.25rem; }
   .proof__link { padding-block: 0.5rem; }
+}
+/* The same side by side in a narrow window: both buttons stay on one line,
+   the four results get the whole width, and the tiles hang in two straight
+   rows with room for their names. */
+@media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: landscape) {
+  .hero__actions { flex-wrap: nowrap; gap: 0.5rem; }
+  .hero__actions .button { padding-inline: 0.75rem; white-space: nowrap; }
+  .hero__links { flex-wrap: nowrap; gap: 1rem; max-width: none; }
+  .studio { width: calc(min(63vw, 104svh) - var(--clear)); }
+  .tile:nth-child(1) { left: 18%; top: -29%; }
+  .tile:nth-child(2) { left: 37.5%; top: -29%; }
+  .tile:nth-child(5) { left: 57%; top: -29%; }
+  .tile:nth-child(3) { left: 24%; top: 0; }
+  .tile:nth-child(4) { left: 43%; top: 0; }
+  .hero-track { --needs: 36rem; }
+  .scroll-cue { display: none; }
+  .hero__band { grid-template-columns: minmax(0, 1fr); }
+  .proof { column-gap: 0.75rem; }
+  .proof__link { grid-template-columns: auto minmax(0, 8rem); column-gap: 0.5rem; }
+  .proof__link > span { font-size: var(--fs-small); }
+}
+/* Very low (a phone on its side): the tiles hang too close for their names;
+   a name shows while its tile moves or is pointed at. */
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 33rem) {
+  .tile:not(:hover, :focus-visible, .is-moving) > span:last-child { opacity: 0; }
+  .tile > span:last-child { transition: color 0.2s, opacity 0.2s; }
 }
 /* Phones: the desk comes straight after the name, so the first screen
    shows it; the terminal follows the links. */
@@ -3412,7 +3440,7 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
 }
 /* Tablets, and phones on their side: the tiles hang above the desk, so
    they need room under the links; the desk stands on the results. */
-@media (min-width: 48rem) and (max-width: 63.99rem) {
+@media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: portrait) {
   .hero { row-gap: 0; }
   .hero__visual { padding-block: 7rem 0; }
 }
@@ -4002,25 +4030,41 @@ html.case-open { overflow: hidden; } /* set in portal.js */
 .hero.is-past { pointer-events: none; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Phones and tablets: a small push in, nothing held in place. */
-    .js .studio { animation: zoom-near linear forwards; animation-timeline: scroll(root); animation-range: 2svh 90svh; transform-origin: 50% 100%; }
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 34rem) {
-    /* `clip`, not `hidden`: the zoom must not widen the page, and the hero
-       must still be able to stick. */
-    .js .hero-track { position: relative; z-index: 0; height: 250svh; margin-top: calc(var(--header-h) * -1); overflow-x: clip; }
-    .js .hero { position: sticky; top: 0; height: 100svh; margin-top: 0; overflow-y: clip; }
+    /* Phones and upright tablets: a small push in while the page scrolls.
+       At the end of the hero the camera moves closer and the desk stays
+       behind, while Projects slides over it. */
+    .js .hero-track { position: relative; z-index: 0; view-timeline: --hero block; }
     .js .hero-track ~ section { position: relative; z-index: 1; }
+    .js .projects { background: var(--bg); view-timeline: --projects block; }
+    .js .hero { animation: stay-behind linear forwards; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .js .studio {
+      animation: zoom-near linear forwards, zoom-close linear forwards;
+      animation-timeline: scroll(root), --hero;
+      animation-range: 2svh 90svh, exit 0% exit 90%;
+      transform-origin: 50% 100%;
+    }
     /* It slides over the desk like a sheet with a soft upper edge. */
-    .js .projects { margin-top: -100svh; background: var(--bg); }
     .js .projects::before {
       content: "";
       position: absolute;
       inset: auto 0 100%;
-      height: 34svh;
+      height: 16svh;
       background: linear-gradient(transparent, var(--bg));
       pointer-events: none;
+      animation: edge-in linear both;
+      animation-timeline: --projects;
+      animation-range: entry 0% entry 20%;
     }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 26rem), (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (orientation: landscape) and (min-height: 26rem) {
+    /* --low: how much of the hero a very low window cuts off. That much
+       scrolls as usual, then the hero stays in place. */
+    /* `clip`, not `hidden`: the zoom must not widen the page, and the hero
+       must still be able to stick. */
+    .js .hero-track { position: relative; z-index: 0; --low: max(0px, var(--needs, 33rem) - 100svh); height: calc(250svh + var(--low)); margin-top: calc(var(--header-h) * -1); overflow-x: clip; }
+    .js .hero { position: sticky; top: calc(var(--low) * -1); height: calc(100svh + var(--low)); margin-top: 0; overflow-y: clip; animation: none; }
+    .js .projects { margin-top: -100svh; }
+    .js .projects::before { height: 34svh; animation: none; }
 
     .js .studio,
     .js .studio__scene,
@@ -4033,17 +4077,20 @@ html.case-open { overflow: hidden; } /* set in portal.js */
       animation-fill-mode: forwards;
       animation-timeline: scroll(root);
     }
-    .js .studio { animation-name: zoom; animation-range: 1svh 135svh; transform-origin: 33% 58%; }
-    .js .studio__scene { animation-name: zoom-away; animation-range: 78svh 132svh; }
-    .js .studio__tiles { animation-name: zoom-past; animation-range: 2svh 34svh; }
-    .js .studio__spots { animation-name: zoom-away; animation-range: 1svh 10svh; }
-    .js .hero__content { animation-name: zoom-text; animation-range: 3svh 38svh; }
-    .js .hero__name { animation-name: zoom-name; animation-range: 1svh 45svh; }
-    .js .hero__band { animation-name: zoom-band; animation-range: 2svh 26svh; }
+    .js .studio { animation-name: zoom; animation-range: calc(var(--low) + 1svh) calc(var(--low) + 135svh); transform-origin: 33% 58%; }
+    .js .studio__scene { animation-name: zoom-away; animation-range: calc(var(--low) + 78svh) calc(var(--low) + 132svh); }
+    .js .studio__tiles { animation-name: zoom-past; animation-range: calc(var(--low) + 2svh) calc(var(--low) + 34svh); }
+    .js .studio__spots { animation-name: zoom-away; animation-range: calc(var(--low) + 1svh) calc(var(--low) + 10svh); }
+    .js .hero__content { animation-name: zoom-text; animation-range: calc(var(--low) + 3svh) calc(var(--low) + 38svh); }
+    .js .hero__name { animation-name: zoom-name; animation-range: calc(var(--low) + 1svh) calc(var(--low) + 45svh); }
+    .js .hero__band { animation-name: zoom-band; animation-range: calc(var(--low) + 2svh) calc(var(--low) + 26svh); }
   }
 }
 @keyframes zoom { to { scale: 2.35; translate: -21vw -16svh; } }
 @keyframes zoom-near { to { scale: 1.14; } }
+@keyframes zoom-close { to { scale: 1.7; } }
+@keyframes stay-behind { 35% { opacity: 1; } 95%, to { opacity: 0; } to { translate: 0 62svh; } }
+@keyframes edge-in { from { opacity: 0; } }
 @keyframes zoom-away { to { opacity: 0; } }
 @keyframes zoom-past { to { opacity: 0; scale: 1.3; translate: 0 -8svh; } }
 @keyframes zoom-text { to { opacity: 0; translate: 0 -14svh; } }
@@ -4278,7 +4325,7 @@ body, .hero__intro, .section__intro { line-height: 1.5; }
   }
   .js main > section { content-visibility: visible !important; contain-intrinsic-size: none; margin-top: 0 !important; }
   .js main > section::before { display: none; }
-  .js .hero-track, .js .hero { position: static; display: block; height: auto; min-height: 0; margin: 0; padding: 0; overflow: visible; }
+  .js .hero-track, .js .hero { position: static; display: block; height: auto; min-height: 0; margin: 0; padding: 0; overflow: visible; animation: none; }
   .section { padding-inline: 0; }
   .section__head { padding-right: 0 !important; margin-bottom: 1rem; }
   .hero__band { display: block; margin: 1rem 0 0; }

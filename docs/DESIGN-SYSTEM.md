@@ -163,7 +163,7 @@ Both families are served from `fonts/` (Latin subset, SIL Open Font License). Th
   | --- | --- |
   | 40rem (640px) | the portrait and small grids go beside their text |
   | 48rem (768px) | projects, awards, repositories and the skills table in two columns, coding profiles in two, heatmap totals in four |
-  | 64rem (1024px) | hero split (text and desk); the first project beside its text; role check, About, Experience and Contact in two columns; repositories in three |
+  | 64rem (1024px) | hero split (text and desk; from 48rem when the window is wider than it is tall); the first project beside its text; role check, About, Experience and Contact in two columns; repositories in three |
   | 72rem (1152px) | the full navigation replaces the Menu button |
 
 ## How much to show
@@ -232,7 +232,7 @@ Rules:
 - **Moving tiles are rendered, not faked:** 24 pictures per tile from the same 3D models and light as the still ones (`images/studio/move-*.webp`; 467 KB in all, 261 KB for phones, loaded after the page is ready).
 - **Nothing else loops, and the walkthroughs wait.** They move only when a step is chosen. The terminal types once and then waits for a command; the balance forecast draws once, the first time it comes into view. The only repeating animation is the loading indicator of the repos list, while it loads.
 - **One way to move between two states:** `morph()` in `cinema.js` (a View Transition). `portal-open` grows out of the card, `circle` opens from the click. Without the feature, or with reduced motion, the new state simply appears.
-- **The hero zoom is CSS only** (`animation-timeline: scroll()`), from 64rem wide and 34rem high. It never changes how the page scrolls. Phones and tablets get a small push in.
+- **The hero zoom is CSS only** (`animation-timeline: scroll()`), in every window that is wider than it is tall, from 48rem wide and 26rem high. It never changes how the page scrolls. Phones and upright tablets get a hand-over instead: at the end of the hero the camera moves closer, and the desk stays behind while Projects slides over it. Browsers without scroll timelines simply scroll.
 - **The water moves only while the page scrolls** and comes to rest by itself.
 - **Reduced motion:** with `prefers-reduced-motion: reduce` there is no opening, nothing is hidden for an entrance, the objects do not turn, the desk is a plain picture, nothing loops and the forecast is fully drawn. A key still shows whether it is pressed, without the movement.
 - **Never stuck hidden:** waiting elements are hidden only when JavaScript runs (`js` on `<html>`) and motion is allowed. Content reached with Tab before it has been scrolled to appears at once.
