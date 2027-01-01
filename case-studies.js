@@ -55,7 +55,7 @@ export const STUDIES = {
       ["No database lock during a payment call", "Checkout reserves, saves, and only then calls the payment service. A slow service cannot block other shoppers."],
     ],
     limits:
-      "Payments are tested against a stand-in server, not with live money, and the app does not pay sellers out.",
+      "The products, prices and ratings are sample data. Payments are tested against a stand-in server, not with live money, and the app does not pay sellers out.",
     source: "The README and code on GitHub",
   },
 
@@ -231,7 +231,7 @@ export const STUDIES = {
     solution:
       "Every solution goes into a public repository, sorted by difficulty, so I can come back to it and anyone can read how I solved it.",
     features: [
-      ["Sorted by difficulty", "318 easy, 269 medium and 62 hard solutions in Java, counted on 27 December 2026."],
+      ["Sorted by difficulty", "324 easy, 270 medium and 63 hard solutions in Java, counted on 1 January 2027."],
       ["Three repositories", "LeetCode in Java, HackerRank in Java and C++ practice programs."],
     ],
     challenges: [

@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <!-- What this page may load and run. The hashes belong to the two inline
        scripts below: after editing one, run node tools/check-csp.mjs --write -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oy9/YuieGOQh37t3SlKXx8v9BNIWlfAAkr2hvAeQSYk=' 'sha256-q1nuxA8P3EMv/WM4mjx47iX3a7m93y5Twg9u9+kFhvs='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; base-uri 'none'; form-action mailto:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Hwz3dSyTHpO+h50otXBUvhTQriU00SvrCBzYTd01V1U=' 'sha256-FKfldi6aF95LyUTCX1VOMdJSgzvkDsbQucUpXKRTBL0='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; base-uri 'none'; form-action mailto:">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Shubham Bhavar, a Diploma in Computer Engineering student, Full Stack Java Developer, AI-augmented developer and problem solver building web applications with Java, Spring Boot, MySQL and React.">
+  <meta name="description" content="Portfolio of Shubham Bhavar, a Diploma in Computer Engineering student, Full Stack Java Developer, AI-augmented engineer and problem solver building web applications with Java, Spring Boot, MySQL and React.">
   <meta name="author" content="Shubham Balasaheb Bhavar">
-  <title>Shubham Bhavar | Full Stack Java Developer &amp; AI-Augmented Developer</title>
+  <title>Shubham Bhavar | Full Stack Java Developer &amp; AI-Augmented Engineer</title>
   <meta name="theme-color" content="#080B10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shubham Bhavar | Full Stack Java Developer">
@@ -30,7 +30,7 @@
   <link rel="preload" href="fonts/inria-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=design1">
+  <link rel="stylesheet" href="style.css?v=design3">
   <!-- Before the first paint: "js" (the menu starts closed, reveals
        wait for their moment) and, on the first page of a visit with
        motion allowed, "intro" (the opening sequence plays once).
@@ -62,7 +62,7 @@
           if (!timer) timer = setTimeout(on, 1600);
         });
         var script = document.createElement("script");
-        script.src = "opening.js?v=design1";
+        script.src = "opening.js?v=design3";
         document.head.append(script);
         window.addEventListener("opening-plays", function () { clearTimeout(timer); timer = setTimeout(on, 5000); });
         window.addEventListener("opening-ends", on);
@@ -79,10 +79,12 @@
       });
     })(document.documentElement);
   </script>
-  <script src="script.js?v=design1" defer></script>
-  <script src="interactive.js?v=design1" defer></script>
-  <script src="motion.js?v=design1" type="module"></script>
-  <script src="cinema.js?v=design1" type="module"></script>
+  <script src="script.js?v=design3" defer></script>
+  <script src="interactive.js?v=design3" defer></script>
+  <script src="motion.js?v=design3" type="module"></script>
+  <script src="cinema.js?v=design3" type="module"></script>
+  <script src="walkthrough.js?v=design3" type="module"></script>
+  <script src="air.js?v=design3" type="module"></script>
 </head>
 <body class="dark">
   <!-- Theme, before the first paint: Dark Calm Teal is the default
@@ -93,7 +95,7 @@
     try {
       if (localStorage.getItem("theme") === "light") {
         document.body.classList.remove("dark");
-        document.querySelector('meta[name="theme-color"]').content = "#F6F8FA";
+        document.querySelector('meta[name="theme-color"]').content = "#CFE0D9";
       }
     } catch (e) {}
     // The desk picture of this theme is the largest thing on the first
@@ -154,7 +156,7 @@
         <li class="site-nav__item"><a class="site-nav__link" href="#skills">Skills</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#achievements">Achievements</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#experience">Experience</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#activity">Activity</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#practice">Problem solving</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#about">About</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="#contact">Contact</a></li>
         <li class="site-nav__item site-nav__item--cv"><a class="site-nav__cv" href="files/Shubham-Bhavar-Resume.pdf" download><span class="visually-hidden">Download </span>CV<span class="visually-hidden"> (PDF, one page)</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
@@ -178,17 +180,16 @@
     <div class="hero-track">
     <section class="hero" id="home" aria-labelledby="hero-title" data-hero>
       <div class="hero__content">
-        <p class="hero__who"><span>Full Stack Java Developer</span><span class="hero__open"><span class="mark" aria-hidden="true"></span>Open to internships</span></p>
+        <p class="hero__who"><span class="hero__open"><span class="mark" aria-hidden="true"></span>Open to internships</span><span>Sangamner, Maharashtra, India</span></p>
         <h1 class="hero__name" id="hero-title">
           <span class="line"><span class="line__inner">Shubham</span></span>
           <span class="line"><span class="line__inner hero__name-accent">Bhavar</span></span>
         </h1>
+        <p class="hero__role"><span>Full Stack Java Developer</span> <span>AI-Augmented Engineer</span> <span>Problem Solver</span></p>
         <p class="hero__intro">
-          I build web applications with <em>Java, Spring Boot and MySQL</em>,
-          solve programming problems every week, and use AI-assisted
-          development to turn ideas into <em>practical software</em>.
+          Computer Engineering student who builds web applications with
+          <em>Java, Spring Boot and MySQL</em>.
         </p>
-        <p class="hero__location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Sangamner, Maharashtra, India. Computer Engineering student</p>
 
         <ul class="hero__actions">
           <li><a class="button button--primary" href="#projects" data-magnetic>View my projects<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -215,14 +216,14 @@
             <img class="studio__img studio__img--day" src="images/studio/scene-light-1100.webp" srcset="images/studio/scene-light-720.webp 720w, images/studio/scene-light-1100.webp 1100w, images/studio/scene-light-1888.webp 1888w" sizes="(min-width: 64rem) min(63vw, 66rem), 146vw" width="1888" height="1037" alt="3D illustration of Shubham Bhavar at his desk, working on a laptop with the SB logo" loading="lazy">
           </div>
           <div class="studio__tiles" role="group" aria-label="Explore my work">
-            <a class="tile" href="#activity" style="--x: 28%; --y: -5%"><img src="images/studio/tile-grid.webp" width="260" height="260" alt=""><span>Activity</span></a>
-            <a class="tile" href="#projects" style="--x: 39.5%; --y: -9%"><img src="images/studio/tile-code.webp" width="260" height="260" alt=""><span>Projects</span></a>
-            <button class="tile" type="button" aria-expanded="false" aria-controls="terminal" data-term-open style="--x: 34%; --y: 21%"><img src="images/studio/tile-terminal.webp" width="260" height="260" alt=""><span>Terminal</span></button>
-            <a class="tile" href="#skills" style="--x: 45.5%; --y: 19%"><img src="images/studio/tile-gear.webp" width="260" height="260" alt=""><span>Skills</span></a>
-            <a class="tile" href="#fit" style="--x: 51%; --y: -6%"><img src="images/studio/tile-check.webp" width="260" height="260" alt=""><span>Role check</span></a>
+            <a class="tile" href="#activity" style="--x: 25.5%; --y: -5%"><img src="images/studio/tile-grid.webp" width="260" height="260" alt=""><span>Activity</span></a>
+            <a class="tile" href="#projects" style="--x: 37%; --y: -9%"><img src="images/studio/tile-code.webp" width="260" height="260" alt=""><span>Projects</span></a>
+            <button class="tile" type="button" aria-expanded="false" aria-controls="terminal" data-term-open style="--x: 33.5%; --y: 21%"><img src="images/studio/tile-terminal.webp" width="260" height="260" alt=""><span>Terminal</span></button>
+            <a class="tile" href="#skills" style="--x: 44.5%; --y: 19%"><img src="images/studio/tile-gear.webp" width="260" height="260" alt=""><span>Skills</span></a>
+            <a class="tile" href="#fit" style="--x: 48.5%; --y: -6%"><img src="images/studio/tile-check.webp" width="260" height="260" alt=""><span>Role check</span></a>
           </div>
           <div class="studio__spots" role="group" aria-label="On the desk">
-            <button class="spot" type="button" aria-pressed="true" style="--x: 19.6%; --y: 38%" data-spot-lamp><span class="spot__label">Desk lamp</span></button>
+            <button class="spot" type="button" aria-pressed="true" style="--x: 19.6%; --y: 38%" data-spot-lamp><span class="spot__label">Desk lamp<span class="visually-hidden"> and movement</span></span></button>
             <a class="spot" href="#repos" style="--x: 30%; --y: 60%"><span class="spot__label">Laptop: my GitHub repos</span></a>
             <a class="spot" href="#experience" style="--x: 67.5%; --y: 87.5%"><span class="spot__label">Notebook: experience and certificates</span></a>
             <a class="spot" href="#contact" style="--x: 83.6%; --y: 84%"><span class="spot__label">Coffee: let&rsquo;s talk</span></a>
@@ -274,7 +275,7 @@
       <header class="section__head">
         <span class="object" data-object><picture><source srcset="images/objects/parcel.avif" type="image/avif"><img src="images/objects/parcel.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
         <h2 class="section-title section-title--xl" id="projects-title" data-reveal>Projects I built and shipped</h2>
-        <p class="section__intro" data-reveal>From a full-stack gift website to a local AI assistant and a hackathon agent. The code is linked wherever it is public.</p>
+        <p class="section__intro" data-reveal>From a full-stack gift store to an AI assistant that runs on my own laptop.</p>
       </header>
 
       <div class="project-filters" role="group" aria-labelledby="project-filters-label" hidden>
@@ -292,7 +293,91 @@
         </p>
       </noscript>
 
-      <p class="projects__more"><a class="text-link" href="https://github.com/Shubham-Bhavar?tab=repositories" target="_blank" rel="noopener noreferrer">More on my GitHub<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <!-- The first three are shown; script.js adds the rest here. -->
+      <p class="projects__more" hidden><button class="button button--ghost" type="button" data-projects-more aria-controls="project-list"></button></p>
+    </section>
+
+    <!-- ==================== GIFTGENIUS, STEP BY STEP ==================== -->
+    <!-- One order, from the browser to "paid". The lines of code are from
+         the public repository; "…" marks lines left out. walkthrough.js
+         moves the parcel; without JavaScript all five steps are listed. -->
+    <section class="section section--sub order" id="giftgenius" aria-labelledby="giftgenius-title">
+      <header class="section__head">
+        <h2 class="section-title" id="giftgenius-title" data-reveal>What happens to one GiftGenius order</h2>
+        <p class="section__intro" data-reveal>Follow one order through the server, with lines from the public code.</p>
+      </header>
+
+      <div class="walk" data-walk="order" data-reveal>
+        <div class="walk__track">
+          <span class="walk__parcel object" aria-hidden="true"><picture><source srcset="images/objects/parcel.avif" type="image/avif"><img src="images/objects/parcel.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
+          <div class="walk__stops" role="tablist" aria-label="Steps of an order">
+            <button class="walk__stop" type="button" role="tab" id="order-tab-1" aria-controls="order-step-1" aria-selected="true"><span>Browser</span></button>
+            <button class="walk__stop" type="button" role="tab" id="order-tab-2" aria-controls="order-step-2" aria-selected="false" tabindex="-1"><span>Price</span></button>
+            <button class="walk__stop" type="button" role="tab" id="order-tab-3" aria-controls="order-step-3" aria-selected="false" tabindex="-1"><span>Stock</span></button>
+            <button class="walk__stop" type="button" role="tab" id="order-tab-4" aria-controls="order-step-4" aria-selected="false" tabindex="-1"><span>Payment</span></button>
+            <button class="walk__stop" type="button" role="tab" id="order-tab-5" aria-controls="order-step-5" aria-selected="false" tabindex="-1"><span>Confirmed</span></button>
+          </div>
+        </div>
+        <div class="walk__panels">
+          <div class="walk__panel is-on" id="order-step-1" role="tabpanel" tabindex="0" aria-labelledby="order-tab-1">
+            <div class="walk__say">
+              <h3 class="walk__title">The browser never sends a price</h3>
+              <p>Checkout sends the address, the delivery speed, the way to pay and a coupon code. The cart is already on the server, so a changed request cannot change what the order costs.</p>
+            </div>
+            <figure class="walk__code" translate="no">
+              <figcaption>OrderDtos.java</figcaption>
+              <pre><code><span class="walk__line"><b>public</b> <b>record</b> PlaceOrderRequest(</span><span class="walk__line" style="--in: 4">@NotNull @Valid ShippingRequest shipping,</span><span class="walk__line" style="--in: 4">@NotNull DeliveryType deliveryType,</span><span class="walk__line" style="--in: 4">@NotNull PaymentMethod paymentMethod,</span><span class="walk__line" style="--in: 4">@Size(max = 40) String couponCode) {</span><span class="walk__line">}</span></code></pre>
+            </figure>
+          </div>
+          <div class="walk__panel" id="order-step-2" role="tabpanel" tabindex="0" aria-labelledby="order-tab-2">
+            <div class="walk__say">
+              <h3 class="walk__title">The server works out the total</h3>
+              <p>Prices, discount and delivery fee come from the database. If the button was pressed twice, the same key finds the order that already exists.</p>
+            </div>
+            <figure class="walk__code" translate="no">
+              <figcaption>OrderService.java</figcaption>
+              <pre><code><span class="walk__line"><b>var</b> existing = orders</span><span class="walk__line" style="--in: 4">.findByUserIdAndIdempotencyKey(userId, key);</span><span class="walk__line">…</span><span class="walk__line">Quote quote = pricing.quote(lines,</span><span class="walk__line" style="--in: 4">req.couponCode(), req.deliveryType(),</span><span class="walk__line" style="--in: 4">true, userId);</span></code></pre>
+            </figure>
+          </div>
+          <div class="walk__panel" id="order-step-3" role="tabpanel" tabindex="0" aria-labelledby="order-tab-3">
+            <div class="walk__say">
+              <h3 class="walk__title">Two shoppers, one last gift</h3>
+              <p>One update takes the stock, and only if enough is left. For the second shopper it changes no row, so they are told that the gift just sold out.</p>
+            </div>
+            <figure class="walk__code" translate="no">
+              <figcaption>ProductRepository.java</figcaption>
+              <pre><code><span class="walk__line"><b>update</b> Product p</span><span class="walk__line"><b>set</b> p.stock = p.stock - :qty,</span><span class="walk__line" style="--in: 4">p.version = p.version + 1</span><span class="walk__line"><b>where</b> p.id = :id <b>and</b> p.active = true</span><span class="walk__line" style="--in: 4"><b>and</b> p.stock &gt;= :qty</span></code></pre>
+            </figure>
+          </div>
+          <div class="walk__panel" id="order-step-4" role="tabpanel" tabindex="0" aria-labelledby="order-tab-4">
+            <div class="walk__say">
+              <h3 class="walk__title">No lock while the payment opens</h3>
+              <p>The order is saved first, and only then the payment service is called. A slow service does not hold up other shoppers. If it fails, the order is cancelled and the stock goes back.</p>
+            </div>
+            <figure class="walk__code" translate="no">
+              <figcaption>OrderService.java</figcaption>
+              <pre><code><span class="walk__line">Placement p = tx.execute(</span><span class="walk__line" style="--in: 4">s -&gt; reserve(userId, req, key));</span><span class="walk__line">…</span><span class="walk__line">paymentRef = payments.open(</span><span class="walk__line" style="--in: 4">p.total(), p.orderNumber());</span></code></pre>
+            </figure>
+          </div>
+          <div class="walk__panel" id="order-step-5" role="tabpanel" tabindex="0" aria-labelledby="order-tab-5">
+            <div class="walk__say">
+              <h3 class="walk__title">Confirmed once, even if told twice</h3>
+              <p>The browser and the payment webhook can report the same payment at the same moment. Both lock the order first, so the second one finds it already paid.</p>
+            </div>
+            <figure class="walk__code" translate="no">
+              <figcaption>PaymentService.java</figcaption>
+              <pre><code><span class="walk__line">Order o = orders</span><span class="walk__line" style="--in: 4">.lockByOrderNumberAndUserId(orderNumber, userId)</span><span class="walk__line">…</span><span class="walk__line"><b>if</b> (o.getPaymentStatus() == PaymentStatus.PAID) {</span><span class="walk__line" style="--in: 4"><b>return</b> mapper.toDto(o);</span><span class="walk__line">}</span></code></pre>
+            </figure>
+          </div>
+        </div>
+        <div class="walk__controls">
+          <button class="button button--ghost" type="button" data-walk-back disabled>Back</button>
+          <button class="button button--primary" type="button" data-walk-next>Next step</button>
+          <p class="walk__count" data-walk-count>1 of 5</p>
+        </div>
+      </div>
+
+      <p class="order__more"><a class="button button--ghost" href="#case-giftgenius" data-case-link>Read the whole case study<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </section>
 
     <!-- ==================== SKILLS ==================== -->
@@ -300,7 +385,7 @@
       <header class="section__head">
         <span class="object" data-object><picture><source srcset="images/objects/toolbox.avif" type="image/avif"><img src="images/objects/toolbox.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
         <h2 class="section-title" id="skills-title" data-reveal>What I build with, and where I used it</h2>
-        <p class="section__intro" data-reveal>The five I use most, each with the work that shows it. Below them is everything else<span class="skills__how">: point at a key, or press it, to see where I used it</span>.</p>
+        <p class="section__intro" data-reveal>The five I use most, each with the work that shows it.</p>
       </header>
 
       <!-- The five I use most, each as a key of its own that goes down
@@ -338,9 +423,20 @@
         </a></li>
       </ul>
 
+      <!-- Everything else, one click away. How sure you can be of each
+           skill is drawn, not claimed. -->
+      <details class="all-skills">
+      <summary class="button button--ghost">All my skills</summary>
+      <div class="all-skills__body">
+      <ul class="legend" aria-label="How to read the skills below">
+        <li><span class="legend__key" aria-hidden="true"></span><span>Raised key: I used it<span class="skills__how">, press it to see where</span></span></li>
+        <li><span class="legend__key legend__key--flat" aria-hidden="true"></span>Flat: I know it, but no project here shows it</li>
+        <li><span class="legend__key legend__key--dashed" aria-hidden="true"></span>Dashed: I am learning it now</li>
+      </ul>
+
       <div class="panels">
         <div class="panel" data-reveal>
-          <h3 class="panel__title">Languages</h3>
+          <h3 class="panel__title">Languages and fundamentals</h3>
           <ul class="panel__skills">
             <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s Spring Boot backend, and my LeetCode and HackerRank solutions.">Java</button></li>
             <li><button class="skill" type="button" data-note="My MySQL practicals: 50+ queries with joins, subqueries and views.">SQL</button></li>
@@ -348,6 +444,9 @@
             <li><button class="skill skill--core" type="button" data-note="GENI AI, ScamShield AI and Buy or Wait?.">Python</button></li>
             <li><button class="skill" type="button" data-note="My C++ practice programs on GitHub.">C++</button></li>
             <li><button class="skill" type="button" data-note="A password strength checker written in C.">C</button></li>
+            <li><button class="skill" type="button" data-note="LeetCode and HackerRank problems, mostly in Java.">Data structures &amp; algorithms</button></li>
+            <li><span class="skill skill--plain">Object-oriented programming</span></li>
+            <li><button class="skill" type="button" data-note="One of my solutions runs step by step on this page; all 657 are on GitHub.">Problem solving</button></li>
           </ul>
           <p class="panel__note">Java first; Python for AI work.</p>
         </div>
@@ -374,7 +473,7 @@
           </ul>
           <p class="panel__note">Responsive and accessible.</p>
         </div>
-        <div class="panel" data-reveal style="--d: 3">
+        <div class="panel" data-reveal>
           <h3 class="panel__title">Databases</h3>
           <ul class="panel__skills">
             <li><button class="skill skill--core" type="button" data-note="GiftGenius&#x27;s database and my MySQL practicals.">MySQL</button></li>
@@ -385,50 +484,43 @@
           </ul>
           <p class="panel__note">Relational first.</p>
         </div>
-        <div class="panel" data-reveal>
-          <h3 class="panel__title">Testing &amp; quality</h3>
-          <ul class="panel__skills">
-            <li><button class="skill" type="button" data-note="Automated tests for the GiftGenius backend.">JUnit</button></li>
-            <li><span class="skill skill--plain">Postman</span></li>
-            <li><button class="skill" type="button" data-note="I review every change, including AI-generated code, before I rely on it.">Code review</button></li>
-          </ul>
-          <p class="panel__note">Tested before it ships.</p>
-        </div>
         <div class="panel" data-reveal style="--d: 1">
-          <h3 class="panel__title">DevOps &amp; hosting</h3>
+          <h3 class="panel__title">Tools and engineering</h3>
           <ul class="panel__skills">
             <li><button class="skill" type="button" data-note="All my public code is on GitHub, with this portfolio and its daily updates.">Git &amp; GitHub</button></li>
             <li><button class="skill" type="button" data-note="Builds GiftGenius and my Spring projects.">Maven</button></li>
+            <li><button class="skill" type="button" data-note="Automated tests for the GiftGenius backend.">JUnit</button></li>
             <li><button class="skill" type="button" data-note="GiftGenius has a Dockerfile and a Docker Compose setup.">Docker</button></li>
             <li><button class="skill" type="button" data-note="GiftGenius&#x27;s CI workflows and this portfolio&#x27;s daily data refresh.">GitHub Actions</button></li>
             <li><button class="skill" type="button" data-note="GiftGenius and the Axon AI page are live on Vercel.">Vercel</button></li>
             <li><button class="skill" type="button" data-note="I deployed ScamShield AI&#x27;s Flask backend on Railway.">Railway</button></li>
             <li><button class="skill" type="button" data-note="This portfolio is served from GitHub Pages.">GitHub Pages</button></li>
+            <li><button class="skill" type="button" data-note="I review every change, including AI-generated code, before I rely on it.">Code review</button></li>
+            <li><span class="skill skill--plain">Postman</span></li>
           </ul>
-          <p class="panel__note">From commit to a live URL.</p>
+          <p class="panel__note">From a tested commit to a live URL.</p>
         </div>
         <div class="panel" data-reveal style="--d: 2">
-          <h3 class="panel__title">AI &amp; workflow</h3>
+          <h3 class="panel__title">AI-assisted development</h3>
           <ul class="panel__skills">
-            <li><button class="skill" type="button" data-note="GENI AI runs a small language model on my laptop.">Ollama</button></li>
             <li><button class="skill" type="button" data-note="Buy or Wait? and my HackerRank Orchestrate audit agent.">AI agents</button></li>
             <li><button class="skill" type="button" data-note="Buy or Wait? uses a model only to read messages and images.">Language model APIs</button></li>
             <li><button class="skill" type="button" data-note="An AI quote generator built around structured prompts.">Prompt engineering</button></li>
+            <li><button class="skill" type="button" data-note="GENI AI runs a small language model on my laptop.">Ollama</button></li>
             <li><span class="skill skill--plain">AI-assisted development</span></li>
           </ul>
           <p class="panel__note">Models for messy input; code for rules.</p>
         </div>
-        <div class="panel" data-reveal style="--d: 3">
-          <h3 class="panel__title">Fundamentals</h3>
-          <ul class="panel__skills">
-            <li><span class="skill skill--plain">Object-oriented programming</span></li>
-            <li><button class="skill" type="button" data-note="LeetCode and HackerRank problems, mostly in Java.">Data structures &amp; algorithms</button></li>
-            <li><span class="skill skill--plain">Problem solving</span></li>
-          </ul>
-          <p class="panel__note">Practised every week.</p>
-        </div>
       </div>
-      <p class="skills__learning" data-reveal><span>Learning now:</span> microservices and the wider Spring ecosystem</p>
+      <div class="learning" data-reveal>
+        <h3 class="learning__title">Learning now</h3>
+        <ul class="panel__skills">
+          <li><span class="skill skill--learning">Microservices</span></li>
+          <li><span class="skill skill--learning">The wider Spring ecosystem</span></li>
+        </ul>
+      </div>
+      </div>
+      </details>
     </section>
 
     <!-- ==================== ROLE CHECK ==================== -->
@@ -439,7 +531,7 @@
       <header class="section__head">
         <span class="object" data-object><picture><source srcset="images/objects/clipboard.avif" type="image/avif"><img src="images/objects/clipboard.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
         <h2 class="section-title" id="fit-title" data-reveal>Paste the job. See the proof.</h2>
-        <p class="section__intro" data-reveal>Each skill your role asks for is matched to a project where I used it. What I have not shown yet is listed too.</p>
+        <p class="section__intro" data-reveal>Each skill the role asks for is matched to a project where I used it.</p>
       </header>
 
       <div class="fit__grid" data-fit hidden>
@@ -454,8 +546,8 @@
           </fieldset>
           <div class="field">
             <label class="field__label" for="fit-text">Or paste your job description</label>
-            <textarea class="field__input fit__text" id="fit-text" rows="9" aria-describedby="fit-privacy" placeholder="Requirements: Java, Spring Boot, SQL, Git&hellip;"></textarea>
-            <p class="field__hint" id="fit-privacy">It is read in your browser. Nothing you paste is sent or stored.</p>
+            <textarea class="field__input fit__text" id="fit-text" rows="5" aria-describedby="fit-privacy" placeholder="Requirements: Java, Spring Boot, SQL, Git&hellip;"></textarea>
+            <p class="field__hint" id="fit-privacy">Read in your browser, never sent.</p>
           </div>
           <button class="button button--primary" type="submit">Check the fit</button>
         </form>
@@ -551,44 +643,6 @@
             </div>
           </div>
         </article>
-
-        <article class="award award--wide award--profiles" data-reveal style="--d: 2" id="coding-profiles">
-          <h3 class="award__title">Practice, in public</h3>
-          <ul class="profiles">
-            <li class="profile-card">
-              <p class="profile-card__name">LeetCode</p>
-              <p class="profile-card__value"><span data-sync="leetcode-solved">750</span>+</p>
-              <p class="profile-card__text">problems solved, mostly in Java; checked <time datetime="2026-12-11" data-sync="leetcode-checked">11 Dec 2026</time></p>
-              <a class="profile-card__link" href="https://leetcode.com/u/Shubham-Bhavar/" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: LeetCode (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </li>
-            <li class="profile-card">
-              <p class="profile-card__name">HackerRank</p>
-              <p class="profile-card__value"><span data-sync="hackerrank-medals">3</span><span class="medals" aria-hidden="true"><span class="object"><picture><source srcset="images/objects/medal-silver.avif" type="image/avif"><img src="images/objects/medal-silver.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span><span class="object"><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span><span class="object"><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span></span></p>
-              <p class="profile-card__text">medals: <span data-sync="hackerrank-silver">1</span> silver and <span data-sync="hackerrank-bronze">2</span> bronze; checked <time datetime="2026-12-27" data-sync="hackerrank-checked">27 Dec 2026</time></p>
-              <ul class="hr-badges" aria-label="HackerRank skill badges">
-                <li class="hr-badge hr-badge--gold">
-                  <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
-                  <span class="hr-badge__name">Java</span>
-                  <span class="hr-badge__stars" style="--n: 5" aria-hidden="true"></span>
-                  <span class="hr-badge__level">Gold<span class="visually-hidden"> badge, 5 stars</span></span>
-                </li>
-                <li class="hr-badge hr-badge--silver">
-                  <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg></span>
-                  <span class="hr-badge__name">SQL</span>
-                  <span class="hr-badge__stars" style="--n: 3" aria-hidden="true"></span>
-                  <span class="hr-badge__level">Silver<span class="visually-hidden"> badge, 3 stars</span></span>
-                </li>
-              </ul>
-              <a class="profile-card__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: HackerRank (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </li>
-            <li class="profile-card">
-              <p class="profile-card__name">GitHub</p>
-              <p class="profile-card__value" data-sync="github-total">1,179</p>
-              <p class="profile-card__text">contributions, last year; updated <time datetime="2027-01-01" data-sync="github-updated">1 Jan 2027</time></p>
-              <a class="profile-card__link" href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: GitHub (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </li>
-          </ul>
-        </article>
       </div>
     </section>
 
@@ -606,25 +660,13 @@
             <p class="timeline__when">Completed, 4 weeks</p>
             <h3 class="timeline__title">Full stack development internship</h3>
             <p class="timeline__where">SkillMe</p>
-            <p class="timeline__note">I built this portfolio in four weekly tasks:</p>
-            <ul class="timeline__list">
-              <li>A semantic HTML page, styled with CSS.</li>
-              <li>A responsive layout, with project cards and filters from JavaScript data.</li>
-              <li>My live GitHub repos through the API, and light and dark themes.</li>
-              <li>A validated contact form, accessibility, a terminal and a role check.</li>
-            </ul>
+            <p class="timeline__note">I built this portfolio in four weekly tasks.</p>
           </li>
           <li class="timeline__item" data-reveal>
             <p class="timeline__when">Ongoing</p>
             <h3 class="timeline__title">Independent project development</h3>
             <p class="timeline__where">Self-directed projects and hackathons</p>
-            <p class="timeline__note">What I build on my own, alongside the diploma:</p>
-            <ul class="timeline__list">
-              <li>Built GiftGenius, a full-stack gift discovery website with a Spring Boot REST API, a MySQL database and a React frontend.</li>
-              <li>Wrote automated tests for the GiftGenius backend and frontend.</li>
-              <li>Developed GENI AI, a local-first AI assistant for Windows in Python and Flask, with approval required for actions that modify files.</li>
-              <li>Built AI agents in Python during time-limited HackerRank events, including &ldquo;Buy or Wait?&rdquo;.</li>
-            </ul>
+            <p class="timeline__note">GiftGenius, GENI AI, and AI agents built during HackerRank events.</p>
           </li>
           <li class="timeline__group" id="education" data-reveal>Education</li>
           <li class="timeline__item" data-reveal>
@@ -648,8 +690,7 @@
               <p class="cert__issuer">HackerRank</p>
               <img class="cert__thumb" src="images/certifications/hackerrank-orchestrate-october-2026-certificate.webp" width="720" height="490" loading="lazy" decoding="async" alt="">
               <div>
-                <p class="cert__name">Certificate of Achievement: Orchestrate, October 2026</p>
-                <p class="cert__for">For building and deploying an AI agent</p>
+                <p class="cert__name">Orchestrate, October 2026</p>
                 <details class="cert__view">
                   <summary>View certificate</summary>
                   <img src="images/certifications/hackerrank-orchestrate-october-2026-certificate.webp" width="720" height="490" loading="lazy" alt="HackerRank Orchestrate certificate of achievement awarded to Shubham Bhavar for the October 2026 edition, showing final rank 112 of 4,094.">
@@ -660,8 +701,7 @@
               <p class="cert__issuer">HackerRank</p>
               <img class="cert__thumb" src="images/certifications/hackerrank-orchestrate-september-2026-certificate.webp" width="720" height="490" loading="lazy" decoding="async" alt="">
               <div>
-                <p class="cert__name">Certificate of Achievement: Orchestrate, September 2026</p>
-                <p class="cert__for">For building and deploying an AI agent</p>
+                <p class="cert__name">Orchestrate, September 2026</p>
                 <details class="cert__view">
                   <summary>View certificate</summary>
                   <img src="images/certifications/hackerrank-orchestrate-september-2026-certificate.webp" width="720" height="490" loading="lazy" alt="HackerRank Orchestrate certificate of achievement awarded to Shubham Bhavar for the September 2026 edition, showing final rank 272 of 3,062.">
@@ -672,8 +712,7 @@
               <p class="cert__issuer">HackerRank, <time datetime="2026-05-27">27 May 2026</time></p>
               <img class="cert__thumb" src="images/certifications/hackerrank-java-basic-certificate.webp" width="720" height="544" loading="lazy" decoding="async" alt="">
               <div>
-                <p class="cert__name">Skill Certificate: Java (Basic)</p>
-                <p class="cert__for">Passed the HackerRank Java (Basic) skill certification test</p>
+                <p class="cert__name">Java (Basic)</p>
                 <details class="cert__view">
                   <summary>View certificate</summary>
                   <img src="images/certifications/hackerrank-java-basic-certificate.webp" width="720" height="544" loading="lazy" alt="HackerRank certificate of accomplishment in Java (Basic) presented to Shubham Bhavar, earned on 27 May 2026, certificate ID 144BCD62A35F.">
@@ -685,8 +724,7 @@
               <p class="cert__issuer">Unstop</p>
               <img class="cert__thumb" src="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp" width="720" height="509" loading="lazy" decoding="async" alt="">
               <div>
-                <p class="cert__name">Certificate of Participation: Build The Next Big UI</p>
-                <p class="cert__for">For TechVerse Solutions</p>
+                <p class="cert__name">Participation, Build The Next Big UI</p>
                 <details class="cert__view">
                   <summary>View certificate</summary>
                   <img src="images/certifications/techverse-build-the-next-big-ui-participation-certificate-720.webp" width="720" height="509" loading="lazy" alt="Unstop certificate of participation stating that Shubham Bhavar from Government Polytechnic Ahmednagar, Maharashtra participated in Build The Next Big UI, organised by TechVerse Solutions.">
@@ -698,8 +736,65 @@
       </div>
     </section>
 
+    <!-- ==================== PROBLEM SOLVING ==================== -->
+    <!-- One of my solutions, line by line as it is in the repository (only
+         blank lines are left out). walkthrough.js runs the same steps in
+         the browser and marks the line that is at work. -->
+    <section class="section practice" id="practice" aria-labelledby="practice-title">
+      <header class="section__head">
+        <h2 class="section-title" id="practice-title" data-reveal>Problem solving, one step at a time</h2>
+        <p class="section__intro" data-reveal>One of my solutions at work: LeetCode 41, a hard one. Find the smallest positive number that is missing from the row.</p>
+      </header>
+
+      <div class="walk walk--solution" data-walk="solution" data-reveal>
+        <div class="walk__stage">
+          <div class="walk__samples" role="group" aria-label="Choose a row" data-walk-samples></div>
+          <div class="row" data-walk-row><p class="row__plain">3, 4, &minus;1, 1 becomes 1, &minus;1, 3, 4. The second place does not hold a 2, so 2 is missing.</p></div>
+          <p class="walk__message" aria-live="polite" data-walk-message></p>
+          <div class="walk__controls">
+            <button class="button button--ghost" type="button" data-walk-back disabled>Back</button>
+            <button class="button button--primary" type="button" data-walk-next>Next step</button>
+            <p class="walk__count" data-walk-count></p>
+          </div>
+        </div>
+        <figure class="walk__code" translate="no">
+          <figcaption>Hard/First Missing Positive.java</figcaption>
+          <pre><code><span class="walk__line"><b>int</b> n = nums.length;</span><span class="walk__line"><b>int</b> i = 0;</span><span class="walk__line"><b>while</b> (i &lt; n) {</span><span class="walk__line" style="--in: 4"><b>int</b> correctIndex = nums[i] - 1;</span><span class="walk__line" style="--in: 4"><b>if</b> (nums[i] &gt; 0 &amp;&amp; nums[i] &lt;= n &amp;&amp;</span><span class="walk__line" style="--in: 8">nums[i] != nums[correctIndex]) {</span><span class="walk__line" style="--in: 8"><b>int</b> temp = nums[i];</span><span class="walk__line" style="--in: 8">nums[i] = nums[correctIndex];</span><span class="walk__line" style="--in: 8">nums[correctIndex] = temp;</span><span class="walk__line" style="--in: 4">} <b>else</b> {</span><span class="walk__line" style="--in: 8">i++;</span><span class="walk__line" style="--in: 4">}</span><span class="walk__line">}</span><span class="walk__line"><b>for</b> (i = 0; i &lt; n; i++) {</span><span class="walk__line" style="--in: 4"><b>if</b> (nums[i] != i + 1) {</span><span class="walk__line" style="--in: 8"><b>return</b> i + 1;</span><span class="walk__line" style="--in: 4">}</span><span class="walk__line">}</span><span class="walk__line"><b>return</b> n + 1;</span></code></pre>
+        </figure>
+      </div>
+
+      <ul class="profiles" id="coding-profiles" aria-label="Coding profiles">
+        <li class="profile-card">
+          <p class="profile-card__name">LeetCode</p>
+          <p class="profile-card__value"><span data-sync="leetcode-solved">750</span>+</p>
+          <p class="profile-card__text">problems solved, checked <time datetime="2026-12-11" data-sync="leetcode-checked">11 Dec 2026</time></p>
+          <div class="profile-card__links"><a class="profile-card__link" href="https://leetcode.com/u/Shubham-Bhavar/" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: LeetCode (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="profile-card__link" href="https://github.com/Shubham-Bhavar/LeetCodeProblems-Java" target="_blank" rel="noopener noreferrer">657 Java solutions<span class="visually-hidden">: my LeetCode solutions in Java (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        </li>
+        <li class="profile-card">
+          <p class="profile-card__name">HackerRank</p>
+          <p class="profile-card__value"><span data-sync="hackerrank-medals">3</span><span class="medals" aria-hidden="true"><span class="object"><picture><source srcset="images/objects/medal-silver.avif" type="image/avif"><img src="images/objects/medal-silver.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span><span class="object"><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span><span class="object"><picture><source srcset="images/objects/medal-bronze.avif" type="image/avif"><img src="images/objects/medal-bronze.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span></span></p>
+          <p class="profile-card__text">medals: <span data-sync="hackerrank-silver">1</span> silver and <span data-sync="hackerrank-bronze">2</span> bronze; checked <time datetime="2026-12-27" data-sync="hackerrank-checked">27 Dec 2026</time></p>
+          <ul class="hr-badges" aria-label="HackerRank skill badges">
+            <li class="hr-badge hr-badge--gold">
+              <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+              <span class="hr-badge__name">Java</span>
+              <span class="hr-badge__stars" style="--n: 5" aria-hidden="true"></span>
+              <span class="hr-badge__level">Gold<span class="visually-hidden"> badge, 5 stars</span></span>
+            </li>
+            <li class="hr-badge hr-badge--silver">
+              <span class="hr-badge__hex" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg></span>
+              <span class="hr-badge__name">SQL</span>
+              <span class="hr-badge__stars" style="--n: 3" aria-hidden="true"></span>
+              <span class="hr-badge__level">Silver<span class="visually-hidden"> badge, 3 stars</span></span>
+            </li>
+          </ul>
+          <a class="profile-card__link" href="https://www.hackerrank.com/profile/Shubham_Bhavar" target="_blank" rel="noopener noreferrer">Profile<span class="visually-hidden">: HackerRank (opens in a new tab)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </li>
+      </ul>
+    </section>
+
     <!-- ==================== ACTIVITY ==================== -->
-    <section class="section activity" id="activity" aria-labelledby="activity-title">
+    <section class="section section--sub activity" id="activity" aria-labelledby="activity-title">
       <header class="section__head">
         <span class="object" data-object><picture><source srcset="images/objects/bars.avif" type="image/avif"><img src="images/objects/bars.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
         <h2 class="section-title" id="activity-title" data-reveal>My year on GitHub, day by day</h2>
@@ -712,7 +807,7 @@
             <button class="heatmap__range" type="button" data-range="182" aria-pressed="false">6 months</button>
             <button class="heatmap__range" type="button" data-range="90" aria-pressed="false">90 days</button>
           </div>
-          <p class="heatmap__source"><span class="heatmap__tag"><span class="mark" aria-hidden="true"></span>Real data</span> from my public calendar, <a href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">@Shubham-Bhavar<span class="visually-hidden"> (opens in a new tab)</span></a>, on <span data-heatmap-snapshot>1 Jan 2027</span></p>
+          <p class="heatmap__source"><span class="heatmap__tag"><span class="mark" aria-hidden="true"></span>Real data</span> from <a href="https://github.com/Shubham-Bhavar" target="_blank" rel="noopener noreferrer">my GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>, <time datetime="2027-01-01" data-sync="github-updated" data-heatmap-snapshot>1 Jan 2027</time></p>
         </div>
         <dl class="heatmap__stats">
           <div><dt>Contributions</dt><dd data-stat="total" data-sync="github-total">1,179</dd><dd class="heatmap__sub" data-stat="span">2 Jan 2026 – 1 Jan 2027</dd></div>
@@ -737,7 +832,6 @@
       <header class="section__head">
         <span class="object" data-object><picture><source srcset="images/objects/folder.avif" type="image/avif"><img src="images/objects/folder.webp" width="6384" height="336" alt="" loading="lazy" decoding="async"></picture></span>
         <h2 class="section-title" id="repos-title" data-reveal>My GitHub repos</h2>
-        <p class="section__intro" data-reveal>The eight that show my work best, live from GitHub. The rest are one click away.</p>
       </header>
 
       <div class="repos__bar" hidden>
@@ -788,37 +882,12 @@
             aggregate of <em>82.89%</em>.
           </p>
           <p>
-            I work on full-stack web projects: Java and Spring Boot on the backend,
-            MySQL for data and modern frontend technologies for the interface. I
-            practise Data Structures and Algorithms in Java and C++ to sharpen my
-            problem solving.
-          </p>
-          <p>
-            I follow an AI-augmented workflow. I use AI coding assistants for
-            planning, development and code review, and I make sure I understand and
-            test the code that goes into my projects.
+            I build full-stack web projects: Java and Spring Boot on the backend, MySQL
+            for the data and React in front. I plan and review with AI coding
+            assistants, and I understand and test the code that goes in.
           </p>
         </div>
       </div>
-
-      <ul class="principles">
-          <li class="principle" data-reveal>
-            <h3 class="principle__title">Clear architecture</h3>
-            <p class="principle__text">Controllers, services and data access stay apart, so each part of the code has one clear job.</p>
-          </li>
-          <li class="principle" data-reveal style="--d: 1">
-            <h3 class="principle__title">Code for rules and logic</h3>
-            <p class="principle__text">Language models for messy input such as text and images; regular code for <code>rules</code> and <code>calculations</code>.</p>
-          </li>
-          <li class="principle" data-reveal style="--d: 2">
-            <h3 class="principle__title">Testing and reliability</h3>
-            <p class="principle__text">Automated tests and code review, including for AI-generated code, before I rely on it.</p>
-          </li>
-          <li class="principle" data-reveal style="--d: 3">
-            <h3 class="principle__title">Continuous learning</h3>
-            <p class="principle__text">Learn a concept, use it in a project, then improve it through regular practice.</p>
-          </li>
-      </ul>
 
       <div class="about__facts">
         <!-- A student ID card: every line on it is a fact from the CV. The
@@ -864,27 +933,24 @@
           <button class="idcard__flip" type="button" data-idcard-flip hidden><svg class="icon" aria-hidden="true"><use href="#i-turn"/></svg><span>Turn the card over</span></button>
         </div>
 
-        <div class="focus" data-reveal style="--d: 1">
-          <h3 class="focus__title">What I want to work on</h3>
-          <ul class="focus__list">
-            <li><a class="focus__row" href="#project-dsa">
-              <span class="focus__name">Java development</span>
-              <span class="focus__why">My main language: GiftGenius&rsquo;s backend and <span data-sync="leetcode-solved">750</span>+ LeetCode problems.</span>
-              <span class="focus__see">DSA Journey<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </a></li>
-            <li><a class="focus__row" href="#project-giftgenius">
-              <span class="focus__name">Backend development</span>
-              <span class="focus__why">REST APIs with Spring Boot, Spring Security and MySQL.</span>
-              <span class="focus__see">GiftGenius<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </a></li>
-            <li><a class="focus__row" href="#project-geni-ai">
-              <span class="focus__name">AI-augmented software development</span>
-              <span class="focus__why">Models for messy input, plain code for the rules.</span>
-              <span class="focus__see">GENI AI<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </a></li>
-          </ul>
-          <p class="focus__also"><span>Also</span> Full-stack development, data structures and algorithms, artificial intelligence, and building practical software.</p>
-        </div>
+        <ul class="principles" aria-label="How I work">
+            <li class="principle" data-reveal>
+              <h3 class="principle__title">Clear architecture</h3>
+              <p class="principle__text">Each part of the code has one job.</p>
+            </li>
+            <li class="principle" data-reveal style="--d: 1">
+              <h3 class="principle__title">Code for the rules</h3>
+              <p class="principle__text">Models read messy input. Plain code does the sums.</p>
+            </li>
+            <li class="principle" data-reveal style="--d: 2">
+              <h3 class="principle__title">Testing and reliability</h3>
+              <p class="principle__text">I test and review first, AI-written code too.</p>
+            </li>
+            <li class="principle" data-reveal style="--d: 3">
+              <h3 class="principle__title">Continuous learning</h3>
+              <p class="principle__text">Learn it, use it in a project, improve it.</p>
+            </li>
+        </ul>
       </div>
     </section>
 
@@ -899,8 +965,8 @@
       <div class="contact__grid">
         <div class="contact__lead">
           <p class="contact__intro" data-reveal>
-            I am looking for learning opportunities, software development internships
-            and projects in backend and full-stack development. My inbox is open.
+            I am looking for a software development internship, in backend or
+            full-stack work. My inbox is open.
           </p>
 
           <div class="contact__actions" data-reveal>
@@ -996,7 +1062,7 @@
     <svg class="signature" viewBox="0 0 260 70" role="img" aria-label="Shubham">
       <text x="4" y="52">Shubham</text>
     </svg>
-    <p class="site-footer__text">&copy; 2026 Shubham Bhavar. Built with plain HTML, CSS and JavaScript.</p>
+    <p class="site-footer__text">&copy; 2027 Shubham Bhavar. Built with plain HTML, CSS and JavaScript.</p>
     <a class="site-footer__top" href="#home">Back to top<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
 </body>

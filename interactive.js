@@ -16,6 +16,7 @@ const page = document.documentElement;
 
 // Moves to a section and puts the keyboard there too.
 function goTo(id, focusTarget) {
+  revealFor(`#${id}`);
   const section = document.getElementById(id);
   if (!section) return;
   section.scrollIntoView();
@@ -163,7 +164,7 @@ const commands = {
   clear: { about: "empty the terminal", run: () => null },
 
   // Not in the help list, but they work.
-  whoami: { run: () => ["shubham-bhavar", document.querySelector(".hero__who > span").textContent.trim()] },
+  whoami: { run: () => ["shubham-bhavar", document.querySelector(".hero__role > span").textContent.trim()] },
   ls: { run: () => projects.map((project) => project.id) },
   pwd: { run: () => ["/home/shubham/projects"] },
   date: { run: () => [new Date().toString()] },
@@ -297,7 +298,7 @@ const SKILL_WORDS = {
   "AI-assisted development": { words: [/\bai[- ]assisted\b/i, /\bcopilot\b/i] },
   "Object-oriented programming": { words: [/\bobject[- ]oriented\b/i, /\bOOPs?\b/] },
   "Data structures & algorithms": { words: [/\bdata structures?\b/i, /\balgorithms?\b/i, /\bDSA\b/], project: "dsa" },
-  "Problem solving": { words: [/\bproblem[- ]solv/i] },
+  "Problem solving": { words: [/\bproblem[- ]solv/i], project: "dsa" },
 };
 
 // Listed on the page as "Currently learning".
@@ -377,7 +378,7 @@ if (fit) {
       list.append(item);
     }
     // The first few are enough to judge; the rest opens on demand.
-    const rest = [...list.children].slice(window.matchMedia("(max-width: 47.99rem)").matches ? 3 : 5);
+    const rest = [...list.children].slice(3);
     if (rest.length < 2) return list;
     rest.forEach((item) => { item.hidden = true; });
     const more = make("button", "button button--ghost fit__more", `Show ${rest.length} more`);

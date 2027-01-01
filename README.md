@@ -15,9 +15,9 @@ It is my project for the four-week SkillMe full stack development internship, no
 
 ## Sections
 
-Home · Projects · Skills · Check my skills (role check) · Achievements & coding profiles · Experience & education · Activity (GitHub heatmap) · My GitHub repos (live) · About · Contact
+Home · Projects · What happens to one GiftGenius order · Skills · Check my skills (role check) · Achievements · Experience & education · Problem solving & coding profiles · Activity (GitHub heatmap) · My GitHub repos (live) · About · Contact
 
-Every link in the navigation jumps to its section, with smooth scrolling. A Download CV button in the hero and in Contact downloads my one-page CV as a PDF. Achievements are split into hackathon rankings, a scholarship, coding profiles (with my HackerRank medals: 1 silver, 2 bronze; and skill badges: Java, 5 stars, gold; SQL, 3 stars, silver) and certificates, including the HackerRank Java (Basic) skill certificate with a link to verify it.
+Every link in the navigation jumps to its section, with smooth scrolling. A Download CV button in the hero and in Contact downloads my one-page CV as a PDF. Achievements are split into hackathon rankings, a scholarship and certificates; my coding profiles (with my HackerRank medals: 1 silver, 2 bronze; and skill badges: Java, 5 stars, gold; SQL, 3 stars, silver) are in Problem solving. The certificates include the HackerRank Java (Basic) skill certificate with a link to verify it.
 
 ## Week 4: contact form, accessibility and going live
 
@@ -170,7 +170,7 @@ Below 72rem the navigation hides behind a Menu button (`.nav-toggle`), which onl
 
 ### How the filters work
 
-The filter buttons are built from a `filters` list (label and category). One delegated click listener handles every filter button (and the "Show all projects" button), so re-rendering never adds duplicate listeners. A click calls `projects.filter((project) => project.category === filter.category)` (or keeps every project for All) and passes the result to `renderProjects()`. The chosen button gets the `is-active` class (`classList.add` / `classList.remove`) and `aria-pressed="true"`, and turns teal. A status line reads "Showing 3 of 7 projects: Python / AI". If a category has no projects, the list shows "No projects match this filter yet." with a button to show all projects again.
+The filter buttons are built from a `filters` list (label and category). One delegated click listener handles every filter button (and the "Show all projects" button of an empty category), so re-rendering never adds duplicate listeners. A click calls `projects.filter((project) => project.category === filter.category)` (or, for All, takes the first three until "Show all 7 projects" is pressed) and passes the result to `renderProjects()`. The chosen button gets the `is-active` class (`classList.add` / `classList.remove`) and `aria-pressed="true"`, and turns teal. A status line reads "Showing 3 of 7 projects: Python / AI". If a category has no projects, the list shows "No projects match this filter yet." with a button to show all projects again.
 
 ### JavaScript concepts used
 
@@ -189,38 +189,46 @@ HTML5, CSS3 (custom properties, Flexbox, Grid, media queries) and plain JavaScri
 The full design system (colour roles, type, layout, components and motion rules) is in [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md). The layout and motion were inspired by Sushmita Dasari's portfolio; the code is written for this site, in its own colours and with its own content.
 
 - **A 3D desk that stands on the page:** the hero shows a 3D illustration of me at my desk. Its wall is cut away, so there is no box around it, and it has its own light for day and for night. The illustration was made with an AI image tool; my real photo is in About and on the ID card.
-  - A small depth map (1 KB) and a few lines of WebGL shift near things more than far ones as the mouse moves. No library. Without a mouse, WebGL or motion it is a plain picture.
+  - **He is at work, and his work shows:** he types a burst and runs it. The screen lights him, the SB on the laptop lights up, and one small teal cube (one contribution) flies into a tile. The tile turns in 3D and its parts move: the gear rotates, the cubes ripple, the tick draws itself. He leans back to see it, nods and smiles, now and then stretches, and goes back to typing. His coffee steams.
+  - **It answers you:** he looks at the pointer, a tile moves when you point at it, and a press on him makes him run his code. One WebGL shader bends and lights the picture ([`desk.js`](desk.js), no library); the tiles are 24 rendered pictures each. He stops when the lamp is switched off and when he is out of sight. With reduced motion it is a plain picture.
+  - A small depth map (1 KB) shifts near things more than far ones as the mouse moves.
 - **Real-looking 3D objects:** a parcel, a tool tote, a clipboard, a trophy, a graduation cap, a commit skyline, a folder and an envelope beside the headings, and a medal, rosette or scroll on every award. Each is a strip of 19 rendered angles: it turns as the page scrolls and follows the mouse, always passing through the angles in between, so the light runs over the metal. I render them from code (a small path tracer) on a polished surface, with soft light from the top left, in the colours of the desk. AVIF, with WebP for older browsers.
+- **Seven rules for the 3D:** PBR materials, soft shadows, HDRI lighting, a mirror floor, a soft beam in the air with the object's shadow in it, a small particle system (fine dust in the light, [`air.js`](air.js)) and one colour grade for all. Everything heavy is rendered beforehand; the browser only draws the dust, and only while something moves ([how](docs/DESIGN-SYSTEM.md#seven-rules-for-everything-in-3d)).
 - **A laptop for the first project:** its screenshots run on the screen of a rendered laptop.
 - **Cards with depth:** they swing up once as they arrive and lean up to 3° towards the mouse. One hairline border and one soft shadow each, and only where a card holds something: projects, skills, contacts and results stand on the page itself.
 - **The signature:** a small teal cube on the role line, "Real data", the current navigation link and the timeline milestones.
 - **The opening, once per visit (about 2.5 s):** my SB logo writes itself stroke by stroke, gains depth and turns in 3D, then flies down and lands exactly on the SB of the laptop in the desk picture. The lamp comes on and my name rises. A key, a tap or scrolling ends it at once; later pages of the visit and reduced motion skip it. It is SVG and transforms in `opening.js`, with no library.
 - **Results line:** four results along the bottom of the hero (my HackerRank and TechVerse ranks, LeetCode problems and GitHub contributions), each a link to its proof, with a scroll cue beside them.
 - **The first screen:** my role and "Open to internships" in one short line, then my name, one sentence and two buttons. On phones the desk comes straight after the name, so the first screen shows it.
-- **Case studies:** every project card opens into a full-screen page: the problem, what I built, features, how it fits together, what was hard, the decisions and the limits. The card's picture grows into the large one, and closing puts you back exactly where you were. Each has its own address (for example [`#case-giftgenius`](https://shubham-bhavar.github.io/skillme-portfolio/#case-giftgenius)), and Back and Escape close it. Every fact comes from the project's README or code.
+- **Case studies:** every project card opens into a full-screen page: the problem, what I built, features, how it fits together, what was hard, the decisions and the limits. The card's picture grows into the large one, and closing puts you back exactly where you were. Each has its own address (for example [`#case-giftgenius`](https://shubham-bhavar.github.io/skillme-portfolio/#case-giftgenius)), Enter opens the next one, and Back and Escape close it. Every fact comes from the project's README or code.
 - **Larger movements:** a menu link opens its section as a circle from the click; the desk comes closer while you scroll (wide screens); About rises like water and my portrait settles from a drop into its arch; achievement cards turn over to show the details and a link. No library: View Transitions, scroll-driven animation and `clip-path`. A browser without them shows the same content without the movement.
 - **Link preview:** sharing the address shows a card with my name and desk (`images/social-card.jpg`).
 - **Portrait:** my photo in an arched frame, in About, beside the introduction. It tilts slightly under the mouse.
-- **About, pinned:** the four principles are written on paper notes, taped to the page. Beside "What I want to work on", with a project as proof for each point, hangs my student ID card: a real solid with a readable barcode of my name. A button turns it over; the back has a QR code that opens this page on a phone.
+- **About, pinned:** my student ID card hangs beside four principles on paper notes. The card is a real solid with a readable barcode of my name. A button turns it over; the back has a QR code that opens this page on a phone.
 
-  ![Four paper notes with my principles, and below them my student ID card beside the points I want to work on](docs/screenshots/portfolio-about.webp)
+  ![My student ID card on its lanyard, beside four paper notes with my principles](docs/screenshots/portfolio-about.webp)
 
-- **Core stack first:** Java, Spring Boot, MySQL, React and Python as five glossy keys. They go down under the pointer like real ones, and each leads to the work that proves it. Everything else stands below on small keys: point at one, or press it, to see where I used it.
+- **Core stack first:** Java, Spring Boot, MySQL, React and Python as five glossy keys. They go down under the pointer like real ones, and each leads to the work that proves it. "All my skills" opens everything else on small keys: point at one, or press it, to see where I used it.
 
   ![Five glossy keys for Java, Spring Boot, MySQL, React and Python, each with the work that shows it](docs/screenshots/portfolio-skills.webp)
 
+- **Short first, details on demand:** three projects, five skills and one sentence each. "Show all 7 projects", "All my skills" and the case studies hold the rest.
 - **Projects:** the first card is large; the others stand two in a row with their pictures and texts on the same lines. Previous and next move through a project's screenshots, the large card also has thumbnails, and a picture opens full size in a dialog, with the arrow keys and Escape. The picture, the title and the Case study link all open the case study.
 - **Real pictures for every project:** ScamShield AI, Axon AI and this portfolio have screenshots of the running apps (ScamShield ran on my computer with its built-in rules, without the paid API). Buy or Wait and DSA have no screen, so they show real output: one balance forecast from the contest data, and one of my Java solutions with the number of files in the repository.
 - **On scroll:** sections rise in, project screenshots wipe open, the experience line draws itself and the footer signature writes itself. The header hides while you scroll down and returns on the way up.
 - **Clear order:** four text sizes (14, 16, 22–28 and 40–72px) and spacing on an 8-point grid, so each section has one heading, its titles, its text and its controls.
+- **Studio light on the desk:** three lights, as in a portrait studio. A large soft one from the front left, a thin one from behind along my hair and shoulder, and one on the wall behind, which fades into the page.
 - **Ambient light and glass:** one soft, still light behind each 3D object, and see-through cards that let it through. Only the header blurs what passes under it.
 - **Dark Calm Teal:** a near-black charcoal page (`#080B10`) with darker cards and quiet borders, and one teal accent (`#35C9AC`) kept for buttons, links, active states and small highlights. The background is still: no grids, no neon and no light that follows the mouse. Section headlines are in one colour.
-- **Light theme:** the same page on off-white (`#F6F8FA`) with white cards and a deeper teal (`#0A7563`) that reads as text on light surfaces. Layout, type and motion are the same in both themes.
+- **Light theme, Sea Glass:** the same page on a soft grey-green (`#CFE0D9`) instead of white, with lighter cards and a deep teal (`#06584B`) that reads as text. Because the page is not white, the light around the 3D objects really shines. Layout, type and motion are the same in both themes.
 - **Cursor and hover:**
   - a teal cursor with a trailing ring, with different states for links, buttons, project pictures and text, and a faint ripple on click
   - project pictures tilt very slightly towards the mouse and gain a thin teal outline
   - buttons lean a few pixels towards the mouse
   - underlines that draw in
+- **One GiftGenius order, step by step:** from the browser to "confirmed" in five steps, each with the lines of the public code that do it. What the project does, and what it does not do yet, is in its case study.
+- **One of my solutions at work:** LeetCode 41 (First Missing Positive) runs in the page on three rows of numbers, with the line of Java at work marked ([`walkthrough.js`](walkthrough.js)).
+- **Skills with proof:** a raised key was used in a project, a flat one I know without a project here, a dashed one I am learning.
 - **Small touches:** skills that tell you which project used them, and every coding profile (GitHub, LeetCode, HackerRank, LinkedIn) one click from the hero and the contact section.
 - **Commit log:** my real GitHub contributions for the last year as a heatmap ([`heatmap.js`](heatmap.js), data in `data/contributions.json`), with the arrow keys to move between days.
 - **Reduced motion and performance:** with reduced motion switched on nothing moves on its own and everything is shown at once: no entrance, the terminal fully typed, the forecast fully drawn. On touch screens and with reduced motion there is no custom cursor, tilt or magnetic pull. On phones the terminal sits below the desk. Nothing loops: the terminal types once and the forecast draws once when it comes into view. All pointer effects share one listener and one animation loop that stops when nothing moves. No animation library is loaded; all motion is CSS, started by [`motion.js`](motion.js).
@@ -231,7 +239,7 @@ The full design system (colour roles, type, layout, components and motion rules)
 - **CSS variables:** fonts, spacing, radius and transitions are defined once in `:root`. Colours are defined twice, the light values on `:root` and the dark values on `body.dark`, and everything else reads them, so one class switches the theme.
 - **Flexbox:** the navigation bar, the filter buttons, buttons and tag lists.
 - **Hover states:** links, buttons and cards change colour or shift slightly, with a `transition`.
-- **CSS Grid:** the hero, the project cards (with `subgrid`), the heatmap, the skills table, the award cards and the ID card.
+- **CSS Grid:** the hero, the project cards (with `subgrid`), the heatmap, the skills, the award cards and the ID card.
 - **Responsive layout:** mobile first, with media queries at 40rem, 48rem, 64rem and 72rem.
 - **Modern CSS:** 3D transforms with `preserve-3d` for the tiles and rings in front of the desk, `clip-path` wipes, cubes and the circular menu, scroll-driven animation for the progress bar and the desk, and `mix-blend-mode` for the portrait.
 - **Print and high contrast:** a print layout for paper or PDF, and support for Windows contrast themes (`forced-colors`).
@@ -254,9 +262,12 @@ skillme-portfolio/
 ├── interactive.js           # the lamp, the terminal, the role check (Week 4)
 ├── opening.js               # the opening: the SB logo lands on the laptop
 ├── motion.js                # reveals, turning objects, header, pointer effects
+├── desk.js                  # the living desk: he types, a cube flies, a tile moves (loaded when idle)
 ├── cinema.js                # the large movements: circle, water, zoom helper, card turns
 ├── portal.js                # the full-screen case study (loaded when near)
 ├── case-studies.js          # the texts of the seven case studies
+├── walkthrough.js           # one GiftGenius order and one solution, step by step
+├── air.js                   # dust in the light around the 3D objects
 ├── heatmap.js               # the GitHub contribution heatmap (loaded when near)
 ├── data/
 │   ├── contributions.json   # snapshot of my public GitHub calendar
@@ -284,6 +295,7 @@ skillme-portfolio/
     ├── profile.webp         # the portrait (profile.jpg is the original)
     ├── studio/              # the desk (day, night, depth map) and its tiles
     ├── keys/                # the five core skills, 6 positions each
+    ├── air/                 # the soft light around the 3D objects, and the lamp's cone
     ├── objects/             # the 3D objects, 19 angles each (AVIF, WebP), and the laptop
     ├── social-card.jpg      # the picture shown when the link is shared
     ├── certifications/      # hackathon and skill certificates

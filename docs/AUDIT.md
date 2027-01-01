@@ -453,3 +453,38 @@ New: the first project stands on a rendered laptop, the five core skills are key
 - *Hierarchy:* one display heading per section; "GiftGenius" and the profile numbers no longer have the size of a heading.
 - *Contrast on the new light:* the background was captured under every visible line of text (461 at 1440px, 300 at 390px, both themes). Lowest 4.8 : 1 on desktop, all above AA.
 - *Tests after the change:* 27 suites in headless Chrome; Firefox, WebKit and Edge at 1440px, WebKit at 390px; eight sizes from 320 to 1280px; axe-core at 390 and 1440px in both themes; print and high contrast. All passed. Lighthouse was not run again.
+
+## Recruiter redesign, seven 3D rules and Sea Glass, 1 January 2027
+
+New: what I am in three lines in the hero, one GiftGenius order followed through the server with lines from its public code, skills marked by how far I can prove them, one LeetCode solution that runs step by step, and links to my coding profiles. Every 3D object was rendered again under one light with the seven rules in the design system. The light theme got its own ground. No dependency added.
+
+- *Removed:* two GiftGenius screenshots with made-up store figures (customers, ratings).
+- *Found and fixed:* the new hero lines covered the lamp's switch; the hero text touched the desk at some sizes; the light around the objects had grain, two hues and a visible edge; Projects showed a faint line where it slides over the desk.
+- *Light around the objects:* nine pictures of about 7 KB used as masks, 60 KB together; the lamp's cone is 11 KB.
+- *Sizes:* 320, 375, 768, 1024 and 1440px: sections reachable, links and buttons, no sideways scroll, keyboard and focus, no console errors, no missing files. 50 to 53 checks per run, 9 runs in Edge, Firefox and WebKit, one of them with reduced motion. All passed.
+- *Behaviour:* 27 suite runs (desk, terminal, form, role check, keys, case studies, history, menu links, turning cards, direct links, fallbacks, CSP, injection) passed. The dust settles by itself, stays still with reduced motion, and goes out with the lamp (46 checks per theme).
+- *Hero:* no text touches the desk at 25 window sizes; the tile labels are clear from 320 to 1920px.
+- *Contrast:* the background was captured under every visible line of text, 2,314 in all (1440 and 390px, both themes). Lowest 4.8 : 1 in dark and 5.1 : 1 in light.
+- *axe-core:* no violations at 390 and 1440px in both themes. Print and Windows high contrast: no errors.
+- *Not tested:* a real iPhone, Safari itself, a real screen reader. Lighthouse was not run again.
+
+## Shorter page and studio light, 1 January 2027
+
+Asked for after seeing the page in a real window: less to read, the same design, and studio light in the hero. No dependency added.
+
+- *Two faults that my earlier tests had missed:* in a low window (a laptop at 150%, about 1223 x 586) the first line of the hero went under the header and the links went under the results line; and two project cards side by side had different heights. The tests only compared the hero text with the desk, and no window was that low. Both are checked now.
+- *Hero:* the row is never lower than its text, and below 672px of height it uses smaller steps. "Role check" no longer touches the hair: the tiles stand a little further left.
+- *Less text:* each fact stands in one place. Three projects first ("Show all 7 projects" adds the rest, and so does any link to one of them), one sentence per project, the long skills list behind "All my skills", one line per milestone and certificate, two coding profiles. The details are in the case studies. About 2,480 words became 1,660; the page went from 23 to about 18 screens at 1280 x 800, and from 35 to about 24 on a phone.
+- *Project cards:* the two drawn sheets have the 16:10 of a screenshot, so pictures, captions and titles of a row line up.
+- *Studio light:* key from the front left, a thin light from behind, and a lit wall that fades into the page. The first two are in the desk pictures, the third is one CSS gradient. His face and the scene are unchanged; only the light is.
+- *Case studies:* the custom pointer was invisible in them and in the full-size pictures. An open dialog lies above the whole page, and the pointer was left underneath. It moves into the open dialog now. Enter opens the next case study.
+- *The living desk (`desk.js`, new):* he types, runs his code, a cube flies into a tile, the tile moves and he looks at it; the coffee steams; he looks at the pointer. His body leans, nods, smiles and stretches. The first version only had small movements of his own and was too quiet. It stops with the lamp, out of sight, behind a case study and on a browser that cannot keep up; reduced motion loads none of it.
+- *A flaw in the dark picture:* a faint line crossed his fingers, where the laptop had once been darkened. It is gone.
+- *Forecast chart:* two of its labels touched a line at some sizes; they stay clear at 21 widths from 320 to 1920px.
+- *Hero:* 124 checks at 26 window sizes, from 320 x 640 to 2560 x 1300 and down to 540px of height: text clear of the header and the results line, tile labels clear of him and of each other, the wall light without an edge, labels at least 5.6 : 1 on it. All passed.
+- *Case studies:* 25 checks with a real mouse and keys. Edge and WebKit passed all 25. In Firefox and WebKit the trailing ring was sometimes measured before it had arrived; the test now waits for it, and all 25 pass in the three engines.
+- *Suites:* 47 runs in Edge, Firefox and WebKit. 42 passed at once; the PC went to sleep during four, which passed when repeated, and one measured a turning object too early, and passed once it waited for it to stand still.
+- *Living desk:* 28 checks on a computer and 26 on a phone size (typing, breathing, blinking, lean, nod, smile, stretch, cube, tiles, lamp, scrolling away, case study, theme, reduced motion). Edge passes at 390, 1223 and 1440px, Firefox at 1255px. In the WebKit test browser this PC draws too slowly, so he comes to rest there, as intended; how a real Mac or iPhone copes is not known. His hair stays clear of the tile labels at eight window sizes.
+- *Cost:* 467 KB of moving tiles on a computer, 261 KB on a phone, loaded after the page is ready, and not at all with reduced motion.
+- *axe-core:* no violations at 390 and 1440px in both themes.
+- *Not tested:* a real iPhone, Safari itself, a real screen reader. Lighthouse was not run again.

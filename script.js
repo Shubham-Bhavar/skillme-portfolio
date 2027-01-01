@@ -138,14 +138,14 @@ const projects = [
   {
     id: "giftgenius",
     title: "GiftGenius",
-    kind: "Full-stack website, live",
+    kind: "Full-stack website, live demo",
     stats: [
       { value: "Rank 4", label: "of 1,500+ at TechVerse" },
       { value: "7", label: "questions in the gift finder" },
     ],
     description:
-      "A full-stack gift discovery website that helps users find suitable gifts based on occasions, recipients, budgets and categories.",
-    tags: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "MySQL", "React", "Vite", "JavaScript"],
+      "A gift store that finds the right gift for a person, an occasion and a budget.",
+    tags: ["Java", "Spring Boot", "MySQL", "React", "Spring Security", "Spring Data JPA", "Vite", "JavaScript"],
     category: "Java",
     link: "https://giftgenius-sigma.vercel.app/",
     github: `${GITHUB}/GiftGenius-AI-Powered-Gift-Website-for-All-`,
@@ -190,30 +190,6 @@ const projects = [
         alt: "GiftGenius Gift Studio page, where shoppers choose a reveal experience such as Royal Luxury Reveal or Birthday Surprise and a theme and wrapping colour for the gift box.",
         caption: "Gift Studio for previewing the gift box and its reveal",
       },
-      {
-        src: "images/projects/giftgenius/giftgenius-home-light.webp",
-        small: "images/projects/giftgenius/giftgenius-home-light-720.webp",
-        width: 1440,
-        height: 900,
-        alt: "GiftGenius home page in light mode, with the headline “Find the Perfect Gift for Every Occasion”, buttons to explore gifts or start the gift finder, and a collage of gift photos.",
-        caption: "Home page with routes to the shop and the gift finder",
-      },
-      {
-        src: "images/projects/giftgenius/giftgenius-home-dark-mode.webp",
-        small: "images/projects/giftgenius/giftgenius-home-dark-mode-720.webp",
-        width: 1440,
-        height: 900,
-        alt: "GiftGenius home page in dark mode.",
-        caption: "Dark mode",
-      },
-      {
-        src: "images/projects/giftgenius/giftgenius-home-mobile.webp",
-        width: 780,
-        height: 1688,
-        alt: "GiftGenius home page on a mobile screen, with the menu collapsed into a button.",
-        caption: "Responsive layout on mobile",
-        phone: true,
-      },
     ],
   },
   {
@@ -225,7 +201,7 @@ const projects = [
       { value: "SQLite", label: "notes stay on my laptop" },
     ],
     description:
-      "A private study assistant for Windows, with chat and study modes, a task tracker and a small language model that all run on my laptop. Anything that would change a file waits for my approval.",
+      "A private study assistant that runs on my own laptop. Anything that would change a file waits for my approval.",
     tags: ["Python", "Flask", "SQLite", "Ollama", "HTML", "CSS", "JavaScript"],
     category: "Python",
     note: "The source code is private for now",
@@ -274,7 +250,7 @@ const projects = [
     kind: "Scam checker",
     stats: [{ value: "0 to 100", label: "trust score for every link or message" }],
     description:
-      "A real-time checker for ad links, ad text and SMS messages. It looks for phishing, brand impersonation and fake urgency, gives a trust score from 0 to 100 and drafts a cyber cell complaint.",
+      "Checks links, ads and SMS messages for scams, and gives each one a trust score from 0 to 100.",
     tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "Anakin Wire & Search API"],
     category: "Python",
     // The Railway demo was offline on 4 Dec 2026, so there is no live link.
@@ -319,12 +295,13 @@ const projects = [
     title: "Buy or Wait?",
     kind: "HackerRank Orchestrate, September 2026",
     panel: "balance",
+    medal: true,
     stats: [
       { value: "Bronze", label: "rank 272 of 3,062" },
       { value: "90 days", label: "of cash flow, forecast" },
     ],
     description:
-      "An AI financial decision agent built for HackerRank Orchestrate, September 2026. It decides whether a user can afford a purchase and how to pay: the language model only classifies messages and images, and plain Python rebuilds the balances and forecasts the next 90 days.",
+      "Decides if a purchase is affordable and how to pay. The model only reads messages and pictures; plain Python does the sums.",
     tags: ["Python", "Language model API"],
     category: "Python",
     github: `${GITHUB}/Hackerrank-Orchestrate-sept26-Buy-Or-Wait-`,
@@ -335,7 +312,7 @@ const projects = [
     kind: "Practice, ongoing",
     panel: "solution",
     description:
-      "An ongoing record of my Data Structures and Algorithms practice. I solve LeetCode and HackerRank problems in Java and keep public GitHub repositories of my solutions and C++ practice programs.",
+      "My solutions to LeetCode and HackerRank problems, in public repositories.",
     tags: ["Java", "C++"],
     stat: { value: LEETCODE_SOLVED, label: "problems solved on LeetCode" },
     category: "Java",
@@ -351,7 +328,7 @@ const projects = [
     title: "Axon AI landing page",
     kind: "Landing page, Frontend Battle 2026",
     description:
-      "A responsive landing page for an AI automation platform, built for Frontend Battle 2026 with reusable React components and multi-currency pricing.",
+      "A responsive landing page for an AI platform, with prices in several currencies.",
     tags: ["React", "Vite", "JavaScript", "HTML", "CSS"],
     category: "JavaScript",
     link: "https://frontend-battle-2026-axon-ai.vercel.app",
@@ -396,7 +373,7 @@ const projects = [
     title: "This portfolio",
     kind: "SkillMe internship, four weeks",
     description:
-      "My SkillMe internship portfolio, built in four weekly tasks and still in plain HTML, CSS and JavaScript, without a framework.",
+      "This site, in plain HTML, CSS and JavaScript, without a framework.",
     steps: [
       ["Week 1", "Semantic HTML page, styled with CSS"],
       ["Week 2", "Responsive layout, project cards and filters from JavaScript data"],
@@ -597,40 +574,15 @@ function balancePath(from) {
   }).join("");
 }
 
-// The code is from my repository: Hard/First Missing Positive.java.
-const SOLUTION = `int i = 0;
-while (i < n) {
-  int correctIndex = nums[i] - 1;
-  if (nums[i] > 0 && nums[i] <= n &&
-      nums[i] != nums[correctIndex]) {
-    int temp = nums[i];
-    nums[i] = nums[correctIndex];
-    nums[correctIndex] = temp;
-  } else {
-    i++;
-  }
-}`;
-// What it does to 3, 4, -1, 1: the row after each swap, and the two
-// places that changed.
-const STEPS = [
-  { row: [3, 4, -1, 1], moved: [] },
-  { row: [-1, 4, 3, 1], moved: [0, 2] },
-  { row: [-1, 1, 3, 4], moved: [1, 3] },
-  { row: [1, -1, 3, 4], moved: [0, 1] },
-];
-// Java files in the repository, counted on 27 December 2026.
-const SOLVED = [["Easy", 318], ["Medium", 269], ["Hard", 62]];
-
-function javaHTML(code) {
-  return escapeHTML(code)
-    .replace(/\b(int|while|if|else)\b/g, "<b>$1</b>")
-    .replace(/\b(\d+)\b/g, "<i>$1</i>");
-}
+// My LeetCode repository: the Java files in each folder, counted on
+// 1 January 2027, and some of the names in the last one.
+const SOLVED = [["Easy", 324], ["Medium", 270], ["Hard", 63]];
+const HARD_ONES = ["First Missing Positive", "Longest Valid Parentheses", "Maximum Frequency Stack", "N-Queens II"];
 
 const PANELS = {
   balance: {
     bar: "request_44",
-    caption: "A real run of my code on the contest data: one of 250 requests",
+    caption: "One of 250 requests, run through my code",
     html: () => `
       <p class="sheet__ask">A course fee of &#8377;95,800. Pay today, or wait?</p>
       <div class="sheet__chart" role="img" aria-label="Forecast of the bank balance for 90 days. Paying today takes it down to 26,592 rupees, below the 82,900 that must stay. Paying on 15 April keeps it above that line.">
@@ -643,26 +595,20 @@ const PANELS = {
         </svg>
         <span class="sheet__tag sheet__tag--wait">Wait</span>
         <span class="sheet__tag sheet__tag--now">Pay today</span>
-        <span class="sheet__tag sheet__tag--floor">&#8377;82,900 must stay</span>
+        <span class="sheet__tag sheet__tag--floor">&#8377;82,900<span> must stay</span></span>
       </div>
-      <p class="sheet__days"><span>4 Feb</span><span>15 Apr: pay</span><span>5 May</span></p>
-      <p class="sheet__answer"><strong>Wait until 15 April</strong> Paying today leaves only &#8377;26,592 ten days later.</p>`,
+      <p class="sheet__answer"><strong>Wait until 15 April</strong></p>`,
   },
   solution: {
-    bar: "First Missing Positive.java",
-    caption: "LeetCode 41, Hard: my solution, and what it does to one row of numbers",
+    bar: "LeetCodeProblems-Java",
+    caption: "My solutions in Java, one folder for each level",
     html: () => `
-      <pre class="sheet__code"><code>${javaHTML(SOLUTION)}</code></pre>
-      <div class="sheet__split">
-        <div>
-          <p class="visually-hidden">The numbers 3, 4, -1, 1 become 1, -1, 3, 4 after three swaps, so the first missing positive number is 2.</p>
-          <div class="sheet__steps" aria-hidden="true">${STEPS.map(({ row, moved }) => row.map((value, place) => `<span${moved.includes(place) ? ' class="is-moved"' : ""}>${String(value).replace("-", "&minus;")}</span>`).join("")).join("")}</div>
-          <p class="sheet__note">2 is missing</p>
-        </div>
-        <dl class="sheet__solved">${SOLVED.map(([level, count]) => `
-          <div style="--share: ${(count / SOLVED[0][1]).toFixed(3)}"><dt>${level}</dt><dd>${count}</dd></div>`).join("")}
-        </dl>
-      </div>`,
+      <pre class="sheet__code sheet__code--files"><code><b>Hard/</b>
+${HARD_ONES.map((name) => `  ${name}.java`).join("\n")}
+  and ${SOLVED[2][1] - HARD_ONES.length} more</code></pre>
+      <dl class="sheet__solved">${SOLVED.map(([level, count]) => `
+        <div style="--share: ${(count / SOLVED[0][1]).toFixed(3)}"><dt>${level}</dt><dd>${count}</dd></div>`).join("")}
+      </dl>`,
   },
 };
 
@@ -686,7 +632,7 @@ function visualHTML(project, lead) {
 function statsHTML(project) {
   const stats = [...(project.stats ?? []), ...(project.stat ? [project.stat] : [])];
   if (!stats.length) return "";
-  return `<dl class="case__stats">${stats.slice(0, 3).map((stat) => `
+  return `<dl class="case__stats">${stats.slice(0, 1).map((stat) => `
     <div><dt class="visually-hidden">${escapeHTML(stat.label)}</dt><dd class="case__stat-value">${escapeHTML(stat.value)}</dd><dd class="case__stat-label" aria-hidden="true">${escapeHTML(stat.label)}</dd></div>`).join("")}</dl>`;
 }
 
@@ -695,7 +641,7 @@ function statsHTML(project) {
 // and is drawn larger.
 function projectCardHTML(project, index, list) {
   const id = `project-${escapeHTML(project.id)}`;
-  const tags = project.tags ?? [];
+  const tags = (project.tags ?? []).slice(0, 4); // the case study lists them all
   const lead = index === 0 && list.length % 2 === 1;
 
   return `
@@ -705,7 +651,7 @@ function projectCardHTML(project, index, list) {
         <h3 class="project-card__title case__title" id="${id}-title">${escapeHTML(project.title)}</h3>
         <p class="case__kind">${escapeHTML(project.kind ?? "")}</p>
         <p class="project-card__description case__desc">${escapeHTML(project.description)}</p>
-        ${statsHTML(project)}
+        ${lead || project.medal ? statsHTML(project) : ""}
         ${tags.length ? `
           <h4 class="visually-hidden">Technologies</h4>
           <ul class="project-card__tech-list">${tags.map((tag) => `<li class="project-card__tech">${escapeHTML(tag)}</li>`).join("")}</ul>` : ""}
@@ -889,6 +835,72 @@ const filterStatus = document.querySelector("#project-status");
 
 let activeFilter = "All";
 
+// "All" starts with the first three; a button adds the rest. A link to a
+// project or its case study adds them too, before the browser goes there.
+const PROJECTS_FIRST = 3;
+const projectsMore = document.querySelector("[data-projects-more]");
+let projectsOpen = false;
+
+const currentFilter = () => filters.find((item) => item.label === activeFilter) ?? filters[0];
+// Used by portal.js: the order of "Next project".
+const listedIds = () => projectsFor(currentFilter()).map((project) => project.id);
+
+function updateProjectsMore() {
+  if (filterStatus) {
+    const filter = currentFilter();
+    const shown = projectList.querySelectorAll(".case").length;
+    filterStatus.textContent = filter.category
+      ? `Showing ${shown} of ${projects.length} projects: ${filter.label}`
+      : `Showing ${shown === projects.length ? "all " : `${shown} of `}${projects.length} projects`;
+  }
+  if (!projectsMore) return;
+  projectsMore.parentElement.hidden = activeFilter !== "All" || projects.length <= PROJECTS_FIRST;
+  projectsMore.setAttribute("aria-expanded", String(projectsOpen));
+  projectsMore.textContent = projectsOpen ? "Show fewer projects" : `Show all ${projects.length} projects`;
+}
+
+function openProjects() {
+  if (projectsOpen || activeFilter !== "All" || !projectList) return;
+  projectsOpen = true;
+  projectList.insertAdjacentHTML("beforeend", projects.slice(PROJECTS_FIRST).map((project, index) => projectCardHTML(project, index + PROJECTS_FIRST, projects)).join(""));
+  document.dispatchEvent(new CustomEvent("projects:rendered"));
+  updateProjectsMore();
+}
+
+// Makes sure the card of a project is on the page.
+function revealProject(id) {
+  if (!projectById(id) || document.getElementById(`project-${id}`)) return;
+  if (activeFilter !== "All") applyFilter("All");
+  openProjects();
+}
+const revealFor = (hash) => { const found = /^#(?:project|case)-(.+)$/.exec(hash); if (found) revealProject(found[1]); };
+
+projectsMore?.addEventListener("click", () => {
+  if (!projectsOpen) {
+    openProjects();
+    projectList.children[PROJECTS_FIRST]?.querySelector("a, button")?.focus({ preventScroll: true });
+    return;
+  }
+  projectsOpen = false;
+  [...projectList.children].slice(PROJECTS_FIRST).forEach((card) => card.remove());
+  updateProjectsMore();
+  projectsMore.scrollIntoView({ block: "center", behavior: "instant" });
+});
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="#project-"]');
+  if (link) revealFor(link.hash);
+}, true);
+window.addEventListener("hashchange", () => {
+  if (!location.hash.startsWith("#project-") || document.getElementById(location.hash.slice(1))) return;
+  revealFor(location.hash);
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+// Paper has no buttons: everything is printed.
+window.addEventListener("beforeprint", () => {
+  openProjects();
+  document.querySelector(".all-skills")?.setAttribute("open", "");
+});
+
 function projectsFor(filter) {
   if (!filter || !filter.category) return projects;
   return projects.filter((project) => project.category === filter.category);
@@ -913,7 +925,8 @@ function applyFilter(label) {
   activeFilter = filter.label;
 
   const matching = projectsFor(filter);
-  renderProjects(matching);
+  projectsOpen = false;
+  renderProjects(filter.category ? matching : matching.slice(0, PROJECTS_FIRST));
 
   // The active filter is highlighted (class) and announced as
   // pressed (aria-pressed); every other filter loses both.
@@ -927,12 +940,7 @@ function applyFilter(label) {
     }
   });
 
-  if (filterStatus) {
-    const noun = matching.length === 1 ? "project" : "projects";
-    filterStatus.textContent = filter.category
-      ? `Showing ${matching.length} of ${projects.length} projects: ${filter.label}`
-      : `Showing all ${projects.length} ${noun}`;
-  }
+  updateProjectsMore();
 }
 
 // One listener handles every filter button, including the
@@ -945,6 +953,7 @@ document.addEventListener("click", (event) => {
 
 renderFilters();
 applyFilter("All");
+revealFor(location.hash);
 if (filterBar) filterBar.hidden = false;
 
 
@@ -959,7 +968,7 @@ if (filterBar) filterBar.hidden = false;
    ========================================================= */
 
 const THEME_KEY = "theme";
-const THEME_COLORS = { dark: "#080B10", light: "#F6F8FA" };
+const THEME_COLORS = { dark: "#080B10", light: "#CFE0D9" };
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 

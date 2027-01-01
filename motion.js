@@ -106,9 +106,9 @@ if (header) {
   header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
   onScroll();
 
-  // The link of the section in the middle of the screen is marked. Two
+  // The link of the section in the middle of the screen is marked. Some
   // sections have no link of their own: they belong to the one before.
-  const PART_OF = { fit: "skills", repos: "activity" };
+  const PART_OF = { giftgenius: "projects", fit: "skills", activity: "practice", repos: "practice" };
   const links = $$(".site-nav__link");
   const byId = new Map(links.map((link) => [link.hash.slice(1), link]));
   const spy = new IntersectionObserver((entries) => {
@@ -234,109 +234,16 @@ if (objects.length && !reduceMotion.matches && "IntersectionObserver" in window)
 }
 
 
-/* ---------- 5b. Depth in the desk picture ----------
-   A small grey picture says how near each part is. With the pointer,
-   near parts (mug, laptop) shift more than far ones (the chair), so the
-   flat render behaves like a real scene. Drawn only while something
-   moves; without a mouse, WebGL or with reduced motion the plain
-   picture stays. */
+/* ---------- 5b. The desk, alive ----------
+   He types, breathes, blinks, and looks at the pointer (desk.js). Loaded
+   after the opening, when the browser is free; with reduced motion the
+   plain picture stays. */
 const scene = $("[data-scene]");
-if (scene && finePointer.matches && !reduceMotion.matches && window.matchMedia("(min-width: 64rem)").matches) {
-  const load = (source) => new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = reject;
-    image.src = source;
-  });
-  const VERTEX = "attribute vec2 p; varying vec2 uv; void main() { uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
-  const FRAGMENT = `precision mediump float;
-    varying vec2 uv; uniform sampler2D picture, depth; uniform vec2 move;
-    void main() {
-      vec2 at = uv - move * (texture2D(depth, uv).r - 0.4);
-      at = uv - move * (texture2D(depth, at).r - 0.4);
-      gl_FragColor = texture2D(picture, at);
-    }`;
-  const start = async () => {
-    const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return;
-    const program = gl.createProgram();
-    [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].forEach(([type, source]) => {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-    });
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.bindAttribLocation(program, 0, "p");
-    gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    const upload = (unit, image) => {
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
-        .forEach(([name, value]) => gl.texParameteri(gl.TEXTURE_2D, name, value));
-    };
-    gl.uniform1i(gl.getUniformLocation(program, "picture"), 0);
-    gl.uniform1i(gl.getUniformLocation(program, "depth"), 1);
-    const move = gl.getUniformLocation(program, "move");
-    upload(1, await load("images/studio/scene-depth.webp"));
-
-    const now = [0, 0];
-    const goal = [0, 0];
-    let frame = 0;
-    const draw = () => {
-      gl.uniform2f(move, now[0], now[1]);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    const step = () => {
-      let far = 0;
-      [0, 1].forEach((axis) => {
-        const gap = goal[axis] - now[axis];
-        now[axis] += gap * 0.09;
-        far = Math.max(far, Math.abs(gap));
-      });
-      draw();
-      frame = far > 0.0002 ? requestAnimationFrame(step) : 0;
-    };
-    const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
-    // The picture of the theme on screen, at the size it is shown.
-    const show = async () => {
-      const image = $$(".studio__img", scene).find((img) => getComputedStyle(img).display !== "none");
-      const picture = await load(image.currentSrc || image.src);
-      canvas.width = picture.naturalWidth;
-      canvas.height = picture.naturalHeight;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      upload(0, picture);
-      draw();
-    };
-    await show();
-    canvas.className = "studio__depth";
-    canvas.setAttribute("aria-hidden", "true");
-    scene.append(canvas);
-    scene.classList.add("has-depth");
-    canvas.addEventListener("webglcontextlost", () => { canvas.remove(); scene.classList.remove("has-depth"); });
-    new MutationObserver(show).observe(document.body, { attributeFilter: ["class"] });
-
-    hero.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return;
-      goal[0] = (event.clientX / window.innerWidth - 0.5) * 0.034;
-      goal[1] = (0.5 - event.clientY / window.innerHeight) * 0.026;
-      wake();
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => { goal[0] = goal[1] = 0; wake(); });
-  };
-  // After the opening, when the browser is free.
-  const later = () => whenFree(() => start().catch(() => {}));
-  if (document.readyState === "complete") setTimeout(later, 2500);
-  else window.addEventListener("load", () => setTimeout(later, 2500));
+if (scene && !reduceMotion.matches) {
+  const later = () => whenFree(() => import("./desk.js?v=design3").then(({ wakeDesk }) => wakeDesk(scene)).catch(() => {}));
+  const wait = root.classList.contains("intro") ? 5000 : 2500; // not while the opening plays
+  if (document.readyState === "complete") setTimeout(later, wait);
+  else window.addEventListener("load", () => setTimeout(later, wait));
 }
 
 
@@ -353,7 +260,7 @@ function pointerEffects() {
   const BUTTON = ".button, button, .project-card__link, .project-filter, summary, [role='button']";
   const LINK = "a, label, select, .heatmap__day[data-index]";
   // The screenshot viewer has controls in it, so it does not tilt.
-  const CARD = ".case__shot:not(.viewer), .award:not(.flip__face), .flip, .repo-card, .certs";
+  const CARD = ".case__shot:not(.viewer), .award:not(.flip__face), .flip, .certs";
   const TEXT = "p, li, h1, h2, h3, h4, dt, dd, figcaption, blockquote, code, time";
   const MAGNETIC = "[data-magnetic], .project-card__link";
 
@@ -376,6 +283,16 @@ function pointerEffects() {
     ringX = x;
     ringY = y;
     root.classList.add("has-cursor");
+    follow(document.elementFromPoint(x, y));
+    new MutationObserver(() => follow(document.elementFromPoint(x, y)))
+      .observe(document.body, { subtree: true, attributeFilter: ["open"] });
+  }
+  // An open dialog (a case study, a picture at full size) lies above the
+  // whole page, whatever the z-index: the cursor moves into it, and back.
+  function follow(target) {
+    if (!dot) return;
+    const home = target?.closest("dialog[open]") ?? $("dialog[open]") ?? document.body;
+    if (dot.parentNode !== home) home.append(dot, ring, pulse);
   }
 
   // The ring trails the dot. Position uses `translate`, which CSS
@@ -469,6 +386,7 @@ function pointerEffects() {
 
   document.addEventListener("pointerover", (event) => {
     const target = event.target instanceof Element ? event.target : null;
+    follow(target);
     root.dataset.cursor = !target ? ""
       : target.closest(BUTTON) ? "button"
       : target.closest(LINK) ? "link"
@@ -574,7 +492,7 @@ document.addEventListener("projects:rendered", watchLoops);
 /* ---------- 8. Heatmap ---------- */
 const heatmap = $("[data-heatmap]");
 if (heatmap) {
-  const load = () => import("./heatmap.js?v=design1").then(({ initHeatmap }) => initHeatmap(heatmap));
+  const load = () => import("./heatmap.js?v=design3").then(({ initHeatmap }) => initHeatmap(heatmap));
   if ("IntersectionObserver" in window) {
     const near = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;

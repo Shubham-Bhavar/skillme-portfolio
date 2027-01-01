@@ -35,10 +35,7 @@ export function createPortal({ morph, STUDIES }) {
   const cardPicture = (id) => card(id)?.querySelector(".viewer__image, .sheet__body");
   const cardTitle = (id) => card(id)?.querySelector(".case__title");
   // The projects in the list right now (a filter may be on).
-  const listed = () => {
-    const ids = [...document.querySelectorAll("#project-list .case")].map((element) => element.id.replace("project-", ""));
-    return ids.length ? ids : projects.map((project) => project.id);
-  };
+  const listed = () => listedIds();
   const onScreen = (element) => {
     if (!element) return false;
     const box = element.getBoundingClientRect();
@@ -167,6 +164,12 @@ export function createPortal({ morph, STUDIES }) {
           ${icon("arrow")}
         </a>` : ""}
       </footer>`;
+    const onward = dialog.querySelector(".portal__onward");
+    onward.hidden = !next;
+    if (next) {
+      onward.href = PREFIX + next.id;
+      onward.querySelector(".visually-hidden").textContent = ` project: ${next.title}`;
+    }
     dialog.scrollTop = 0;
     document.title = `${project.title}, case study · Shubham Bhavar`;
     current = id;
@@ -179,7 +182,8 @@ export function createPortal({ morph, STUDIES }) {
     dialog.innerHTML = `
       <div class="portal__bar">
         <p class="portal__where">Case study <span class="portal__count"></span></p>
-        <button class="portal__close" type="button" data-portal-close><span>Close</span><kbd aria-hidden="true">Esc</kbd>${icon("close")}</button>
+        <a class="portal__key portal__onward" data-portal-next aria-keyshortcuts="Enter"><span>Next<span class="visually-hidden"></span></span><kbd aria-hidden="true">Enter</kbd></a>
+        <button class="portal__key portal__close" type="button" data-portal-close><span>Close</span><kbd aria-hidden="true">Esc</kbd>${icon("close")}</button>
         <span class="portal__progress" aria-hidden="true"></span>
       </div>
       <article class="portal__page"></article>`;
@@ -195,6 +199,20 @@ export function createPortal({ morph, STUDIES }) {
         event.stopPropagation();
         goNext(next.hash.slice(PREFIX.length), event);
       }
+    });
+    // Enter: the next case study. A link or button that was reached with
+    // the keyboard keeps its own Enter; so does a key that is held down,
+    // because that is the one that opened this case. On the document,
+    // since a click on plain text takes the focus out of the dialog.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.repeat || event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!current || !dialog.open || document.querySelector("dialog[open]:not(.portal)")) return;
+      if (document.activeElement?.matches("a:focus-visible, button:focus-visible")) return;
+      const next = dialog.querySelector(".portal__onward");
+      if (next.hidden) return;
+      event.preventDefault();
+      goNext(next.hash.slice(PREFIX.length), event);
     });
     // Escape: play the way back instead of vanishing.
     dialog.addEventListener("cancel", (event) => {
@@ -299,6 +317,7 @@ export function createPortal({ morph, STUDIES }) {
     morph(shrinks ? "portal-close" : "portal-leave", from, () => {
       dialog.classList.remove("is-entering");
       if (dialog.open) dialog.close();
+      if (!same) revealProject(id);
       const target = card(id);
       // The same place as before; or the row of the project that was
       // read last, when that is another one.

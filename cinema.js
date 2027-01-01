@@ -141,7 +141,7 @@ document.addEventListener("click", (event) => {
    the projects, or opens a case directly. */
 const projectList = document.querySelector("#project-list");
 let portal = null;
-const loadPortal = () => (portal ??= Promise.all([import("./portal.js?v=design1"), import("./case-studies.js?v=design1")])
+const loadPortal = () => (portal ??= Promise.all([import("./portal.js?v=design3"), import("./case-studies.js?v=design3")])
   .then(([{ createPortal }, { STUDIES }]) => createPortal({ morph, STUDIES }))
   .catch((error) => { portal = null; throw error; }));
 
