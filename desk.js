@@ -427,7 +427,7 @@ export async function wakeDesk(scene) {
     let [code, answer] = PROGRAMS[next ? nameOf(next) : "terminal"]?.() || PROGRAMS.terminal();
     if (!wall.lines) code = answer = SHORT[written % SHORT.length];
     written += 1;
-    work = { code, answer: answer || "", next, hello: answer === "Hello!" };
+    work = { code, answer: answer || "", next, hello: answer === "Hello!", lines: wall.lines };
     left = code.length;
     wall.write(wall.lines ? code : "");
   };
@@ -527,6 +527,9 @@ export async function wakeDesk(scene) {
 
     // Typing: one key, one letter on the wall. A short stop, then he runs it.
     if (on && now > nextTap) {
+      // The phone was turned while he typed: a line of code may have no room
+      // now, so he starts again with what fits.
+      if (work && work.lines !== wall.lines) { drop(); written -= 1; }
       if (!work) begin();
       if (left > 0) {
         press(now, Math.floor(Math.random() * 4));

@@ -2595,7 +2595,13 @@ body.dark .aura { --aura: 64 166 153; }
 .wall__answer { left: 75.5%; top: 2%; color: var(--accent); font-family: var(--serif); font-size: var(--fs-display); font-style: italic; font-weight: 300; }
 .wall__answer:not(:empty) { animation: write 0.45s var(--ease); }
 @keyframes write { from { clip-path: inset(-0.3em 100% -0.3em -0.1em); } to { clip-path: inset(-0.3em -0.3em -0.3em -0.1em); } }
+@media (min-width: 64rem) { .wall__answer { font-size: min(var(--fs-display), 5.5vw); } } /* whole, up to the edge */
 @media (min-width: 72rem) { .wall__code { font-size: var(--fs-text); } }
+/* The terminal opens in front of the desk and the tiles: what is written
+   there waits behind it, so no word is cut. Pointing at a tile names it. */
+@media (min-width: 48rem) {
+  .hero__visual:has(.studio__panel--term:not([hidden])) :is(.wall, .tile:not(:hover, :focus-visible) > span:last-child) { opacity: 0; }
+}
 .studio__scene.has-depth .studio__img { opacity: 0; }
 
 /* Tiles: 3D renders of the apps on my mind; each one opens a section. */
@@ -3421,11 +3427,17 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   .proof__link > span { font-size: var(--fs-small); }
 }
 /* Very low (a phone on its side): the tiles hang too close for their names;
-   a name shows while its tile moves or is pointed at. */
+   a name shows while its tile moves or is pointed at. No room for a line of
+   code either, so he types one word, as on an upright phone. */
 @media (min-width: 48rem) and (orientation: landscape) and (max-height: 33rem) {
+  .wall__code { display: none; }
+  .wall__answer { left: 77%; font-size: 1.75rem; }
+  .wall__answer:not(:empty) { animation: none; }
+  .tile { gap: 0; line-height: 1; } /* a name stays clear of the tile below */
   .tile:not(:hover, :focus-visible, .is-moving) > span:last-child { opacity: 0; }
   .tile > span:last-child { transition: color 0.2s, opacity 0.2s; }
 }
+@media (min-width: 64rem) and (orientation: landscape) and (max-height: 33rem) { .tile { gap: 3px; } .tile:is(:nth-child(1), :nth-child(2), :nth-child(5)) { top: -12%; } } /* one straight row */
 /* Phones: the desk comes straight after the name, so the first screen
    shows it; the terminal follows the links. */
 @media (max-width: 47.99rem) {
@@ -3450,29 +3462,35 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   .tile:nth-child(5) { left: 59.25%; top: -19%; }
   .tile:nth-child(3) { left: 33%; top: 4.5%; }
   .tile:nth-child(4) { left: 46%; top: 4.5%; }
-  .tile { width: 8.5%; font-size: var(--fs-small); }
+  .tile { width: 8.5%; font-size: clamp(14px, 3.2vw, var(--fs-small)); } /* larger text stops where the names would meet */
   .spot[data-spot-lamp] { display: none; }
   /* Beside his hair there is room for one word: he types the answer. */
   .wall__code { display: none; }
-  .wall__answer:not(:empty) { font-size: clamp(1.375rem, 7.2vw, 1.75rem); animation: none; }
+  .wall__answer:not(:empty) { font-size: min(7.2vw, 1.75rem); animation: none; }
   .hero__band { order: 2; }
 }
 /* Small phones: further apart, so the labels never touch. */
 @media (max-width: 26rem) {
+  .tile { font-size: clamp(14px, 4.1vw, var(--fs-small)); }
   .tile:nth-child(2), .tile:nth-child(4) { left: 48.5%; }
   .tile:nth-child(5) { left: 65.25%; }
 }
+@media (max-width: 22rem) { .tile:nth-child(5) { left: 66.5%; } }
 /* Large phones and narrow windows: nearly the whole desk fits, and the
-   tiles spread out as on a desktop. */
+   tiles spread out as on a desktop, the first two further to the left. */
 @media (min-width: 34rem) and (max-width: 47.99rem) {
   .studio { width: 118%; margin: 10vw 0 0 -12%; }
+  .tile { font-size: clamp(14px, 2.35vw, var(--fs-small)); }
   .tile:nth-child(n) { left: var(--x); top: var(--y); }
+  .tile:nth-child(1) { left: 22.5%; }
+  .tile:nth-child(2) { left: 35%; }
 }
 /* Tablets, and phones on their side: the tiles hang above the desk, so
    they need room under the links; the desk stands on the results. */
 @media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: portrait) {
   .hero { row-gap: 0; }
   .hero__visual { padding-block: 7rem 0; }
+  .tile, .wall__code { font-size: clamp(14px, 1.8vw, var(--fs-small)); }
 }
 .term {
   height: 10rem; /* the seven opening lines */
