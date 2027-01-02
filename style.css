@@ -2572,6 +2572,30 @@ body.dark .studio__img--night { display: block; }
 .studio__img--night,
 body.dark .studio__img--day { display: none; }
 .studio__depth { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The light behind him when he looks up from his work (desk.js). It fades
+   into the wall, and its rim on him is drawn by the shader. */
+.aura {
+  position: absolute; left: 66%; top: 27%; width: 64%; aspect-ratio: 1; translate: -50% -50%; scale: 0.72; opacity: 0;
+  background: radial-gradient(closest-side, rgb(var(--aura) / 0.62), rgb(var(--aura) / 0.56) 30%, rgb(var(--aura) / 0.40) 50%, rgb(var(--aura) / 0.20) 68%, rgb(var(--aura) / 0.06) 85%, transparent);
+  transition: opacity 0.7s var(--ease), scale 1.1s var(--ease);
+  --aura: 58 158 146;
+}
+body.dark .aura { --aura: 64 166 153; }
+.aura.is-on { opacity: 1; scale: 1; }
+/* His code on the wall behind him (desk.js). Letters appear at once: fading
+   each of them made Firefox draw him a third slower. */
+.wall { position: absolute; inset: 0; transition: opacity 0.35s; }
+.wall.is-gone { opacity: 0; }
+.wall p { position: absolute; margin: 0; white-space: pre; line-height: 1; }
+.wall__code { left: 59.5%; bottom: 102%; color: var(--accent); font-family: var(--mono); font-size: var(--fs-small); }
+.wall__code span { visibility: hidden; }
+.wall__code .is-lit { visibility: visible; }
+.wall__code .is-text { color: var(--text); }
+.wall__code .is-last { box-shadow: 2px 0 0 var(--accent); } /* the cursor */
+.wall__answer { left: 75.5%; top: 2%; color: var(--accent); font-family: var(--serif); font-size: var(--fs-display); font-style: italic; font-weight: 300; }
+.wall__answer:not(:empty) { animation: write 0.45s var(--ease); }
+@keyframes write { from { clip-path: inset(-0.3em 100% -0.3em -0.1em); } to { clip-path: inset(-0.3em -0.3em -0.3em -0.1em); } }
+@media (min-width: 72rem) { .wall__code { font-size: var(--fs-text); } }
 .studio__scene.has-depth .studio__img { opacity: 0; }
 
 /* Tiles: 3D renders of the apps on my mind; each one opens a section. */
@@ -2610,7 +2634,8 @@ body.dark .studio__img--day { display: none; }
   transition: translate 0.35s var(--ease), rotate 0.35s var(--ease);
 }
 .tile > span:last-child { white-space: nowrap; transition: color 0.2s; }
-.tile:hover, .tile:focus-visible, .tile.is-moving { color: var(--text); }
+.tile:hover, .tile:focus-visible, .tile.is-moving,
+.studio__scene:has(.aura.is-on) ~ .studio__tiles .tile { color: var(--text); } /* readable on the light behind him */
 .tile:is(:hover, :focus-visible) > :is(img, .tile__move) { translate: 0 -6px; rotate: -3deg; }
 /* The tile in motion (desk.js): a strip of 24 pictures in a window of one. */
 .tile__move { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; overflow: clip; visibility: hidden; filter: drop-shadow(0 10px 10px rgb(var(--shadow-rgb) / calc(0.55 * var(--shadow-k)))); }
@@ -3380,6 +3405,8 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   .hero__actions { flex-wrap: nowrap; gap: 0.5rem; }
   .hero__actions .button { padding-inline: 0.75rem; white-space: nowrap; }
   .hero__links { flex-wrap: nowrap; gap: 1rem; max-width: none; }
+  .wall__code { left: auto; right: 0; bottom: 134%; } /* above the tiles */
+  .wall__answer { font-size: 2.5rem; }
   .studio { width: calc(min(63vw, 104svh) - var(--clear)); }
   .tile:nth-child(1) { left: 18%; top: -29%; }
   .tile:nth-child(2) { left: 37.5%; top: -29%; }
@@ -3425,6 +3452,9 @@ body.dark .studio.is-lamp-off .studio__scene { filter: brightness(0.3) saturate(
   .tile:nth-child(4) { left: 46%; top: 4.5%; }
   .tile { width: 8.5%; font-size: var(--fs-small); }
   .spot[data-spot-lamp] { display: none; }
+  /* Beside his hair there is room for one word: he types the answer. */
+  .wall__code { display: none; }
+  .wall__answer:not(:empty) { font-size: clamp(1.375rem, 7.2vw, 1.75rem); animation: none; }
   .hero__band { order: 2; }
 }
 /* Small phones: further apart, so the labels never touch. */

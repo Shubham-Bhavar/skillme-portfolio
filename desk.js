@@ -2,12 +2,17 @@
    Shubham Bhavar — the desk, alive
 
    One idea: he is at work, and his work shows.
-   - He types a burst. Then he runs it: the screen lights him, the SB on
-     the lid lights up, and one small cube (one contribution, as in the
-     contribution grid) flies from the laptop into a tile. The tile turns
-     and its parts move; he looks up at it, and goes back to work.
-   - His whole body takes part: he leans in to type and back when the code
-     runs, nods and smiles when a tile answers, and stretches now and then.
+   - He programs. Every key he presses writes a letter of his code, in
+     light, on the wall behind him. Then he runs it: the screen lights him,
+     the SB on the lid lights up, and the answer stands large on the wall.
+     The first program says "Hello!", and he looks up at you.
+   - Running it also sends one small cube (one contribution, as in the
+     contribution grid) into the tile the program is about. The tile turns
+     and its parts move.
+   - His whole body takes part: bent over the keys while he types, his eyes
+     follow the line; he looks up and leans back when the code runs.
+   - He is not only a coder: after every other program he leans back, turns
+     to you, and a light rises behind him.
    - He breathes and blinks, and his coffee steams.
    - When the pointer moves, he looks at it. A tile under the pointer
      moves at once; a press on the desk makes him run his code now; when
@@ -21,7 +26,7 @@
 
    It stops when the browser cannot keep up, when the lamp is switched
    off, when the hero or the tab is out of sight, and while a case study
-   is open. On a phone there is no lamp to press, so he rests after three
+   is open. On a phone there is no lamp to press, so he rests after four
    runs until the next touch. With reduced motion nothing of this is
    loaded; without a graphics chip only the tiles move, under the pointer.
    Loaded by motion.js.
@@ -48,7 +53,8 @@ uniform vec4 taps;   // three fingers of one hand, and the other hand
 uniform vec2 hand;   // the hand wanders over the keys
 uniform vec2 glow;   // light of the screen on him, light of the logo
 uniform vec3 steam;  // time, strength, and 1 at night
-uniform vec2 brow;   // eyebrows up, smile
+uniform float brow;  // eyebrows up
+uniform float aura;  // light from behind him
 uniform vec3 torso;  // leaning back, left and right shoulder up
 const vec2 SIZE = vec2(1888.0, 1037.0);
 
@@ -135,10 +141,7 @@ void main() {
     p -= (body.yz * (0.4 + 0.9 * ball) + vec2(-r.y, r.x) * body.w) * neck;
   }
 
-  p.y += 5.0 * brow.x * (bump(p, vec2(1140.0, 190.0), vec2(34.0, 15.0)) + bump(p, vec2(1244.0, 184.0), vec2(50.0, 15.0)));
-  // A wider smile: the corners go up and out, the lower lip down.
-  float corner = bump(p, vec2(1163.0, 321.0), vec2(17.0, 14.0)), other = bump(p, vec2(1257.0, 309.0), vec2(19.0, 14.0));
-  p += brow.y * (vec2(4.0, 5.5) * corner + vec2(-4.5, 5.5) * other - vec2(0.0, 4.0) * bump(p, vec2(1207.0, 343.0), vec2(32.0, 11.0)));
+  p.y += 5.0 * brow * (bump(p, vec2(1140.0, 190.0), vec2(34.0, 15.0)) + bump(p, vec2(1244.0, 184.0), vec2(50.0, 15.0)));
 
   // Hands. The other one is half behind the lid, whose edge stays still.
   float near = 1.0 - smoothstep(0.5, 1.0, length((p - vec2(1092.0, 800.0)) / vec2(155.0, 78.0)));
@@ -153,7 +156,14 @@ void main() {
   p = eye(p, vec2(1128.0, 1175.0), vec4(230.72, -80.44, 204.98, -215.41), 101.37, vec4(232.19, 118.73, -289.64, 318.05), -137.87, vec2(1152.0, 236.5));
   p = eye(p, vec2(1223.0, 1281.0), vec4(230.26, -148.48, 376.97, -407.31), 167.68, vec4(232.22, 67.56, -177.92, 188.2), -90.61, vec2(1243.0, 227.0));
 
-  vec4 c = texture2D(picture, vec2(p.x / SIZE.x, 1.0 - p.y / SIZE.y));
+  vec2 q = vec2(p.x / SIZE.x, 1.0 - p.y / SIZE.y);
+  vec4 c = texture2D(picture, q);
+  // The light behind him stands to the right: it catches that side of his
+  // hair and shoulders, where the picture ends, and only grazes the other.
+  if (aura > 0.0) {
+    float edge = 0.78 * (1.0 - texture2D(picture, q + vec2(8.0, 6.0) / SIZE).a) + 0.22 * (1.0 - texture2D(picture, q + vec2(-6.0, 5.0) / SIZE).a);
+    c.rgb += c.a * edge * aura * vec3(0.50, 0.80, 0.74) * smoothstep(960.0, 1100.0, here.x) * (1.0 - smoothstep(330.0, 640.0, here.y));
+  }
 
   // The screen lights him: face, shirt and hands, less with distance.
   // Only what the picture shows is lit, so nothing shines on the page.
@@ -183,7 +193,7 @@ const between = (low, high) => low + Math.random() * (high - low);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 
 // What the shader is told. Exported so that a pose can be looked at.
-export const pose = { move: [0, 0], body: [0, 0, 0, 0], eyes: [0, 0, 0], taps: [0, 0, 0, 0], hand: [0, 0], glow: [0, 0], steam: [0, 0, 0], brow: [0, 0], torso: [0, 0, 0] };
+export const pose = { move: [0, 0], body: [0, 0, 0, 0], eyes: [0, 0, 0], taps: [0, 0, 0, 0], hand: [0, 0], glow: [0, 0], steam: [0, 0, 0], brow: [0], torso: [0, 0, 0], aura: [0] };
 
 /* ---------- The tiles ----------
    Each has a strip of 24 pictures in which it turns and its parts move.
@@ -243,6 +253,58 @@ async function makeCube(box) {
     });
     strip.animate([{ transform: "translateX(0)" }, { transform: "translateX(-100%)" }], { duration: duration / 3, iterations: 3, easing: "steps(12)" });
     return cube.animate(path, { duration, easing: "cubic-bezier(0.35, 0, 0.5, 1)" }).finished;
+  };
+}
+
+/* ---------- The wall ----------
+   His code stands on the wall behind him, in the light of the screen. Each
+   program belongs to a tile, is real Java, and its answer is true: the
+   numbers are read from the page. A phone has no room for a line of code
+   beside him, so there he types the answer itself. */
+const figure = (selector) => document.querySelector(selector)?.textContent.match(/[\d,]+/)?.[0];
+const PROGRAMS = {
+  terminal: () => ['System.out.println("Hello!");', "Hello!"],
+  "#projects": () => ["projects.size();", figure('[data-filter="All"] .project-filter__count')],
+  "#skills": () => ["skills.getFirst();", "Java"],
+  "#fit": () => ['role.matches("Java");', "true"],
+  "#activity": () => ["contributions.sum();", figure('[data-sync="github-total"]')],
+};
+const SHORT = ["Hello!", "Java", "SQL"];
+
+function makeWall(scene) {
+  const wall = document.createElement("div");
+  wall.className = "wall";
+  wall.setAttribute("aria-hidden", "true");
+  const [line, answer] = ["code", "answer"].map((name) => {
+    const part = document.createElement("p");
+    part.className = `wall__${name}`;
+    wall.append(part);
+    return part;
+  });
+  scene.prepend(wall); // behind him
+  let letters = [];
+  return {
+    // A new line, still dark. The letters have their places from the start.
+    write(code) {
+      let quoted = false;
+      letters = [...code].map((sign) => {
+        const letter = document.createElement("span");
+        letter.textContent = sign;
+        if (sign === '"') quoted = !quoted;
+        if (quoted || sign === '"') letter.className = "is-text";
+        return letter;
+      });
+      line.replaceChildren(...letters);
+      answer.textContent = "";
+      wall.classList.remove("is-gone");
+    },
+    key(count) {
+      letters.slice(0, count).forEach((letter) => letter.classList.add("is-lit"));
+      letters.forEach((letter, index) => letter.classList.toggle("is-last", index === count - 1));
+    },
+    say(text) { answer.textContent = text; },
+    clear() { wall.classList.add("is-gone"); },
+    get lines() { return getComputedStyle(line).display !== "none"; },
   };
 }
 
@@ -322,9 +384,9 @@ export async function wakeDesk(scene) {
   let breathTime = 0;    // and how long it takes
   let blinkAt = 0;       // when the running or next blink starts
   let nextTap = 0;       // the next key
-  let left = 0;          // keys left in this burst
-  let rounds = 0;        // all runs; every fourth ends with a stretch
-  let stretching = false;
+  let left = 0;          // keys left in this program
+  let work = null;       // what he is typing: code, answer, tile
+  let written = 0;       // how many programs so far
   // The body has weight: each part swings to its place and settles.
   const swing = { lean: [0, 0], nod: [0, 0], left: [0, 0], right: [0, 0] }; // place and speed
   const spring = (name, target, dt, pull, brake) => {
@@ -339,7 +401,7 @@ export async function wakeDesk(scene) {
   let ranAt = -1e5;      // when he last ran his code
   let runs = 0;          // how often, since the last touch
   let order = [];        // the tiles still to come
-  let watch = [0, 0];    // the tile he looks at
+  let watch = [0, 0];    // where he looks: at the tile, or at you
   let watching = 0;      // until when
   const taps = [0, 0, 0, 0]; // when each finger last went for a key
 
@@ -349,28 +411,58 @@ export async function wakeDesk(scene) {
 
   const sendCube = await makeCube(box).catch(() => null);
   pose.steam[2] = document.body.classList.contains("dark") ? 1 : 0;
+  const wall = makeWall(scene);
+  const halo = document.createElement("div");
+  halo.className = "aura";
+  halo.setAttribute("aria-hidden", "true");
+  scene.prepend(halo); // behind him and his code
   const lampless = !studio.querySelector("[data-spot-lamp]")?.offsetParent;
 
-  // The code runs: light, a cube, and the tile it lands in.
+  // The next program. Every round of the tiles starts with "Hello!".
+  const nameOf = ({ tile }) => tile.getAttribute("href") || "terminal";
+  const begin = () => {
+    if (!order.length) order = [...tiles].sort((a, b) => (nameOf(b) === "terminal") - (nameOf(a) === "terminal") || Math.random() - 0.5);
+    const next = order.find((one) => one === order[0] && nameOf(one) === "terminal") || order.find(({ tile }) => !tile.matches(":hover, .is-moving")) || order[0];
+    order = order.filter((one) => one !== next);
+    let [code, answer] = PROGRAMS[next ? nameOf(next) : "terminal"]?.() || PROGRAMS.terminal();
+    if (!wall.lines) code = answer = SHORT[written % SHORT.length];
+    written += 1;
+    work = { code, answer: answer || "", next, hello: answer === "Hello!" };
+    left = code.length;
+    wall.write(wall.lines ? code : "");
+  };
+
+  // The code runs: light, the answer, a cube, and the tile it lands in.
   const run = async (now) => {
+    if (!work) begin();
+    const { code, answer, next, hello } = work;
+    work = null;
     ranAt = now;
     runs += 1;
-    rounds += 1;
-    stretching = rounds % 4 === 2;
     left = 0;
-    nextTap = now + between(2900, 3900) + (stretching ? 1900 : 0);
-    if (!sendCube || !tiles.length) return;
-    if (!order.length) order = [...tiles].sort(() => Math.random() - 0.5);
-    const next = order.find(({ tile }) => !tile.matches(":hover, .is-moving")) || order[0];
-    order = order.filter((one) => one !== next);
-    const { tile, play } = next;
-    watch = [clamp((tile.offsetLeft / box.offsetWidth - 0.634) / 0.34, -1, 1), clamp(((tile.offsetTop + tile.offsetWidth / 2) / box.offsetHeight - 0.225) / 0.3, -1, 1)];
+    // After every other program, beginning with "Hello!", he takes a moment.
+    auraAt = written % 2 ? now + 2600 : -1e5;
+    nextTap = written % 2 ? auraAt + AURA + between(300, 700) : now + between(3300, 4200);
+    wall.key(code.length);
+    wall.say(answer);
+    setTimeout(() => { if (!work) wall.clear(); }, written % 2 ? 2500 : 2900);
+    watch = [0, -0.25]; // you
     watching = now + 2500;
+    greeting = hello;
+    if (!next || !sendCube) return;
+    const { tile, play } = next;
+    if (!hello) watch = [clamp((tile.offsetLeft / box.offsetWidth - 0.634) / 0.34, -1, 1), clamp(((tile.offsetTop + tile.offsetWidth / 2) / box.offsetHeight - 0.225) / 0.3, -1, 1)];
     await sendCube(tile, 820).catch(() => {});
     if (visible()) play(true);
   };
+  let greeting = false;
+  /* His moment: not only a coder. He leans back with his chin up, looks away
+     and turns to you, and the light rises behind him. */
+  const AURA = 3600;
+  let auraAt = -1e5;
+  const drop = () => { work = null; left = 0; auraAt = -1e5; wall.clear(); halo.classList.remove("is-on"); }; // half a line does not stay there
 
-  const working = () => !tired && !(lampless && runs >= 3) && !studio.classList.contains("is-lamp-off") && !root.classList.contains("lights-off");
+  const working = () => !tired && !(lampless && runs >= 4) && !studio.classList.contains("is-lamp-off") && !root.classList.contains("lights-off");
   const visible = () => !document.hidden && window.scrollY < window.innerHeight * 0.9 && !document.querySelector("dialog[open]") && !reduce.matches;
 
   const press = (now, finger) => {
@@ -386,6 +478,7 @@ export async function wakeDesk(scene) {
 
   function live(now, dt) {
     const on = working();
+    if (!on && (work || auraAt > 0)) drop();
     const towards = (value, target, time) => value + (target - value) * (1 - Math.exp(-dt / time));
 
     // Depth follows the pointer even when the lamp is off.
@@ -398,42 +491,53 @@ export async function wakeDesk(scene) {
     pose.body[0] = towards(pose.body[0], on ? chest * 5 : 0, 120);
 
     // Looking: the eyes go first, the head follows.
-    const [lookX, lookY] = !on ? [0, 0] : now < noticed ? goal.look : now > ranAt + 240 && now < watching ? watch : [0, 0];
-    pose.brow[0] = towards(pose.brow[0], on && now > ranAt + 700 && now < watching ? 1 : 0, 130);
+    // While he types, his eyes follow the line on the screen.
+    const typing = on && work && left > 0;
+    const moment = now - auraAt;
+    const shining = on && moment > 0 && moment < AURA;
+    const lit = shining && moment < AURA - 700;
+    if (halo.classList.contains("is-on") !== lit) halo.classList.toggle("is-on", lit);
+    pose.aura[0] = towards(pose.aura[0], lit ? 1 : 0, 260);
+    if (!lit && pose.aura[0] < 0.004) pose.aura[0] = 0; // nothing to work out while it is dark
+    const [lookX, lookY] = !on ? [0, 0] : now < noticed ? goal.look : now > ranAt + 160 && now < watching ? watch
+      : shining ? (moment < 950 ? [0.9, -0.5] : [-0.15, -0.5])
+      : typing ? [-0.62 + 0.42 * (1 - left / work.code.length), 0.62] : [0, 0];
+    pose.brow[0] = towards(pose.brow[0], on && (now > ranAt + 300 && now < watching - 700 || shining && moment > 1250) ? 1 : 0, 130);
     pose.eyes[0] = towards(pose.eyes[0], lookX * (lookX > 0 ? 9 : 4), 55);
     pose.eyes[1] = towards(pose.eyes[1], lookY * 4, 55);
-    look[0] = towards(look[0], lookX * 15, 240);
+    look[0] = towards(look[0], lookX * 15, shining ? 330 : 240); // slower: he takes his time
     look[1] = towards(look[1], lookY * (lookY < 0 ? 4 : 8), 240); // up less: a neck does not stretch
 
-    // The body. The code runs: he leans back to see. The tile answers: he
-    // nods twice, smiles, shoulders up. Then, sometimes, a long stretch.
+    // The body. Typing: head down, shoulders at work. The code runs: he looks
+    // up and leans back. "Hello!": one nod, to you.
     const ran = now - ranAt;
-    const pleased = on && ran > 1150 && ran < 2700;
-    const long = on && stretching && ran > 2700 && ran < 4500;
-    const nods = pleased && ran < 2050 ? 14 * Math.sin(((ran - 1150) / 450) * Math.PI) ** 2 : 0;
-    const lean = !on ? 0 : long ? 64 : ran < 2700 ? 42 : (scene.offsetWidth > 700 ? -8 : 4) + Math.max(0, lookX) * 12; // no further in: his hair would touch a tile's label
+    const nods = typing && now > noticed ? 9 : on && greeting && ran > 620 && ran < 1160 ? 17 * Math.sin(((ran - 620) / 540) * Math.PI) ** 2 : 0;
+    const lean = !on ? 0 : ran < 2700 || shining ? 34 : (scene.offsetWidth > 700 ? -8 : 4) + Math.max(0, lookX) * 12; // no further in: his hair would touch a tile's label
     pose.torso[0] = spring("lean", lean, dt, 52, 8.5);
-    pose.torso[1] = spring("left", long ? 25 : pleased ? 13 : 0, dt, 130, 15);
-    pose.torso[2] = spring("right", long ? 27 : pleased ? 13 : 0, dt, 130, 15);
+    pose.torso[1] = spring("left", typing ? 5 : 0, dt, 130, 15);
+    pose.torso[2] = spring("right", typing ? 5 : 0, dt, 130, 15);
     pose.body[1] = look[0];
     pose.body[2] = Math.max(-5, look[1] + spring("nod", nods, dt, 230, 19));
-    pose.brow[1] = towards(pose.brow[1], pleased || long ? 1 : 0, 150);
-    pose.body[3] = towards(pose.body[3], long ? 0.05 : lookX * 0.018, 320);
+    pose.body[3] = towards(pose.body[3], shining && moment > 950 ? -0.035 : lookX * 0.018, 320);
 
     // Blinking: 70ms down, 110ms up, at no regular time.
     const since = now - blinkAt;
     if (since > 210) { blinkAt = now + (Math.random() < 0.15 ? 120 : between(2200, 6000)); pose.eyes[2] = 0; }
     else pose.eyes[2] = !on || since < 0 ? 0 : since < 70 ? since / 70 : since < 100 ? 1 : Math.max(0, 1 - (since - 100) / 110);
 
-    if (long && ran > 2950 && ran < 4200) pose.eyes[2] = Math.min(1, (ran - 2950) / 160, (4200 - ran) / 160); // eyes shut while he stretches
-
-    // Typing: a burst of keys, then a moment to think.
+    // Typing: one key, one letter on the wall. A short stop, then he runs it.
     if (on && now > nextTap) {
-      if (left <= 0) left = Math.round(between(12, 24));
-      press(now, Math.floor(Math.random() * 4));
-      left -= 1;
-      if (left > 0) nextTap = now + between(95, 190);
-      else run(now);
+      if (!work) begin();
+      if (left > 0) {
+        press(now, Math.floor(Math.random() * 4));
+        left -= 1;
+        const typed = work.code.length - left;
+        if (wall.lines) wall.key(typed); else wall.say(work.code.slice(0, typed));
+        nextTap = now + (left ? between(...(work.code.length > 8 ? [70, 150] : [190, 330])) : 420);
+      } else {
+        press(now, 0); // Enter
+        run(now);
+      }
     }
     pose.taps = taps.map((start) => { const t = (now - start) / 170; return on && t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0; });
     pose.hand = pose.hand.map((value, axis) => towards(value, on ? handGoal[axis] : 0, 110));
@@ -447,7 +551,7 @@ export async function wakeDesk(scene) {
     pose.steam[1] = towards(pose.steam[1], on ? 1 : 0, on ? 500 : 160);
 
     const still = Math.abs(pose.move[0] - goal.move[0]) + Math.abs(pose.move[1] - goal.move[1]) < 0.0002
-      && Math.abs(pose.body[0]) + Math.abs(pose.body[1]) + Math.abs(pose.hand[0]) + pose.glow[0] + pose.glow[1] + pose.steam[1] + Math.abs(pose.torso[0]) + Math.abs(swing.lean[1]) < 0.05;
+      && Math.abs(pose.body[0]) + Math.abs(pose.body[1]) + Math.abs(pose.hand[0]) + pose.glow[0] + pose.glow[1] + pose.aura[0] + pose.steam[1] + Math.abs(pose.torso[0]) + Math.abs(swing.lean[1]) < 0.05;
     return on || !still;
   }
 
@@ -512,6 +616,7 @@ export async function wakeDesk(scene) {
   new MutationObserver(() => show().then(() => { pose.steam[2] = document.body.classList.contains("dark") ? 1 : 0; }).catch(() => {})).observe(document.body, { attributeFilter: ["class"] });
   reduce.addEventListener("change", () => {
     if (!reduce.matches) { wake(); return; }
+    drop();
     for (const values of [...Object.values(pose), ...Object.values(swing), look]) values.fill(0);
     draw();
   });
